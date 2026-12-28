@@ -10,6 +10,8 @@ const PUBLIC_PATHS = [
   // cookie — it authenticates itself via a per-user bearer token instead
   // (see the route for details).
   "/api/connections/apple-health/ingest",
+  // Same reasoning, for the companion Android app's WorkManager sync job.
+  "/api/connections/android-health/ingest",
   // The .shortcut template file itself: no user data in it (the token is
   // filled in on import, on-device), and gating it behind login just adds
   // a failure mode if the session cookie is stale when Safari downloads it.

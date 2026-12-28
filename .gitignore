@@ -37,6 +37,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# android (android/ companion app — local build artifacts)
+android/.gradle
+android/.idea
+android/local.properties
+android/**/build
+android/gradle/wrapper/gradle-wrapper.jar
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

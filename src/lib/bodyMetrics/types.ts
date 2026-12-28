@@ -36,7 +36,7 @@ export const METRIC_UNITS: Record<MetricType, string> = {
   strain: "",
 };
 
-export type MetricSource = "manual" | "hevy" | "strava" | "garmin" | "apple_health";
+export type MetricSource = "manual" | "hevy" | "strava" | "garmin" | "apple_health" | "android_health";
 
 export type BodyMetricPoint = {
   recorded_at: string; // date, YYYY-MM-DD

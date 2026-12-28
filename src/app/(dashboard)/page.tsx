@@ -24,6 +24,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   strava: "Strava",
   garmin: "Garmin",
   apple_health: "Apple Watch",
+  android_health: "Android Health",
 };
 
 export default async function HomePage() {

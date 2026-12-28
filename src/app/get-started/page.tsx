@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { Share, SquarePlus, MoreVertical, Download } from "lucide-react";
+import { Share, SquarePlus, MoreVertical, Download, ChevronDown } from "lucide-react";
 import { Suspense } from "react";
 
 type Device = "ios" | "android";
@@ -79,26 +79,38 @@ function GetStartedContent() {
       </div>
 
       {device === "ios" ? (
-        <ol className="mt-6 w-full space-y-4 text-left text-sm text-[var(--foreground)]">
-          <li className="flex items-center gap-3">
+        <div className="mt-6 w-full space-y-1 text-left text-sm text-[var(--foreground)]">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
+              <MoreVertical className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
+            </span>
+            Su Chrome, tocca prima <strong>&quot;•••&quot;</strong> in basso a destra (su Safari salta questo passaggio).
+          </div>
+          <ChevronDown className="ml-4 h-4 w-4 text-[var(--foreground-muted)]" />
+
+          <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
               <Share className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
             </span>
-            Tocca l&apos;icona <strong>Condividi</strong> nella barra di Safari (in basso).
-          </li>
-          <li className="flex items-center gap-3">
+            Tocca l&apos;icona <strong>Condividi</strong> nella barra in basso.
+          </div>
+          <ChevronDown className="ml-4 h-4 w-4 text-[var(--foreground-muted)]" />
+
+          <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
               <SquarePlus className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
             </span>
             Scorri e tocca <strong>&quot;Aggiungi a Home&quot;</strong>.
-          </li>
-          <li className="flex items-center gap-3">
+          </div>
+          <ChevronDown className="ml-4 h-4 w-4 text-[var(--foreground-muted)]" />
+
+          <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] text-xs font-bold text-[var(--series-blue)]">
               ✓
             </span>
             Tocca <strong>&quot;Aggiungi&quot;</strong> in alto a destra. Fatto.
-          </li>
-        </ol>
+          </div>
+        </div>
       ) : installed ? (
         <p className="mt-6 text-sm" style={{ color: "var(--status-good)" }}>
           Installata — apri l&apos;icona dalla schermata Home.

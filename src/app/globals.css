@@ -1,8 +1,36 @@
 @import "tailwindcss";
 
+/*
+ * Athlete OS — dark, data-dense theme (validated palette, see the dataviz
+ * skill's references/palette.md). This app is dark-only by product choice
+ * (Whoop-style "data pops on black"), not a light/dark toggle — every color
+ * below is the dark-mode step already.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0b0b; /* page plane */
+  --surface: #191919; /* card / chart surface */
+  --surface-raised: #212121;
+  --foreground: #efefef; /* primary ink */
+  --foreground-muted: #9c9c9c; /* secondary ink */
+  --hairline: #303030; /* gridline */
+  --border: rgba(255, 255, 255, 0.1);
+  --baseline: #474747;
+
+  /* categorical, fixed order — never cycle these */
+  --series-blue: #338ced;
+  --series-orange: #e76624;
+  --series-aqua: #00a888;
+  --series-yellow: #d28e05;
+  --series-magenta: #e24d8b;
+  --series-green: #0aac23;
+  --series-violet: #9887ef;
+  --series-red: #eb6263;
+
+  /* status — reserved, never reused as series color */
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
 }
 
 @theme inline {
@@ -12,13 +40,30 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* This app doesn't have a real dark theme (colors are hardcoded neutral-9xx
-   / white throughout, not dark-mode aware) — leaving the OS dark-mode swap
-   in made form text inherit near-white on white inputs and become
-   unreadable, since Tailwind's preflight sets `color: inherit` on inputs. */
+html {
+  color-scheme: dark;
+  /* No double-tap zoom / gray flash on tap — this is a mobile-first app */
+  -webkit-tap-highlight-color: transparent;
+}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  overscroll-behavior-y: none;
+}
+
+input,
+textarea,
+select {
+  color: inherit;
+}
+
+/* iOS safe-area padding for the bottom tab bar / notch */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
 }

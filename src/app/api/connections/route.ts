@@ -1,33 +1,71 @@
 import { NextResponse } from "next/server";
-import { createConnection, listConnections } from "@/lib/connections/store";
-import {
-  DEFAULT_CONNECTION_LIMITS,
-  isConnectionOnline,
-  toPublicConnection,
-  type ConnectionInput,
-} from "@/lib/connections/types";
+import { z } from "zod";
+import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { encryptSecret } from "@/lib/crypto";
+import { PROVIDERS } from "@/lib/connections/types";
 
-export async function GET() {
-  const connections = await listConnections();
-  return NextResponse.json({
-    connections: connections.map((c) => ({ ...toPublicConnection(c), online: isConnectionOnline(c) })),
-  });
-}
+// For API-key style providers only (Hevy, Garmin personal key). Strava goes
+// through its own OAuth routes (/api/connections/strava/*); Apple Health
+// goes through /api/connections/apple-health/ingest.
+const bodySchema = z.object({
+  provider: z.enum(["hevy", "garmin"]),
+  api_key: z.string().min(1, "Chiave API mancante"),
+});
 
 export async function POST(request: Request) {
-  const body = (await request.json()) as Partial<ConnectionInput>;
+  const supabase = await createSupabaseUserClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Non autenticato" }, { status: 401 });
 
-  if (!body.label) {
-    return NextResponse.json({ error: "label è obbligatoria" }, { status: 400 });
+  const json = await request.json();
+  const parsed = bodySchema.safeParse(json);
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Dati non validi" }, { status: 400 });
   }
 
-  const connection = await createConnection({
-    label: body.label,
-    dailyConnectionLimit: body.dailyConnectionLimit ?? DEFAULT_CONNECTION_LIMITS.dailyConnectionLimit,
-    weeklyConnectionLimit: body.weeklyConnectionLimit ?? DEFAULT_CONNECTION_LIMITS.weeklyConnectionLimit,
-    dailyMessageLimit: body.dailyMessageLimit ?? DEFAULT_CONNECTION_LIMITS.dailyMessageLimit,
-  });
+  let encrypted: string;
+  try {
+    encrypted = encryptSecret(JSON.stringify({ api_key: parsed.data.api_key }));
+  } catch (e) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : "Errore di cifratura" }, { status: 500 });
+  }
 
-  // Only time the token is returned in full — after this, treat it as write-only.
-  return NextResponse.json({ connection }, { status: 201 });
+  const { error } = await supabase.from("connected_accounts").upsert(
+    {
+      user_id: user.id,
+      provider: parsed.data.provider,
+      status: "connected",
+      encrypted_credentials: encrypted,
+      last_error: null,
+    },
+    { onConflict: "user_id,provider" }
+  );
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json({ ok: true });
+}
+
+export async function DELETE(request: Request) {
+  const supabase = await createSupabaseUserClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Non autenticato" }, { status: 401 });
+
+  const { searchParams } = new URL(request.url);
+  const provider = searchParams.get("provider");
+  if (!provider || !PROVIDERS.includes(provider as never)) {
+    return NextResponse.json({ error: "Provider non valido" }, { status: 400 });
+  }
+
+  const { error } = await supabase
+    .from("connected_accounts")
+    .delete()
+    .eq("user_id", user.id)
+    .eq("provider", provider);
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json({ ok: true });
 }

@@ -1,16 +1,17 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "crypto";
 
-// Symmetric encryption for secrets we must store at rest (LinkedIn session
-// cookie, LinkedIn password) — anything that grants account access, not
-// just app-level data. AES-256-GCM: random 12-byte IV per value, auth tag
-// appended so tampering is detected on decrypt.
+// Symmetric encryption for secrets we must store at rest (Hevy/Garmin API
+// keys, Strava OAuth tokens, Apple Health ingest tokens) — anything that
+// grants access to a connected account, not just app-level data.
+// AES-256-GCM: random 12-byte IV per value, auth tag appended so tampering
+// is detected on decrypt.
 const ALGORITHM = "aes-256-gcm";
 
 function getKey(): Buffer {
   const raw = process.env.CONNECTION_ENCRYPTION_KEY;
   if (!raw) {
     throw new Error(
-      "CONNECTION_ENCRYPTION_KEY non impostata: necessaria per salvare credenziali/cookie LinkedIn in modo cifrato. Genera una chiave con: openssl rand -base64 32"
+      "CONNECTION_ENCRYPTION_KEY non impostata: necessaria per salvare le credenziali dei wearable in modo cifrato. Genera una chiave con: openssl rand -base64 32"
     );
   }
   const key = Buffer.from(raw, "base64");

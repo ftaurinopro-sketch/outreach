@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 export default function EmailPasswordForm({ mode }: { mode: "login" | "register" }) {
-  const t = useTranslations("Auth");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -45,7 +43,7 @@ export default function EmailPasswordForm({ mode }: { mode: "login" | "register"
   }
 
   if (checkEmail) {
-    return <p className="text-sm text-neutral-600">{t("checkEmailToConfirm")}</p>;
+    return <p className="text-sm text-[var(--foreground-muted)]">Controlla la tua email per confermare l&apos;account.</p>;
   }
 
   return (
@@ -55,8 +53,8 @@ export default function EmailPasswordForm({ mode }: { mode: "login" | "register"
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder={t("emailPlaceholder")}
-        className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none"
+        placeholder="Email"
+        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
       />
       <div className="relative">
         <input
@@ -65,24 +63,24 @@ export default function EmailPasswordForm({ mode }: { mode: "login" | "register"
           minLength={8}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder={t("passwordPlaceholder")}
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 pr-16 text-sm focus:border-indigo-600 focus:outline-none"
+          placeholder="Password"
+          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 pr-16 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
         />
         <button
           type="button"
           onClick={() => setShowPassword((v) => !v)}
-          className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-neutral-400 hover:text-neutral-700"
+          className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
         >
-          {showPassword ? t("hidePassword") : t("showPassword")}
+          {showPassword ? "Nascondi" : "Mostra"}
         </button>
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-[var(--status-critical)]">{error}</p>}
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-md bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
+        className="w-full rounded-lg bg-[var(--series-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
       >
-        {loading ? t("connecting") : mode === "login" ? t("emailLoginButton") : t("emailRegisterButton")}
+        {loading ? "Un attimo…" : mode === "login" ? "Accedi" : "Crea account"}
       </button>
     </form>
   );

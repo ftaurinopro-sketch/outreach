@@ -36,6 +36,10 @@ modificare routing o route handler, leggi `node_modules/next/dist/docs/`.
 
 ## Moduli
 
+- **Installazione (PWA)**: `/get-started` è il link da mandare — mostra "aggiungi a
+  Home" (istruzioni manuali su iPhone, prompt nativo o istruzioni manuali su
+  Android), poi riapre l'app da sola se già installata. Link diretti per un
+  device specifico: `/get-started?device=ios` e `/get-started?device=android`.
 - **Login**: solo Google in questa fase — un utente nuovo viene creato in
   automatico al primo accesso, non c'è un flusso di registrazione separato.
 - **Home**: dashboard corpo (recovery ring, peso/composizione/HRV/sonno/passi,

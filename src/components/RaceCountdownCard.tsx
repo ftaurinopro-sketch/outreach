@@ -1,4 +1,38 @@
 import { daysUntil, formatSecondsAsTime, type RaceRow } from "@/lib/races/types";
+import { PHASES, currentPhase, timelinePosition } from "@/lib/races/phases";
+
+function SeasonTimeline({ daysUntilRace }: { daysUntilRace: number }) {
+  const phase = currentPhase(daysUntilRace);
+  const markerLeft = timelinePosition(daysUntilRace) * 100;
+
+  return (
+    <div className="mt-3">
+      <div className="relative h-2 w-full overflow-visible rounded-full">
+        <div className="flex h-full w-full overflow-hidden rounded-full">
+          {PHASES.map((p) => (
+            <div
+              key={p.key}
+              style={{ flexGrow: p.days, backgroundColor: "var(--series-blue)", opacity: p.opacity }}
+              className="h-full first:rounded-l-full last:rounded-r-full"
+            />
+          ))}
+        </div>
+        <div
+          className="absolute -top-[3px] h-[14px] w-[2px] -translate-x-1/2 rounded-full bg-[var(--foreground)]"
+          style={{ left: `${markerLeft}%` }}
+          title="Oggi"
+        />
+      </div>
+      <div className="mt-1.5 flex justify-between text-[10px] text-[var(--foreground-muted)]">
+        {PHASES.map((p) => (
+          <span key={p.key} style={{ color: p.key === phase.key ? "var(--foreground)" : undefined, fontWeight: p.key === phase.key ? 600 : 400 }}>
+            {p.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function RaceCountdownCard({ races }: { races: RaceRow[] }) {
   const upcoming = races.filter((r) => daysUntil(r.race_date) >= 0).sort((a, b) => a.race_date.localeCompare(b.race_date));
@@ -23,6 +57,8 @@ export default function RaceCountdownCard({ races }: { races: RaceRow[] }) {
         {days === 0 ? "È oggi" : `${days} giorni`} a {next.name}.
         {next.goal_time_seconds && <span className="text-[var(--series-blue)]"> L&apos;obiettivo è {formatSecondsAsTime(next.goal_time_seconds)}.</span>}
       </p>
+
+      <SeasonTimeline daysUntilRace={days} />
 
       {(next.goal_time_seconds || next.best_time_seconds) && (
         <div className="mt-3 flex gap-4 text-xs">

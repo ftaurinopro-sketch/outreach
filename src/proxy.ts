@@ -1,7 +1,16 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/signup", "/auth", "/get-started"];
+const PUBLIC_PATHS = [
+  "/login",
+  "/signup",
+  "/auth",
+  "/get-started",
+  // Called by the athlete's own Apple Shortcut, with no Supabase session
+  // cookie — it authenticates itself via a per-user bearer token instead
+  // (see the route for details).
+  "/api/connections/apple-health/ingest",
+];
 
 function isPublicPath(pathname: string): boolean {
   return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));

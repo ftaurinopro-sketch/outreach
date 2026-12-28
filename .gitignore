@@ -44,6 +44,11 @@ android/local.properties
 android/**/build
 android/gradle/wrapper/gradle-wrapper.jar
 
+# ios (ios/ companion app — local Xcode user state, never the project itself)
+ios/**/xcuserdata
+ios/**/*.xcuserstate
+ios/**/DerivedData
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

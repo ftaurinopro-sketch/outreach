@@ -1,7 +1,7 @@
 import { createSupabaseUserClient } from "@/lib/supabase/user";
 import ApiKeyConnectionCard from "@/components/ApiKeyConnectionCard";
 import OAuthConnectionCard from "@/components/OAuthConnectionCard";
-import AppleHealthConnectionCard from "@/components/AppleHealthConnectionCard";
+import IosHealthConnectionCard from "@/components/IosHealthConnectionCard";
 import AndroidHealthConnectionCard from "@/components/AndroidHealthConnectionCard";
 
 export default async function ConnectionsPage({
@@ -50,7 +50,7 @@ export default async function ConnectionsPage({
       )}
 
       <div className="mt-6 space-y-4">
-        <AppleHealthConnectionCard connected={byProvider.get("apple_health")?.status === "connected"} siteUrl={siteUrl} />
+        <IosHealthConnectionCard connected={byProvider.get("ios_health")?.status === "connected"} siteUrl={siteUrl} />
         <AndroidHealthConnectionCard connected={byProvider.get("android_health")?.status === "connected"} siteUrl={siteUrl} />
 
         <ApiKeyConnectionCard

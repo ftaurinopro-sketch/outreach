@@ -9,8 +9,41 @@ export type RaceRow = {
   notes: string;
 };
 
-export const DISCIPLINES = ["running", "triathlon", "cycling", "swimming", "trail", "altro"] as const;
+// Race type, not sport in general — covers the distances/formats an
+// athlete actually registers for, so the same list drives both the race
+// picker and the no-race readiness estimate.
+export const DISCIPLINES = [
+  "5k",
+  "10k",
+  "half_marathon",
+  "marathon",
+  "ultra",
+  "hyrox",
+  "triathlon_sprint",
+  "triathlon_olympic",
+  "triathlon_70_3",
+  "triathlon_full",
+  "altro",
+] as const;
 export type Discipline = (typeof DISCIPLINES)[number];
+
+export const RACE_TYPE_LABELS: Record<Discipline, string> = {
+  "5k": "5 km",
+  "10k": "10 km",
+  half_marathon: "Mezza maratona",
+  marathon: "Maratona",
+  ultra: "Ultra trail/running",
+  hyrox: "Hyrox",
+  triathlon_sprint: "Triathlon sprint",
+  triathlon_olympic: "Triathlon olimpico",
+  triathlon_70_3: "Mezzo Ironman (70.3)",
+  triathlon_full: "Ironman",
+  altro: "Altro",
+};
+
+export function raceTypeLabel(key: string): string {
+  return RACE_TYPE_LABELS[key as Discipline] ?? key;
+}
 
 export function formatSecondsAsTime(seconds: number | null): string {
   if (seconds === null) return "—";

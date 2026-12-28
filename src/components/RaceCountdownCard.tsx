@@ -37,15 +37,7 @@ function SeasonTimeline({ daysUntilRace }: { daysUntilRace: number }) {
 export default function RaceCountdownCard({ races }: { races: RaceRow[] }) {
   const upcoming = races.filter((r) => daysUntil(r.race_date) >= 0).sort((a, b) => a.race_date.localeCompare(b.race_date));
 
-  if (upcoming.length === 0) {
-    return (
-      <div className="mb-5 rounded-xl border border-dashed border-white/15 bg-[var(--surface)] p-4">
-        <p className="text-sm text-[var(--foreground-muted)]">
-          Nessuna gara in programma — aggiungine una per vedere qui il conto alla rovescia e l&apos;obiettivo.
-        </p>
-      </div>
-    );
-  }
+  if (upcoming.length === 0) return null;
 
   const next = upcoming[0];
   const rest = upcoming.slice(1, 4);

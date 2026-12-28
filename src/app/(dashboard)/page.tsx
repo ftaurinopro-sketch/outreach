@@ -7,8 +7,9 @@ import { buildInsightHeadline } from "@/lib/bodyMetrics/insight";
 import { METRIC_LABELS, METRIC_UNITS } from "@/lib/bodyMetrics/types";
 import { isSuperadminUser } from "@/lib/auth/superadmin";
 import { listAthletes } from "@/lib/auth/listAthletes";
-import type { RaceRow } from "@/lib/races/types";
-import { getTrainingHeatmap } from "@/lib/training/queries";
+import { daysUntil, type RaceRow } from "@/lib/races/types";
+import { getTrainingHeatmap, getWeeklyVolumeTrend } from "@/lib/training/queries";
+import { buildGeneralPhase, buildReadinessList } from "@/lib/training/readiness";
 import RecoveryRing from "@/components/RecoveryRing";
 import StatTile from "@/components/StatTile";
 import TrendChart from "@/components/TrendChart";
@@ -16,6 +17,7 @@ import AddMetricSheet from "@/components/AddMetricSheet";
 import RaceCountdownCard from "@/components/RaceCountdownCard";
 import AddRaceSheet from "@/components/AddRaceSheet";
 import TrainingHeatmap from "@/components/TrainingHeatmap";
+import GeneralReadinessCard from "@/components/GeneralReadinessCard";
 
 const PROVIDER_LABELS: Record<string, string> = {
   hevy: "Hevy",
@@ -45,6 +47,10 @@ export default async function HomePage() {
   const { data: races } = await supabase.from("races").select("*").order("race_date", { ascending: true });
   const headline = buildInsightHeadline(metrics);
   const heatmap = await getTrainingHeatmap(supabase, user.id);
+  const hasUpcomingRace = (races ?? []).some((r) => daysUntil(r.race_date) >= 0);
+  const weeklyTrend = hasUpcomingRace ? null : await getWeeklyVolumeTrend(supabase, user.id);
+  const generalPhase = weeklyTrend ? buildGeneralPhase(weeklyTrend) : null;
+  const readiness = weeklyTrend ? buildReadinessList(weeklyTrend.avgWeeklyHoursLast4) : [];
 
   const recovery = latestAndDelta(metrics.recovery_score);
   const weight = latestAndDelta(metrics.weight_kg);
@@ -88,7 +94,17 @@ export default async function HomePage() {
         <RecoveryRing score={recovery.latest} />
       </div>
 
-      <RaceCountdownCard races={(races ?? []) as RaceRow[]} />
+      {hasUpcomingRace ? (
+        <RaceCountdownCard races={(races ?? []) as RaceRow[]} />
+      ) : generalPhase ? (
+        <GeneralReadinessCard phase={generalPhase} readiness={readiness} />
+      ) : (
+        <div className="mb-5 rounded-xl border border-dashed border-white/15 bg-[var(--surface)] p-4">
+          <p className="text-sm text-[var(--foreground-muted)]">
+            Nessuna gara in programma — aggiungine una, o collega Strava per vedere qui in che fase ti trovi.
+          </p>
+        </div>
+      )}
       <AddRaceSheet currentUserId={user.id} athletes={athletes} />
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">

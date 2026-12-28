@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, X } from "lucide-react";
-import { DISCIPLINES, parseTimeToSeconds } from "@/lib/races/types";
+import { DISCIPLINES, RACE_TYPE_LABELS, parseTimeToSeconds } from "@/lib/races/types";
 
 type Athlete = { id: string; email: string };
 
@@ -11,7 +11,7 @@ export default function AddRaceSheet({ currentUserId, athletes }: { currentUserI
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [discipline, setDiscipline] = useState<(typeof DISCIPLINES)[number]>("running");
+  const [discipline, setDiscipline] = useState<(typeof DISCIPLINES)[number]>("marathon");
   const [raceDate, setRaceDate] = useState("");
   const [goalTime, setGoalTime] = useState("");
   const [ownerId, setOwnerId] = useState(currentUserId);
@@ -83,7 +83,7 @@ export default function AddRaceSheet({ currentUserId, athletes }: { currentUserI
                 >
                   {DISCIPLINES.map((d) => (
                     <option key={d} value={d}>
-                      {d}
+                      {RACE_TYPE_LABELS[d]}
                     </option>
                   ))}
                 </select>

@@ -12,7 +12,7 @@ import { getTrainingHeatmap, getWeeklyVolumeTrend } from "@/lib/training/queries
 import { buildGeneralPhase, buildReadinessList } from "@/lib/training/readiness";
 import RecoveryRing from "@/components/RecoveryRing";
 import StatTile from "@/components/StatTile";
-import TrendChart from "@/components/TrendChart";
+import MetricsTrendCard from "@/components/MetricsTrendCard";
 import AddMetricSheet from "@/components/AddMetricSheet";
 import RaceCountdownCard from "@/components/RaceCountdownCard";
 import AddRaceSheet from "@/components/AddRaceSheet";
@@ -65,6 +65,21 @@ export default async function HomePage() {
   const hasAnyData = Object.keys(metrics).length > 0;
   const connectedSet = new Set((connectedAccounts ?? []).map((c) => c.provider));
 
+  // Fixed categorical colors, one per metric, never reassigned by which
+  // tiles/tabs happen to be present — identity stays stable across visits.
+  const sparkline = (points?: typeof metrics.weight_kg) => (points ?? []).slice(-14).map((p) => p.value);
+  const trendSeries = (
+    [
+      { key: "recovery_score", label: "Recovery", unit: "", color: "var(--series-green)", points: metrics.recovery_score },
+      { key: "weight_kg", label: "Peso", unit: "kg", color: "var(--series-blue)", points: metrics.weight_kg },
+      { key: "resting_hr", label: "FC a riposo", unit: "bpm", color: "var(--series-red)", points: metrics.resting_hr },
+      { key: "hrv_ms", label: "HRV", unit: "ms", color: "var(--series-violet)", points: metrics.hrv_ms },
+      { key: "sleep_hours", label: "Sonno", unit: "h", color: "var(--series-aqua)", points: metrics.sleep_hours },
+      { key: "steps", label: "Passi", unit: "", color: "var(--series-orange)", points: metrics.steps },
+      { key: "body_fat_pct", label: "Massa grassa", unit: "%", color: "var(--series-yellow)", points: metrics.body_fat_pct },
+    ] as const
+  ).map((s) => ({ ...s, points: (s.points ?? []).map((p) => ({ date: p.recorded_at, value: p.value })) }));
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
       <header className="mb-6">
@@ -93,7 +108,7 @@ export default async function HomePage() {
       )}
 
       <div className="mb-6">
-        <RecoveryRing score={recovery.latest} />
+        <RecoveryRing score={recovery.latest} sparklineValues={sparkline(metrics.recovery_score)} deltaVs7d={recovery.deltaVs7d} />
       </div>
 
       {hasUpcomingRace ? (
@@ -110,20 +125,15 @@ export default async function HomePage() {
       <AddRaceSheet currentUserId={user.id} athletes={athletes} />
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatTile label={METRIC_LABELS.weight_kg} value={weight.latest} unit={METRIC_UNITS.weight_kg} delta={weight.deltaVs7d} goodDirection="down" />
-        <StatTile label={METRIC_LABELS.body_fat_pct} value={bodyFat.latest} unit={METRIC_UNITS.body_fat_pct} delta={bodyFat.deltaVs7d} goodDirection="down" />
-        <StatTile label={METRIC_LABELS.resting_hr} value={restingHr.latest} unit={METRIC_UNITS.resting_hr} delta={restingHr.deltaVs7d} goodDirection="down" />
-        <StatTile label={METRIC_LABELS.hrv_ms} value={hrv.latest} unit={METRIC_UNITS.hrv_ms} delta={hrv.deltaVs7d} goodDirection="up" />
-        <StatTile label={METRIC_LABELS.sleep_hours} value={sleep.latest} unit={METRIC_UNITS.sleep_hours} delta={sleep.deltaVs7d} goodDirection="up" />
-        <StatTile label={METRIC_LABELS.steps} value={steps.latest} unit={METRIC_UNITS.steps} delta={steps.deltaVs7d} goodDirection="up" />
+        <StatTile label={METRIC_LABELS.weight_kg} value={weight.latest} unit={METRIC_UNITS.weight_kg} delta={weight.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.weight_kg)} color="var(--series-blue)" />
+        <StatTile label={METRIC_LABELS.body_fat_pct} value={bodyFat.latest} unit={METRIC_UNITS.body_fat_pct} delta={bodyFat.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.body_fat_pct)} color="var(--series-yellow)" />
+        <StatTile label={METRIC_LABELS.resting_hr} value={restingHr.latest} unit={METRIC_UNITS.resting_hr} delta={restingHr.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.resting_hr)} color="var(--series-red)" />
+        <StatTile label={METRIC_LABELS.hrv_ms} value={hrv.latest} unit={METRIC_UNITS.hrv_ms} delta={hrv.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.hrv_ms)} color="var(--series-violet)" />
+        <StatTile label={METRIC_LABELS.sleep_hours} value={sleep.latest} unit={METRIC_UNITS.sleep_hours} delta={sleep.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.sleep_hours)} color="var(--series-aqua)" />
+        <StatTile label={METRIC_LABELS.steps} value={steps.latest} unit={METRIC_UNITS.steps} delta={steps.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.steps)} color="var(--series-orange)" />
       </div>
 
-      {metrics.weight_kg && metrics.weight_kg.length >= 2 && (
-        <div className="mb-6 rounded-xl border border-white/10 bg-[var(--surface)] p-4">
-          <p className="mb-3 text-sm font-medium text-[var(--foreground)]">Peso — ultimi 30 giorni</p>
-          <TrendChart points={metrics.weight_kg.map((p) => ({ date: p.recorded_at, value: p.value }))} unit=" kg" />
-        </div>
-      )}
+      <MetricsTrendCard series={trendSeries} defaultKey="recovery_score" />
 
       <TrainingHeatmap
         byDay={heatmap.byDay}

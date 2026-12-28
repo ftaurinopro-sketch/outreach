@@ -1,3 +1,5 @@
+import Sparkline from "@/components/Sparkline";
+
 function formatValue(value: number): string {
   if (Math.abs(value) >= 1000) return `${(value / 1000).toFixed(1)}K`;
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
@@ -9,12 +11,16 @@ export default function StatTile({
   unit,
   delta,
   goodDirection = "up",
+  sparklineValues,
+  color = "var(--series-blue)",
 }: {
   label: string;
   value: number | null;
   unit: string;
   delta?: number | null;
   goodDirection?: "up" | "down";
+  sparklineValues?: number[];
+  color?: string;
 }) {
   const hasDelta = typeof delta === "number" && delta !== 0;
   const isUp = (delta ?? 0) > 0;
@@ -22,7 +28,10 @@ export default function StatTile({
 
   return (
     <div className="rounded-xl border border-white/10 bg-[var(--surface)] p-4">
-      <p className="text-xs font-medium text-[var(--foreground-muted)]">{label}</p>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-xs font-medium text-[var(--foreground-muted)]">{label}</p>
+        {sparklineValues && sparklineValues.length >= 2 && <Sparkline values={sparklineValues} color={color} />}
+      </div>
       {value === null ? (
         <p className="mt-2 text-sm text-[var(--foreground-muted)]">—</p>
       ) : (

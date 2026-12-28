@@ -1,3 +1,5 @@
+import Sparkline from "@/components/Sparkline";
+
 function colorForScore(score: number): string {
   if (score >= 67) return "var(--status-good)";
   if (score >= 34) return "var(--status-warning)";
@@ -10,7 +12,15 @@ function labelForScore(score: number): string {
   return "Serve riposo";
 }
 
-export default function RecoveryRing({ score }: { score: number | null }) {
+export default function RecoveryRing({
+  score,
+  sparklineValues,
+  deltaVs7d,
+}: {
+  score: number | null;
+  sparklineValues?: number[];
+  deltaVs7d?: number | null;
+}) {
   const size = 148;
   const stroke = 12;
   const radius = (size - stroke) / 2;
@@ -58,6 +68,16 @@ export default function RecoveryRing({ score }: { score: number | null }) {
       <p className="text-sm font-medium" style={{ color }}>
         {labelForScore(score)}
       </p>
+      {sparklineValues && sparklineValues.length >= 2 && (
+        <div className="flex items-center gap-2">
+          <Sparkline values={sparklineValues} color={color} />
+          {typeof deltaVs7d === "number" && deltaVs7d !== 0 && (
+            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">
+              {deltaVs7d > 0 ? "▲" : "▼"} {Math.abs(deltaVs7d)} · 7g
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

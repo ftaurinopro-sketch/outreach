@@ -27,15 +27,28 @@ but:
 
 ## What it does
 
-1. You paste the per-user ingest token (generated on the Connessioni page in
-   Athlete OS) into the app and save it.
+1. You tap "Accedi con Google" and pick the same Google account you use to
+   sign in to Athlete OS on the web — no token to generate or paste. This
+   uses Credential Manager (`GoogleAuth.kt`) to get a Google ID token, then
+   exchanges it for a real Supabase session (`SupabaseAuthApi.kt`) via
+   Supabase's `signInWithIdToken` flow — the exact same account, since both
+   the website and the app authenticate against the same Supabase project's
+   Google provider.
 2. You grant Health Connect read permissions for weight, resting heart rate,
    heart-rate variability, steps and VO2 max.
 3. "Sincronizza ora" reads the last 2 days of each metric and POSTs them to
-   `/api/connections/android-health/ingest` — same bearer-token scheme as
-   Apple Health, see that route for the server side.
+   `/api/connections/android-health/ingest`, authenticated with the Supabase
+   session's access token (refreshed automatically when it's close to
+   expiring — see `TokenStore.getValidAccessToken`). The server verifies that
+   token the same way any authenticated API route does (`auth.getUser`), and
+   creates the `connected_accounts` row itself on first successful sync —
+   there's no separate "connect" step on the website.
 4. The daily-sync switch schedules a `WorkManager` periodic job (every 24h,
    requires network) that does the same thing in the background.
+
+The Google Web Client ID and the Supabase project URL/publishable key are
+hardcoded in `GoogleAuth.kt` / `SupabaseAuthApi.kt` — all public, client-safe
+identifiers (not secrets), matching Supabase's own Google provider config.
 
 Health Connect's HRV record is **RMSSD**, not Apple HealthKit's **SDNN** —
 a different computation of the same underlying signal, stored in the same
@@ -62,9 +75,10 @@ Worth knowing if you ever compare the two side by side.
 
 ## Known gaps, not yet done
 
-- No uninstall/revoke-token flow from inside the app (regenerate the token
-  on the Connessioni page to invalidate the old one; the old `SyncWorker`
-  will then just fail until given the new one).
 - No retry/backoff tuning beyond WorkManager's defaults beyond a basic linear
   backoff.
 - No icon/branding beyond a placeholder adaptive icon.
+- Sign-out ("Esci") only clears the local session; it doesn't revoke the
+  Supabase refresh token server-side (same as closing a browser tab without
+  "Sign out everywhere" — the old session stays valid until it naturally
+  expires if the device isn't online to refresh it again).

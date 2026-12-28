@@ -48,5 +48,13 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
 
+    // Sign in with the same Google account as the website (Credential
+    // Manager is Google's current API, replacing the older GoogleSignIn
+    // client) — its ID token is then exchanged for a real Supabase session,
+    // so the app never handles a separate pasted token.
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

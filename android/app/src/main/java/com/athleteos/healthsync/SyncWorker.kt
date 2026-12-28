@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
 
 class SyncWorker(appContext: Context, params: WorkerParameters) : CoroutineWorker(appContext, params) {
     override suspend fun doWork(): Result {
-        val token = TokenStore.getToken(applicationContext) ?: return Result.failure()
+        val accessToken = TokenStore.getValidAccessToken(applicationContext) ?: return Result.failure()
 
         if (HealthConnectManager.availability(applicationContext) != HealthConnectManager.Availability.AVAILABLE) {
             return Result.retry()
@@ -26,7 +26,7 @@ class SyncWorker(appContext: Context, params: WorkerParameters) : CoroutineWorke
         }
 
         val samples = HealthConnectManager.readRecent(applicationContext)
-        val sendResult = IngestApi.send(token, samples)
+        val sendResult = IngestApi.send(accessToken, samples)
 
         return if (sendResult.isSuccess) {
             TokenStore.setLastSync(applicationContext, Instant.now().toString())

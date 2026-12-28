@@ -5,7 +5,7 @@ import { createSupabaseServerClient, hasSupabaseConfig } from "@/lib/supabase/se
 import { isSuperadminUser } from "@/lib/auth/superadmin";
 import { loadProgramDraft } from "@/lib/programs/load";
 import { decryptSecret } from "@/lib/crypto";
-import { pushProgramToHevy } from "@/lib/integrations/hevy";
+import { pushProgramToHevy, getValidHevyAccessToken } from "@/lib/integrations/hevy";
 import { pushProgramToGarmin } from "@/lib/integrations/garmin";
 
 type Params = { params: Promise<{ id: string }> };
@@ -47,27 +47,35 @@ export async function POST(request: Request, { params }: Params) {
   const draft = await loadProgramDraft(admin, id);
   if (!draft) return NextResponse.json({ error: "Programma non trovato" }, { status: 404 });
 
-  const { data: account } = await admin
-    .from("connected_accounts")
-    .select("encrypted_credentials")
-    .eq("user_id", program.owner_id)
-    .eq("provider", parsed.data.provider)
-    .maybeSingle();
+  let result;
+  if (parsed.data.provider === "hevy") {
+    const accessToken = await getValidHevyAccessToken(admin, program.owner_id);
+    if (!accessToken) {
+      return NextResponse.json({ error: "Hevy non collegato o token non valido — ricollega in Connessioni." }, { status: 400 });
+    }
+    result = await pushProgramToHevy(accessToken, draft);
+  } else {
+    const { data: account } = await admin
+      .from("connected_accounts")
+      .select("encrypted_credentials")
+      .eq("user_id", program.owner_id)
+      .eq("provider", "garmin")
+      .maybeSingle();
 
-  if (!account?.encrypted_credentials) {
-    return NextResponse.json({ error: `${parsed.data.provider} non collegato per questo atleta.` }, { status: 400 });
+    if (!account?.encrypted_credentials) {
+      return NextResponse.json({ error: "garmin non collegato per questo atleta." }, { status: 400 });
+    }
+
+    let apiKey: string;
+    try {
+      const credentials = JSON.parse(decryptSecret(account.encrypted_credentials));
+      apiKey = credentials.api_key;
+    } catch {
+      return NextResponse.json({ error: "Credenziali non leggibili — ricollega l'account." }, { status: 500 });
+    }
+
+    result = await pushProgramToGarmin(apiKey, draft);
   }
-
-  let apiKey: string;
-  try {
-    const credentials = JSON.parse(decryptSecret(account.encrypted_credentials));
-    apiKey = credentials.api_key;
-  } catch {
-    return NextResponse.json({ error: "Credenziali non leggibili — ricollega l'account." }, { status: 500 });
-  }
-
-  const result =
-    parsed.data.provider === "hevy" ? await pushProgramToHevy(apiKey, draft) : await pushProgramToGarmin(apiKey, draft);
 
   await admin.from("program_push_log").insert({
     program_id: id,

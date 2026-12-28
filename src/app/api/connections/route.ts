@@ -4,11 +4,12 @@ import { createSupabaseUserClient } from "@/lib/supabase/user";
 import { encryptSecret } from "@/lib/crypto";
 import { PROVIDERS } from "@/lib/connections/types";
 
-// For API-key style providers only (Hevy, Garmin personal key). Strava goes
-// through its own OAuth routes (/api/connections/strava/*); Apple Health
-// goes through /api/connections/apple-health/ingest.
+// For the one remaining API-key style provider (Garmin personal key — read
+// only, see garmin.ts). Strava and Hevy go through their own OAuth routes
+// (/api/connections/{strava,hevy}/*); Apple Health goes through
+// /api/connections/apple-health/ingest.
 const bodySchema = z.object({
-  provider: z.enum(["hevy", "garmin"]),
+  provider: z.literal("garmin"),
   api_key: z.string().min(1, "Chiave API mancante"),
 });
 

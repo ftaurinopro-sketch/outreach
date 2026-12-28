@@ -1,5 +1,6 @@
 import { createSupabaseUserClient } from "@/lib/supabase/user";
 import ApiKeyConnectionCard from "@/components/ApiKeyConnectionCard";
+import OAuthConnectionCard from "@/components/OAuthConnectionCard";
 import AppleHealthConnectionCard from "@/components/AppleHealthConnectionCard";
 
 export default async function ConnectionsPage({
@@ -21,6 +22,7 @@ export default async function ConnectionsPage({
 
   const byProvider = new Map((accounts ?? []).map((a) => [a.provider, a]));
   const stravaConfigured = Boolean(process.env.STRAVA_CLIENT_ID);
+  const hevyConfigured = Boolean(process.env.HEVY_CLIENT_ID);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 
   return (
@@ -47,11 +49,27 @@ export default async function ConnectionsPage({
       )}
 
       <div className="mt-6 space-y-4">
-        <ApiKeyConnectionCard
-          provider="hevy"
+        <OAuthConnectionCard
           title="Hevy"
-          description="Settings → Developer su hevy.com (richiede Hevy Pro). Permette lettura allenamenti e invio routine."
+          description="Lettura allenamenti e invio routine — un tap, nessuna chiave da incollare."
           connected={byProvider.get("hevy")?.status === "connected"}
+          configured={hevyConfigured}
+          startUrl="/api/connections/hevy/start"
+          notConfiguredMessage="Serve registrare un'app su developers.hevy.com/apps e impostare HEVY_CLIENT_ID/SECRET."
+        />
+
+        <OAuthConnectionCard
+          title="Strava"
+          description="Lettura attività e sonno. Strava non supporta l'invio di programmi strutturati — solo attività già svolte."
+          connected={byProvider.get("strava")?.status === "connected"}
+          externalAccountLabel={
+            byProvider.get("strava")?.external_account_id
+              ? `Atleta Strava #${byProvider.get("strava")?.external_account_id}`
+              : null
+          }
+          configured={stravaConfigured}
+          startUrl="/api/connections/strava/start"
+          notConfiguredMessage="Serve registrare un'app su strava.com/settings/api e impostare STRAVA_CLIENT_ID/SECRET."
         />
 
         <ApiKeyConnectionCard
@@ -60,37 +78,6 @@ export default async function ConnectionsPage({
           description="Per ora solo lettura dei tuoi dati (recovery, sonno, attività). L'invio automatico dei programmi arriverà dopo l'approvazione della Training API business."
           connected={byProvider.get("garmin")?.status === "connected"}
         />
-
-        {/* Strava: plain links to GET routes that redirect — no client state needed */}
-        <div className="rounded-xl border border-white/10 bg-[var(--surface)] p-4">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-sm font-semibold text-[var(--foreground)]">Strava</p>
-              <p className="mt-0.5 text-xs text-[var(--foreground-muted)]">
-                Lettura attività e sonno. Strava non supporta l&apos;invio di programmi strutturati — solo attività già svolte.
-              </p>
-            </div>
-            {byProvider.get("strava")?.status === "connected" && (
-              <span className="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium" style={{ borderColor: "var(--status-good)", color: "var(--status-good)" }}>
-                ● Collegato
-              </span>
-            )}
-          </div>
-          {byProvider.get("strava")?.status === "connected" ? (
-            <p className="mt-3 text-xs text-[var(--foreground-muted)]">Atleta Strava #{byProvider.get("strava")?.external_account_id}</p>
-          ) : stravaConfigured ? (
-            <a
-              href="/api/connections/strava/start"
-              className="mt-3 inline-block rounded-lg bg-[var(--series-blue)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
-            >
-              Connetti con Strava
-            </a>
-          ) : (
-            <p className="mt-3 text-xs text-[var(--status-warning)]">
-              Serve registrare un&apos;app su strava.com/settings/api e impostare STRAVA_CLIENT_ID/SECRET.
-            </p>
-          )}
-        </div>
 
         <AppleHealthConnectionCard connected={byProvider.get("apple_health")?.status === "connected"} siteUrl={siteUrl} />
       </div>

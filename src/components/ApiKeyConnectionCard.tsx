@@ -9,7 +9,7 @@ export default function ApiKeyConnectionCard({
   description,
   connected,
 }: {
-  provider: "hevy" | "garmin";
+  provider: "garmin";
   title: string;
   description: string;
   connected: boolean;

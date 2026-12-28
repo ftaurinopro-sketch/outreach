@@ -15,7 +15,7 @@ export async function GET() {
   const clientId = process.env.STRAVA_CLIENT_ID;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   if (!clientId || !siteUrl) {
-    return NextResponse.redirect(`${siteUrl ?? ""}/connections?error=strava_not_configured`);
+    return NextResponse.redirect(new URL("/connections?error=strava_not_configured", siteUrl ?? "http://localhost:3000"));
   }
 
   const redirectUri = `${siteUrl}/api/connections/strava/callback`;

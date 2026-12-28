@@ -8,12 +8,14 @@ import { METRIC_LABELS, METRIC_UNITS } from "@/lib/bodyMetrics/types";
 import { isSuperadminUser } from "@/lib/auth/superadmin";
 import { listAthletes } from "@/lib/auth/listAthletes";
 import type { RaceRow } from "@/lib/races/types";
+import { getTrainingHeatmap } from "@/lib/training/queries";
 import RecoveryRing from "@/components/RecoveryRing";
 import StatTile from "@/components/StatTile";
 import TrendChart from "@/components/TrendChart";
 import AddMetricSheet from "@/components/AddMetricSheet";
 import RaceCountdownCard from "@/components/RaceCountdownCard";
 import AddRaceSheet from "@/components/AddRaceSheet";
+import TrainingHeatmap from "@/components/TrainingHeatmap";
 
 const PROVIDER_LABELS: Record<string, string> = {
   hevy: "Hevy",
@@ -42,6 +44,7 @@ export default async function HomePage() {
 
   const { data: races } = await supabase.from("races").select("*").order("race_date", { ascending: true });
   const headline = buildInsightHeadline(metrics);
+  const heatmap = await getTrainingHeatmap(supabase, user.id);
 
   const recovery = latestAndDelta(metrics.recovery_score);
   const weight = latestAndDelta(metrics.weight_kg);
@@ -104,7 +107,14 @@ export default async function HomePage() {
         </div>
       )}
 
-      <div className="rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+      <TrainingHeatmap
+        byDay={heatmap.byDay}
+        totalHours={heatmap.totalHours}
+        totalSessions={heatmap.totalSessions}
+        stravaConnected={connectedSet.has("strava")}
+      />
+
+      <div className="mb-6 rounded-xl border border-white/10 bg-[var(--surface)] p-4">
         <p className="mb-3 text-sm font-medium text-[var(--foreground)]">Dispositivi collegati</p>
         <div className="flex flex-wrap gap-2">
           {Object.entries(PROVIDER_LABELS).map(([key, label]) => {

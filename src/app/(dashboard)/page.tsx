@@ -1,12 +1,19 @@
 import Link from "next/link";
 import { Link2 } from "lucide-react";
 import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { hasSupabaseConfig } from "@/lib/supabase/server";
 import { getRecentMetrics, latestAndDelta } from "@/lib/bodyMetrics/queries";
+import { buildInsightHeadline } from "@/lib/bodyMetrics/insight";
 import { METRIC_LABELS, METRIC_UNITS } from "@/lib/bodyMetrics/types";
+import { isSuperadminUser } from "@/lib/auth/superadmin";
+import { listAthletes } from "@/lib/auth/listAthletes";
+import type { RaceRow } from "@/lib/races/types";
 import RecoveryRing from "@/components/RecoveryRing";
 import StatTile from "@/components/StatTile";
 import TrendChart from "@/components/TrendChart";
 import AddMetricSheet from "@/components/AddMetricSheet";
+import RaceCountdownCard from "@/components/RaceCountdownCard";
+import AddRaceSheet from "@/components/AddRaceSheet";
 
 const PROVIDER_LABELS: Record<string, string> = {
   hevy: "Hevy",
@@ -29,6 +36,13 @@ export default async function HomePage() {
     .select("provider, status")
     .eq("user_id", user.id);
 
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  const isSuperadmin = isSuperadminUser(user.email, profile?.role);
+  const athletes = isSuperadmin && hasSupabaseConfig() ? await listAthletes(user.id) : [];
+
+  const { data: races } = await supabase.from("races").select("*").order("race_date", { ascending: true });
+  const headline = buildInsightHeadline(metrics);
+
   const recovery = latestAndDelta(metrics.recovery_score);
   const weight = latestAndDelta(metrics.weight_kg);
   const bodyFat = latestAndDelta(metrics.body_fat_pct);
@@ -42,13 +56,13 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
-      <header className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-semibold text-[var(--foreground)]">Il tuo corpo, oggi</h1>
-          <p className="text-sm text-[var(--foreground-muted)]">
-            {new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}
-          </p>
-        </div>
+      <header className="mb-6">
+        <p className="text-xs uppercase tracking-wide text-[var(--foreground-muted)]">
+          {new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}
+        </p>
+        <h1 className="mt-1 text-xl font-semibold leading-snug text-[var(--foreground)]">
+          {headline ?? "Il tuo corpo, oggi."}
+        </h1>
       </header>
 
       {!hasAnyData && (
@@ -70,6 +84,9 @@ export default async function HomePage() {
       <div className="mb-6">
         <RecoveryRing score={recovery.latest} />
       </div>
+
+      <RaceCountdownCard races={(races ?? []) as RaceRow[]} />
+      <AddRaceSheet currentUserId={user.id} athletes={athletes} />
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile label={METRIC_LABELS.weight_kg} value={weight.latest} unit={METRIC_UNITS.weight_kg} delta={weight.deltaVs7d} goodDirection="down" />

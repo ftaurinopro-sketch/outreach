@@ -8,16 +8,37 @@ export default function ApiKeyConnectionCard({
   title,
   description,
   connected,
+  lastSyncedAt,
+  syncUrl,
 }: {
   provider: "garmin";
   title: string;
   description: string;
   connected: boolean;
+  lastSyncedAt?: string | null;
+  syncUrl?: string;
 }) {
   const router = useRouter();
   const [apiKey, setApiKey] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [syncResult, setSyncResult] = useState<string | null>(null);
+
+  async function handleSync() {
+    if (!syncUrl) return;
+    setLoading(true);
+    setError(null);
+    setSyncResult(null);
+    const res = await fetch(syncUrl, { method: "POST" });
+    const body = await res.json().catch(() => ({}));
+    setLoading(false);
+    if (!res.ok) {
+      setError(body.error ?? "Sincronizzazione fallita.");
+      return;
+    }
+    setSyncResult(`Sincronizzato: ${body.metrics ?? 0} dati, ${body.activities ?? 0} attività.`);
+    router.refresh();
+  }
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -60,14 +81,31 @@ export default function ApiKeyConnectionCard({
       </div>
 
       {connected ? (
-        <button
-          type="button"
-          onClick={handleDisconnect}
-          disabled={loading}
-          className="mt-3 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-[var(--foreground-muted)] hover:bg-white/5 disabled:opacity-50"
-        >
-          Scollega
-        </button>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {syncUrl && (
+            <button
+              type="button"
+              onClick={handleSync}
+              disabled={loading}
+              className="rounded-lg bg-[var(--series-blue)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            >
+              {loading ? "Sincronizzo…" : "Sincronizza ora"}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleDisconnect}
+            disabled={loading}
+            className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-[var(--foreground-muted)] hover:bg-white/5 disabled:opacity-50"
+          >
+            Scollega
+          </button>
+          {lastSyncedAt && (
+            <span className="text-[11px] text-[var(--foreground-muted)]">
+              Ultima sincronizzazione: {new Date(lastSyncedAt).toLocaleString("it-IT")}
+            </span>
+          )}
+        </div>
       ) : (
         <form onSubmit={handleSave} className="mt-3 flex gap-2">
           <input
@@ -88,6 +126,7 @@ export default function ApiKeyConnectionCard({
         </form>
       )}
       {error && <p className="mt-2 text-xs text-[var(--status-critical)]">{error}</p>}
+      {syncResult && <p className="mt-2 text-xs" style={{ color: "var(--status-good)" }}>{syncResult}</p>}
     </div>
   );
 }

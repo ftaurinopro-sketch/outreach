@@ -18,7 +18,7 @@ export default async function ConnectionsPage({
 
   const { data: accounts } = await supabase
     .from("connected_accounts")
-    .select("provider, status, external_account_id")
+    .select("provider, status, external_account_id, last_synced_at")
     .eq("user_id", user.id);
 
   const byProvider = new Map((accounts ?? []).map((a) => [a.provider, a]));
@@ -75,9 +75,11 @@ export default async function ConnectionsPage({
 
         <ApiKeyConnectionCard
           provider="garmin"
-          title="Garmin (personal API key)"
-          description="Per ora solo lettura dei tuoi dati (recovery, sonno, attività). L'invio automatico dei programmi arriverà dopo l'approvazione della Training API business."
+          title="Garmin (solo per te, uso personale)"
+          description="La Personal API di Garmin è per un singolo utente che legge i propri dati — genera la chiave su connect.garmin.com/app/settings/personalApiToken. Sincronizza frequenza cardiaca a riposo, HRV, sonno, passi e attività; l'invio dei programmi arriverà dopo l'approvazione della Training API business."
           connected={byProvider.get("garmin")?.status === "connected"}
+          lastSyncedAt={byProvider.get("garmin")?.last_synced_at ?? null}
+          syncUrl="/api/connections/garmin/sync"
         />
 
         <AppleHealthConnectionCard connected={byProvider.get("apple_health")?.status === "connected"} siteUrl={siteUrl} />

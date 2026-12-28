@@ -6,6 +6,9 @@ const PUBLIC_PATHS = [
   "/signup",
   "/auth",
   "/get-started",
+  // Must be reachable with no session — read by Garmin's / Strava's own
+  // reviewers, and by anyone before they sign up.
+  "/privacy",
   // Called by the athlete's own Apple Shortcut, with no Supabase session
   // cookie — it authenticates itself via a per-user bearer token instead
   // (see the route for details).

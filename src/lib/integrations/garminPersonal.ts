@@ -32,11 +32,21 @@ export async function exchangeApiKeyForToken(apiKey: string): Promise<string> {
     headers: { Authorization: `ApiKey ${apiKey}` },
   });
   if (!res.ok) {
-    throw new GarminAuthError(
-      res.status === 401 || res.status === 403
-        ? "Chiave API Garmin non valida o revocata — generane una nuova su connect.garmin.com."
-        : `Garmin ha risposto ${res.status} allo scambio del token.`
-    );
+    if (res.status === 401 || res.status === 403) {
+      throw new GarminAuthError("Chiave API Garmin non valida o revocata — generane una nuova su connect.garmin.com.");
+    }
+    if (res.status === 500 || res.status === 502 || res.status === 503 || res.status === 504) {
+      // Garmin has an acknowledged bug (forum ticket CIQQA-4964, opened
+      // 2026-12-04) where this endpoint 500s/504s specifically for requests
+      // from cloud/datacenter IPs (AWS, Vercel, Supabase, Render, Azure),
+      // while the same key works from a home network — this is Garmin's
+      // outage, not a bad key or a bug here. Nothing to fix on our side;
+      // retry once Garmin resolves it.
+      throw new GarminAuthError(
+        "Garmin sta restituendo un errore temporaneo sul suo endpoint di autenticazione (bug noto e riconosciuto da Garmin per le richieste da server cloud, non legato alla tua chiave) — riprova più tardi."
+      );
+    }
+    throw new GarminAuthError(`Garmin ha risposto ${res.status} allo scambio del token.`);
   }
   const body = (await res.json()) as { access_token?: string };
   if (!body.access_token) throw new GarminAuthError("Risposta token Garmin senza access_token.");

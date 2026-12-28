@@ -84,35 +84,55 @@ export default function AppleHealthConnectionCard({ connected, siteUrl }: { conn
       {showInstructions && (
         <div className="mt-3 space-y-2 text-xs text-[var(--foreground-muted)]">
           <p className="font-semibold text-[var(--foreground)]">Costruisci lo Shortcut (una volta sola)</p>
+          <p>
+            Niente JSON da scrivere a mano: ogni passo è una scelta da un menu. Sul tuo iPhone, apri l&apos;app{" "}
+            <strong className="text-[var(--foreground)]">Comandi Rapidi</strong> → <strong className="text-[var(--foreground)]">+</strong>{" "}
+            per un nuovo comando, poi aggiungi queste azioni nell&apos;ordine (cercale col tasto &quot;Cerca&quot; in basso):
+          </p>
           <ol className="list-decimal space-y-1 pl-4">
             <li>Genera il token qui sopra e copialo.</li>
             <li>
-              Sul tuo iPhone, apri l&apos;app <strong className="text-[var(--foreground)]">Comandi Rapidi</strong> →{" "}
-              <strong className="text-[var(--foreground)]">+</strong> per un nuovo comando.
+              Un&apos;azione <strong className="text-[var(--foreground)]">&quot;Formatta data&quot;</strong>: come data da formattare
+              lascia quella suggerita di default (&quot;Data attuale&quot;); in &quot;Formato data&quot; scegli{" "}
+              <strong className="text-[var(--foreground)]">ISO 8601</strong> e lascia disattivato &quot;Includi il valore orario
+              ISO 8601&quot; — ottieni la data di oggi in formato <code className="text-[var(--foreground)]">yyyy-MM-dd</code> senza
+              digitare nulla. La useremo per ogni dato qui sotto.
             </li>
             <li>
-              Per ogni dato che vuoi inviare (peso, FC a riposo, HRV, passi, VO2 max), aggiungi un&apos;azione{" "}
-              <strong className="text-[var(--foreground)]">&quot;Trova campione sanitario&quot;</strong>, scegli il tipo giusto da
-              Salute (es. Massa corporea, Frequenza cardiaca a riposo, Variabilità frequenza cardiaca, Conteggio passi, VO2
-              massimo) e un intervallo &quot;Oggi&quot;.
-            </li>
-            <li>
-              Dopo ogni &quot;Trova campione sanitario&quot;, aggiungi{" "}
-              <strong className="text-[var(--foreground)]">&quot;Richiedi contenuti URL&quot;</strong>: metodo{" "}
-              <strong className="text-[var(--foreground)]">POST</strong>, URL{" "}
-              <code className="text-[var(--foreground)]">{ingestUrl}</code>, header{" "}
-              <code className="text-[var(--foreground)]">Authorization: Bearer IL_TUO_TOKEN</code> (il token del passo 1), corpo{" "}
-              <strong className="text-[var(--foreground)]">JSON</strong> con i campi:
-              <br />
-              <code className="mt-1 block rounded bg-black/40 p-2 text-[10px]">
-                {`{"metric_type":"weight_kg","value":75.2,"recorded_at":"2026-12-28"}`}
-              </code>
-              dove <code className="text-[var(--foreground)]">value</code> è l&apos;output del campione sanitario trovato sopra e{" "}
-              <code className="text-[var(--foreground)]">recorded_at</code> la data di oggi (puoi usare l&apos;azione &quot;Data e
-              ora&quot; con formato <code className="text-[var(--foreground)]">yyyy-MM-dd</code>).
+              Per ogni dato che vuoi inviare (peso, battito a riposo, HRV, passi, VO2 max), ripeti questo gruppo di 3 azioni:
+              <ol className="mt-1 list-[lower-alpha] space-y-1 pl-4">
+                <li>
+                  <strong className="text-[var(--foreground)]">&quot;Trova campioni di dati sanitari&quot;</strong>: scegli il tipo
+                  (es. Massa corporea, Battito cardiaco a riposo, Variabilità frequenza cardiaca, Passi, VO2 massimo). Imposta{" "}
+                  <strong className="text-[var(--foreground)]">Ordina per</strong> → Data di inizio,{" "}
+                  <strong className="text-[var(--foreground)]">Ordina</strong> → Più recenti prima, e attiva{" "}
+                  <strong className="text-[var(--foreground)]">Limite</strong> impostato a 1 — così prendi sempre l&apos;ultima
+                  misurazione disponibile, anche se Salute non si è ancora sincronizzata oggi. Alla prima volta per ogni tipo, Salute
+                  chiede il permesso: scegli &quot;Tutti i dati registrati e futuri&quot;.
+                </li>
+                <li>
+                  Un&apos;azione <strong className="text-[var(--foreground)]">&quot;Dizionario&quot;</strong> con 3 elementi:{" "}
+                  <code className="text-[var(--foreground)]">metric_type</code> (testo, scrivi il nome esatto, es.{" "}
+                  <code className="text-[var(--foreground)]">weight_kg</code>), <code className="text-[var(--foreground)]">value</code>{" "}
+                  (numero — tocca &quot;Seleziona variabile&quot; e scegli il campione trovato sopra: si imposta da solo sul suo
+                  valore), <code className="text-[var(--foreground)]">recorded_at</code> (testo — scegli la variabile &quot;Data
+                  formattata&quot; creata al passo 2).
+                </li>
+                <li>
+                  Un&apos;azione <strong className="text-[var(--foreground)]">&quot;Ottieni contenuti dell&apos;URL&quot;</strong>:
+                  apri le opzioni (freccia accanto al campo URL), Metodo{" "}
+                  <strong className="text-[var(--foreground)]">POST</strong>, URL{" "}
+                  <code className="text-[var(--foreground)]">{ingestUrl}</code>, in Intestazioni aggiungi{" "}
+                  <code className="text-[var(--foreground)]">Authorization</code> ={" "}
+                  <code className="text-[var(--foreground)]">Bearer IL_TUO_TOKEN</code> (il token del passo 1). Per &quot;Corpo
+                  della richiesta&quot; scegli <strong className="text-[var(--foreground)]">File</strong>, poi &quot;Scegli
+                  variabile&quot; → il Dizionario appena creato: niente campi JSON da aggiungere a mano, Comandi Rapidi lo converte
+                  da solo.
+                </li>
+              </ol>
             </li>
             <li>Tipi di metrica accettati: weight_kg, body_fat_pct, resting_hr, hrv_ms, sleep_hours, steps, vo2max.</li>
-            <li>Esegui il comando una volta per testarlo e concedi l&apos;accesso a Salute quando richiesto.</li>
+            <li>Esegui il comando una volta per testarlo (tasto ▷ in basso) e concedi l&apos;accesso a Salute quando richiesto.</li>
             <li>
               Per farlo girare da solo ogni mattina: app Comandi Rapidi →{" "}
               <strong className="text-[var(--foreground)]">Automazione</strong> → Crea automazione personale → Ora del giorno →
@@ -121,7 +141,8 @@ export default function AppleHealthConnectionCard({ connected, siteUrl }: { conn
           </ol>
           <p className="mt-1 text-[11px] text-[var(--status-warning)]">
             iOS non permette di importare uno Shortcut precostruito da file (serve una firma iCloud che solo l&apos;app Comandi
-            Rapidi di Apple può aggiungere) — va costruito così, sul telefono. Ci vogliono un paio di minuti per 5 dati.
+            Rapidi di Apple può aggiungere) — va costruito così, sul telefono. Più azioni del previsto, ma ognuna è una scelta da
+            menu: zero testo da scrivere a mano a parte il nome della metrica e il token.
           </p>
         </div>
       )}

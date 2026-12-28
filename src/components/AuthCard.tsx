@@ -27,9 +27,9 @@ export default function AuthCard() {
 
   return (
     <div>
-      <h1 className="text-lg font-semibold text-[var(--foreground)]">Bentornato</h1>
+      <h1 className="text-lg font-semibold text-[var(--foreground)]">Accedi ad Athlete OS</h1>
       <p className="mt-1 text-sm text-[var(--foreground-muted)]">
-        Accedi con il tuo account Google — se è la prima volta, il tuo account viene creato automaticamente.
+        Con il tuo account Google. Prima volta? Il tuo account viene creato in automatico, nessuna registrazione a parte.
       </p>
 
       <button

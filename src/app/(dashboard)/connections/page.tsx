@@ -50,6 +50,18 @@ export default async function ConnectionsPage({
       )}
 
       <div className="mt-6 space-y-4">
+        <AppleHealthConnectionCard connected={byProvider.get("apple_health")?.status === "connected"} siteUrl={siteUrl} />
+        <AndroidHealthConnectionCard connected={byProvider.get("android_health")?.status === "connected"} siteUrl={siteUrl} />
+
+        <ApiKeyConnectionCard
+          provider="garmin"
+          title="Garmin (solo per te, uso personale)"
+          description="La Personal API di Garmin è per un singolo utente che legge i propri dati — genera la chiave su connect.garmin.com/app/settings/personalApiToken. Sincronizza frequenza cardiaca a riposo, HRV, sonno, passi e attività; l'invio dei programmi arriverà dopo l'approvazione della Training API business."
+          connected={byProvider.get("garmin")?.status === "connected"}
+          lastSyncedAt={byProvider.get("garmin")?.last_synced_at ?? null}
+          syncUrl="/api/connections/garmin/sync"
+        />
+
         <OAuthConnectionCard
           title="Hevy"
           description="Lettura allenamenti e invio routine — un tap, nessuna chiave da incollare."
@@ -72,18 +84,6 @@ export default async function ConnectionsPage({
           startUrl="/api/connections/strava/start"
           notConfiguredMessage="Serve registrare un'app su strava.com/settings/api e impostare STRAVA_CLIENT_ID/SECRET."
         />
-
-        <ApiKeyConnectionCard
-          provider="garmin"
-          title="Garmin (solo per te, uso personale)"
-          description="La Personal API di Garmin è per un singolo utente che legge i propri dati — genera la chiave su connect.garmin.com/app/settings/personalApiToken. Sincronizza frequenza cardiaca a riposo, HRV, sonno, passi e attività; l'invio dei programmi arriverà dopo l'approvazione della Training API business."
-          connected={byProvider.get("garmin")?.status === "connected"}
-          lastSyncedAt={byProvider.get("garmin")?.last_synced_at ?? null}
-          syncUrl="/api/connections/garmin/sync"
-        />
-
-        <AppleHealthConnectionCard connected={byProvider.get("apple_health")?.status === "connected"} siteUrl={siteUrl} />
-        <AndroidHealthConnectionCard connected={byProvider.get("android_health")?.status === "connected"} siteUrl={siteUrl} />
       </div>
     </div>
   );

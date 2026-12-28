@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Dumbbell, Link2, Users, type LucideIcon } from "lucide-react";
+import { Activity, Dumbbell, Link2, ScrollText, Users, type LucideIcon } from "lucide-react";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -14,6 +14,7 @@ function navItems(isSuperadmin: boolean): NavItem[] {
   ];
   if (isSuperadmin) {
     base.push({ href: "/admin/athletes", label: "Atleti", icon: Users });
+    base.push({ href: "/admin/access-log", label: "Log", icon: ScrollText });
   }
   return base;
 }

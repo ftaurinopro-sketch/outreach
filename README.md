@@ -22,25 +22,36 @@ modificare routing o route handler, leggi `node_modules/next/dist/docs/`.
    - Supabase (URL, anon key, service role key) da Project Settings → API
    - `CONNECTION_ENCRYPTION_KEY`: `openssl rand -base64 32`
    - `SUPERADMIN_EMAILS`: la tua email, per diventare super admin da subito
-   - `ANTHROPIC_API_KEY`: per il parsing PDF dei programmi (modulo successivo)
+   - `ANTHROPIC_API_KEY`: per il parsing PDF dei programmi
    - Strava (opzionale): registra un'app su strava.com/settings/api
-3. Applica le migration in `supabase/migrations/` (in ordine, dalla dashboard
-   SQL editor di Supabase o via CLI) — in particolare `0019_athlete_os.sql`,
-   l'ultima, che aggiunge lo schema di questo progetto.
-4. `npm run dev`
+3. **Login (Google, obbligatorio)**: crea un OAuth client "Web application" su
+   Google Cloud Console, con redirect URI = l'URL del tuo progetto Supabase
+   + `/auth/v1/callback` (Supabase te lo mostra già pronto), poi incolla
+   Client ID/Secret in Supabase Dashboard → Authentication → Providers →
+   Google. Nessuna variabile d'ambiente in questo repo per questo.
+4. Applica le migration in `supabase/migrations/` (in ordine, dalla dashboard
+   SQL editor di Supabase o via CLI) — in particolare `0020_access_log.sql`,
+   l'ultima.
+5. `npm run dev`
 
 ## Moduli
 
+- **Login**: solo Google in questa fase — un utente nuovo viene creato in
+  automatico al primo accesso, non c'è un flusso di registrazione separato.
 - **Home**: dashboard corpo (recovery ring, peso/composizione/HRV/sonno/passi,
   grafico peso 30gg, stato dei dispositivi collegati). Dati da wearable o
   inseriti a mano (pulsante +).
 - **Connessioni**: Hevy e Garmin via API key personale; Strava via OAuth;
   Apple Watch via un Apple Shortcut che l'atleta configura sul suo iPhone
   (HealthKit non è leggibile dal web, è l'unica via senza app nativa).
-- **Programmi**: in arrivo — builder manuale + upload PDF→AI, poi invio a
-  Hevy/Garmin.
+- **Programmi**: builder manuale (settimane → giorni → esercizi) + upload
+  PDF→AI (rivedibile prima di salvare), invio a Hevy (best-effort, Garmin in
+  attesa di approvazione).
 - **Atleti** (solo super admin): invita nuovi atleti via email, promuovi/
   rimuovi.
+- **Log accessi** (solo super admin, solo l'email in `SUPERADMIN_EMAILS`):
+  ultimo accesso per utente + storico login (quando, IP, user agent),
+  registrato a ogni login Google in `/auth/callback`.
 
 ## Integrazioni — cosa è davvero possibile (dicembre 2026)
 

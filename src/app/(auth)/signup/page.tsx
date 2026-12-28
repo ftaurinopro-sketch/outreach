@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
-// Signup and login are the same "log in with LinkedIn" flow now — no
-// separate account-creation step. Land on the register tab for continuity.
+// Signup and login are the same "continue with Google" flow — Supabase
+// creates the account on first sign-in, no separate registration step.
 export default function SignupPage() {
-  redirect("/login?mode=register");
+  redirect("/login");
 }

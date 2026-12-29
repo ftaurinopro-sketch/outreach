@@ -39,7 +39,7 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
     return (
       <svg viewBox={VB} className="w-full overflow-visible">
         {neutral.map((s) => (
-          <path key={s.key} d={s.d} fill="var(--surface-raised)" stroke="var(--background)" strokeWidth={1.5} />
+          <path key={s.key} d={s.d} fill="var(--surface-raised)" stroke="var(--background)" strokeWidth={0.8} />
         ))}
 
         {views.map(({ region, value }) => {
@@ -59,7 +59,7 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
                   d={d}
                   fill={tier.grad ?? tier.swatch}
                   stroke={isHovered ? "var(--foreground)" : "var(--background)"}
-                  strokeWidth={isHovered ? 2 : 1.5}
+                  strokeWidth={isHovered ? 1.1 : 0.8}
                 />
               ))}
             </g>
@@ -89,7 +89,7 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
             <stop offset="100%" stopColor="#eb6263" />
           </linearGradient>
           <filter id="muscle-glow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="3.2" result="blur" />
+            <feGaussianBlur stdDeviation="1.6" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />

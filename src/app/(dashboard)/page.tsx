@@ -4,6 +4,7 @@ import { createSupabaseUserClient } from "@/lib/supabase/user";
 import { hasSupabaseConfig } from "@/lib/supabase/server";
 import { getRecentMetrics, latestAndDelta } from "@/lib/bodyMetrics/queries";
 import { buildInsightHeadline } from "@/lib/bodyMetrics/insight";
+import { computeRecoveryScore } from "@/lib/bodyMetrics/recovery";
 import { METRIC_LABELS, METRIC_UNITS } from "@/lib/bodyMetrics/types";
 import { isSuperadminUser } from "@/lib/auth/superadmin";
 import { listAthletes } from "@/lib/auth/listAthletes";
@@ -47,7 +48,31 @@ export default async function HomePage() {
   const athletes = isSuperadmin && hasSupabaseConfig() ? await listAthletes(user.id) : [];
 
   const { data: races } = await supabase.from("races").select("*").order("race_date", { ascending: true });
-  const headline = buildInsightHeadline(metrics);
+  const recoveryResult = computeRecoveryScore(metrics);
+
+  // The headline leads with recovery whenever we can say anything about it —
+  // wearable-reported or computed from raw HRV/RHR/sleep — since that's the
+  // single most actionable number on the page; otherwise falls back to
+  // whatever buildInsightHeadline can tell from the next metric in its
+  // priority order.
+  let headlineLead = "Il tuo corpo, oggi.";
+  let headlineAccent = "";
+  let headlineColor = "var(--series-blue)";
+  if (recoveryResult) {
+    headlineLead = `Il recovery è a ${recoveryResult.score}.`;
+    const topDriver = recoveryResult.drivers[0];
+    headlineAccent = topDriver
+      ? `${topDriver.label} ${topDriver.detail}.`
+      : recoveryResult.score >= 67
+        ? "Pronto a spingere."
+        : recoveryResult.score >= 34
+          ? "Recupero parziale."
+          : "Serve riposo.";
+    headlineColor = recoveryResult.score >= 67 ? "var(--status-good)" : recoveryResult.score >= 34 ? "var(--status-warning)" : "var(--status-critical)";
+  } else {
+    headlineLead = buildInsightHeadline(metrics) ?? headlineLead;
+  }
+
   const heatmap = await getTrainingHeatmap(supabase, user.id);
   const hasUpcomingRace = (races ?? []).some((r) => daysUntil(r.race_date) >= 0);
   const weeklyTrend = hasUpcomingRace ? null : await getWeeklyVolumeTrend(supabase, user.id);
@@ -87,7 +112,7 @@ export default async function HomePage() {
           {new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}
         </p>
         <h1 className="mt-1 text-xl font-semibold leading-snug text-[var(--foreground)]">
-          {headline ?? "Il tuo corpo, oggi."}
+          {headlineLead} {headlineAccent && <span style={{ color: headlineColor }}>{headlineAccent}</span>}
         </h1>
       </header>
 
@@ -108,7 +133,13 @@ export default async function HomePage() {
       )}
 
       <div className="mb-6">
-        <RecoveryRing score={recovery.latest} sparklineValues={sparkline(metrics.recovery_score)} deltaVs7d={recovery.deltaVs7d} />
+        <RecoveryRing
+          score={recoveryResult?.score ?? null}
+          sparklineValues={recoveryResult?.source === "wearable" ? sparkline(metrics.recovery_score) : undefined}
+          deltaVs7d={recoveryResult?.source === "wearable" ? recovery.deltaVs7d : undefined}
+          drivers={recoveryResult?.drivers}
+          source={recoveryResult?.source}
+        />
       </div>
 
       {hasUpcomingRace ? (

@@ -6,15 +6,20 @@ import type { MuscleGroupVolume } from "@/lib/strength/queries";
 
 const VB = `0 0 ${BODY_VIEWBOX_W} ${BODY_VIEWBOX_H}`;
 
-// Sequential, single hue in 4 discrete bins, matched to a gradient def
-// below — bins stay easy to compare at this size, the gradient gives
-// each one depth instead of a flat fill.
-function bin(value: number, max: number): 0 | 1 | 2 | 3 {
-  if (value <= 0 || max <= 0) return 0;
-  const ratio = value / max;
-  if (ratio > 0.7) return 3;
-  if (ratio > 0.4) return 2;
-  return 1;
+// Fixed thresholds (hard sets in the last 28 days), not relative to your
+// own max — so "untrained" always means the same thing across sessions.
+const TIERS = [
+  { max: 0, grad: null, label: "Non allenato", swatch: "var(--surface-raised)" },
+  { max: 7, grad: "url(#tier-1)", label: "Fino a 7", swatch: "var(--series-blue)" },
+  { max: 15, grad: "url(#tier-2)", label: "8–15", swatch: "var(--series-orange)" },
+  { max: Infinity, grad: "url(#tier-3)", label: "16+", swatch: "var(--series-red)" },
+] as const;
+
+function tierOf(value: number): 0 | 1 | 2 | 3 {
+  if (value <= 0) return 0;
+  if (value <= 7) return 1;
+  if (value <= 15) return 2;
+  return 3;
 }
 
 export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[] }) {
@@ -25,7 +30,6 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
     region: r,
     value: r.muscles.reduce((sum, m) => sum + (volumeByMuscle.get(m) ?? 0), 0),
   }));
-  const maxValue = Math.max(1, ...regionValues.map((r) => r.value));
 
   const unmapped = volumes.filter((v) => !BODY_REGIONS.some((r) => r.muscles.includes(v.muscleGroup)));
 
@@ -34,34 +38,12 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
     const neutral = [...NEUTRAL_SHARED, ...(view === "front" ? NEUTRAL_FRONT_ONLY : NEUTRAL_BACK_ONLY)];
     return (
       <svg viewBox={VB} className="w-full overflow-visible">
-        <defs>
-          <linearGradient id="muscle-1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#5fa7f2" />
-            <stop offset="100%" stopColor="#2f6fc2" />
-          </linearGradient>
-          <linearGradient id="muscle-2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4f9bf0" />
-            <stop offset="100%" stopColor="#2563c7" />
-          </linearGradient>
-          <linearGradient id="muscle-3" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8ec3ff" />
-            <stop offset="100%" stopColor="#338ced" />
-          </linearGradient>
-          <filter id="muscle-glow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="3.2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
         {neutral.map((s) => (
-          <rect key={s.key} x={s.x} y={s.y} width={s.w} height={s.h} rx={s.rx} fill="var(--surface-raised)" stroke="var(--hairline)" strokeWidth={1} />
+          <path key={s.key} d={s.d} fill="var(--surface-raised)" stroke="var(--background)" strokeWidth={1.5} />
         ))}
 
         {views.map(({ region, value }) => {
-          const b = bin(value, maxValue);
+          const tier = TIERS[tierOf(value)];
           const isHovered = hovered === region.key;
           return (
             <g
@@ -69,20 +51,15 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
               onMouseEnter={() => setHovered(region.key)}
               onMouseLeave={() => setHovered(null)}
               style={{ cursor: "pointer" }}
-              filter={b === 3 ? "url(#muscle-glow)" : undefined}
+              filter={tierOf(value) === 3 ? "url(#muscle-glow)" : undefined}
             >
-              {region.shapes.map((s, i) => (
-                <rect
+              {region.shapes.map((d, i) => (
+                <path
                   key={i}
-                  x={s.x}
-                  y={s.y}
-                  width={s.w}
-                  height={s.h}
-                  rx={s.rx}
-                  fill={b === 0 ? "var(--surface-raised)" : `url(#muscle-${b})`}
+                  d={d}
+                  fill={tier.grad ?? tier.swatch}
                   stroke={isHovered ? "var(--foreground)" : "var(--background)"}
-                  strokeWidth={isHovered ? 1.5 : 1.5}
-                  opacity={isHovered ? 1 : b === 0 ? 1 : 0.92}
+                  strokeWidth={isHovered ? 2 : 1.5}
                 />
               ))}
             </g>
@@ -97,10 +74,34 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
 
   return (
     <div>
+      <svg width={0} height={0} style={{ position: "absolute" }}>
+        <defs>
+          <linearGradient id="tier-1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#5fa7f2" />
+            <stop offset="100%" stopColor="#2f6fc2" />
+          </linearGradient>
+          <linearGradient id="tier-2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f2a35f" />
+            <stop offset="100%" stopColor="#c2622f" />
+          </linearGradient>
+          <linearGradient id="tier-3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ff8f8f" />
+            <stop offset="100%" stopColor="#eb6263" />
+          </linearGradient>
+          <filter id="muscle-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+      </svg>
+
       <div className="relative grid grid-cols-2 gap-6 px-2">
         <div
           className="pointer-events-none absolute inset-0 opacity-60"
-          style={{ background: "radial-gradient(ellipse 70% 60% at 50% 35%, color-mix(in srgb, var(--series-blue) 16%, transparent), transparent)" }}
+          style={{ background: "radial-gradient(ellipse 70% 60% at 50% 35%, color-mix(in srgb, var(--series-blue) 14%, transparent), transparent)" }}
         />
         <div className="relative">
           <p className="mb-2 text-center text-[11px] font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Davanti</p>
@@ -123,8 +124,17 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
             serie dure
           </span>
         ) : (
-          "Tocca un gruppo muscolare — serie dure, ultimi 28 giorni"
+          "Serie dure per gruppo muscolare, ultimi 28 giorni"
         )}
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-white/5 pt-3">
+        {TIERS.map((t) => (
+          <span key={t.label} className="flex items-center gap-1.5 text-xs text-[var(--foreground-muted)]">
+            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: t.swatch }} />
+            {t.label}
+          </span>
+        ))}
       </div>
 
       {unmapped.length > 0 && (

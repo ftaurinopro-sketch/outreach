@@ -7,7 +7,7 @@ export default function AndroidHealthConnectionCard({ connected, siteUrl }: { co
   const ingestUrl = `${siteUrl}/api/connections/android-health/ingest`;
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+    <div className="rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-[var(--foreground)]">Android (Health Connect)</p>

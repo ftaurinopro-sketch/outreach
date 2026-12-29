@@ -23,7 +23,7 @@ export default function PushPanel({ programId, connectedProviders }: { programId
   const hevyConnected = connectedProviders.includes("hevy");
 
   return (
-    <div className="mb-5 rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+    <div className="mb-5 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
       <p className="mb-3 text-sm font-medium text-[var(--foreground)]">Invia il programma</p>
       <div className="flex flex-wrap gap-2">
         {hevyConnected ? (

@@ -23,7 +23,7 @@ export default function GeneralReadinessCard({
   const byKey = new Map(readiness.map((r) => [r.key, r]));
 
   return (
-    <div className="mb-5 rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+    <div className="mb-5 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
       <p className="text-base font-semibold text-[var(--foreground)]">
         Nessuna gara in programma. Fase: {phase.label}.
       </p>

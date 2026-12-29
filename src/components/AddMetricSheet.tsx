@@ -57,7 +57,7 @@ export default function AddMetricSheet() {
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 md:items-center">
-          <div className="w-full max-w-sm rounded-t-2xl border border-white/10 bg-[var(--surface)] p-5 pb-8 md:rounded-2xl md:pb-5">
+          <div className="w-full max-w-sm rounded-t-2xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-5 pb-8 md:rounded-2xl md:pb-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-base font-semibold text-[var(--foreground)]">Aggiungi misurazione</h2>
               <button type="button" onClick={() => setOpen(false)} aria-label="Chiudi">

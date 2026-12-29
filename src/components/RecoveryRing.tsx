@@ -68,7 +68,7 @@ export default function RecoveryRing({
 
   if (score === null) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-[var(--surface)] p-6">
+      <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-6">
         <div
           className="flex items-center justify-center rounded-full border-4 border-dashed"
           style={{ width: size, height: size, borderColor: "var(--hairline)" }}
@@ -85,7 +85,7 @@ export default function RecoveryRing({
   const dash = (animated / 100) * circumference;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-[var(--surface)] p-6">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-6">
       <div className="relative" style={{ width: size, height: size }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
           <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--hairline)" strokeWidth={stroke} />

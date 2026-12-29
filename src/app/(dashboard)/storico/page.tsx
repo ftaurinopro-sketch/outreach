@@ -1,3 +1,4 @@
+import { Flag, CalendarDays, BarChart3, History } from "lucide-react";
 import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import { getMonthCalendar } from "@/lib/training/calendar";
 import { getYearInReview } from "@/lib/training/yearInReview";
@@ -7,6 +8,7 @@ import AllRacesTimeline from "@/components/AllRacesTimeline";
 import MonthCalendarGrid from "@/components/MonthCalendarGrid";
 import YearInReviewSection from "@/components/YearInReviewSection";
 import RecentSessionsList from "@/components/RecentSessionsList";
+import SectionHeader from "@/components/SectionHeader";
 
 export default async function StoricoPage() {
   const supabase = await createSupabaseUserClient();
@@ -22,20 +24,20 @@ export default async function StoricoPage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 sm:py-8">
-      <h1 className="text-xl font-semibold text-[var(--foreground)]">Piano & storico</h1>
+    <div className="mx-auto max-w-4xl px-6 py-8 lg:px-10 lg:py-10">
+      <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">Piano & storico</h1>
       <p className="mt-1 text-sm text-[var(--foreground-muted)]">Le tue gare, il mese in corso, l&apos;anno intero.</p>
 
-      <p className="mb-2 mt-6 text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Piano gara</p>
+      <SectionHeader icon={Flag} label="Piano gara" />
       <AllRacesTimeline races={(races ?? []) as RaceRow[]} />
 
-      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Questo mese</p>
+      <SectionHeader icon={CalendarDays} label="Questo mese" />
       <MonthCalendarGrid calendar={calendar} />
 
-      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Anno in rassegna</p>
+      <SectionHeader icon={BarChart3} label="Anno in rassegna" />
       <YearInReviewSection data={yearReview} />
 
-      <p className="mb-2 mt-6 text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Sessioni recenti</p>
+      <SectionHeader icon={History} label="Sessioni recenti" />
       <RecentSessionsList sessions={recentSessions} />
     </div>
   );

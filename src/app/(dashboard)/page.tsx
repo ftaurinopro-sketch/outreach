@@ -19,6 +19,7 @@ import RaceCountdownCard from "@/components/RaceCountdownCard";
 import AddRaceSheet from "@/components/AddRaceSheet";
 import TrainingHeatmap from "@/components/TrainingHeatmap";
 import GeneralReadinessCard from "@/components/GeneralReadinessCard";
+import GlassCard from "@/components/GlassCard";
 
 const PROVIDER_LABELS: Record<string, string> = {
   hevy: "Hevy",
@@ -104,12 +105,12 @@ export default async function HomePage() {
   ).map((s) => ({ ...s, points: (s.points ?? []).map((p) => ({ date: p.recorded_at, value: p.value })) }));
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
-      <header className="mb-6">
+    <div className="mx-auto max-w-7xl px-6 py-8 lg:px-10 lg:py-10">
+      <header className="mb-8">
         <p className="text-xs uppercase tracking-wide text-[var(--foreground-muted)]">
           {new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}
         </p>
-        <h1 className="mt-1 text-xl font-semibold leading-snug text-[var(--foreground)]">
+        <h1 className="mt-1 text-2xl font-semibold leading-snug tracking-tight text-[var(--foreground)] lg:text-3xl">
           {headlineLead} {headlineAccent && <span style={{ color: headlineColor }}>{headlineAccent}</span>}
         </h1>
       </header>
@@ -117,7 +118,7 @@ export default async function HomePage() {
       {!hasAnyData && (
         <Link
           href="/connections"
-          className="mb-6 flex items-center gap-3 rounded-xl border border-white/10 bg-[var(--surface)] p-4 text-sm"
+          className="mb-6 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4 text-sm"
         >
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--series-blue)]/15">
             <Link2 className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
@@ -130,70 +131,80 @@ export default async function HomePage() {
         </Link>
       )}
 
-      <div className="mb-6">
-        <RecoveryRing
-          score={recoveryResult?.score ?? null}
-          sparklineValues={recoveryResult?.source === "wearable" ? sparkline(metrics.recovery_score) : undefined}
-          deltaVs7d={recoveryResult?.source === "wearable" ? recovery.deltaVs7d : undefined}
-          drivers={recoveryResult?.drivers}
-          source={recoveryResult?.source}
-        />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <RecoveryRing
+            score={recoveryResult?.score ?? null}
+            sparklineValues={recoveryResult?.source === "wearable" ? sparkline(metrics.recovery_score) : undefined}
+            deltaVs7d={recoveryResult?.source === "wearable" ? recovery.deltaVs7d : undefined}
+            drivers={recoveryResult?.drivers}
+            source={recoveryResult?.source}
+          />
+        </div>
+
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          {hasUpcomingRace ? (
+            <RaceCountdownCard races={(races ?? []) as RaceRow[]} />
+          ) : generalPhase ? (
+            <GeneralReadinessCard phase={generalPhase} readiness={readiness} />
+          ) : (
+            <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.025] backdrop-blur-xl p-4">
+              <p className="text-sm text-[var(--foreground-muted)]">
+                Nessuna gara in programma — aggiungine una, o collega Strava per vedere qui in che fase ti trovi.
+              </p>
+            </div>
+          )}
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <StatTile label={METRIC_LABELS.weight_kg} value={weight.latest} unit={METRIC_UNITS.weight_kg} delta={weight.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.weight_kg)} color="var(--series-blue)" />
+            <StatTile label={METRIC_LABELS.body_fat_pct} value={bodyFat.latest} unit={METRIC_UNITS.body_fat_pct} delta={bodyFat.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.body_fat_pct)} color="var(--series-yellow)" />
+            <StatTile label={METRIC_LABELS.resting_hr} value={restingHr.latest} unit={METRIC_UNITS.resting_hr} delta={restingHr.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.resting_hr)} color="var(--series-red)" />
+            <StatTile label={METRIC_LABELS.hrv_ms} value={hrv.latest} unit={METRIC_UNITS.hrv_ms} delta={hrv.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.hrv_ms)} color="var(--series-violet)" />
+            <StatTile label={METRIC_LABELS.sleep_hours} value={sleep.latest} unit={METRIC_UNITS.sleep_hours} delta={sleep.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.sleep_hours)} color="var(--series-aqua)" />
+            <StatTile label={METRIC_LABELS.steps} value={steps.latest} unit={METRIC_UNITS.steps} delta={steps.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.steps)} color="var(--series-orange)" />
+          </div>
+        </div>
+
+        <div className="lg:col-span-12">
+          <MetricsTrendCard series={trendSeries} defaultKey="recovery_score" />
+        </div>
+
+        <div className="lg:col-span-12">
+          <TrainingHeatmap
+            byDay={heatmap.byDay}
+            totalHours={heatmap.totalHours}
+            totalSessions={heatmap.totalSessions}
+            stravaConnected={connectedSet.has("strava")}
+          />
+        </div>
+
+        <div className="lg:col-span-12">
+          <GlassCard>
+            <p className="mb-3 text-sm font-medium text-[var(--foreground)]">Dispositivi collegati</p>
+            <div className="flex flex-wrap gap-2">
+              {Object.entries(PROVIDER_LABELS).map(([key, label]) => {
+                const connected = connectedSet.has(key);
+                return (
+                  <Link
+                    key={key}
+                    href="/connections"
+                    className="rounded-full border px-3 py-1.5 text-xs font-medium"
+                    style={{
+                      borderColor: connected ? "var(--status-good)" : "rgba(255,255,255,0.1)",
+                      color: connected ? "var(--status-good)" : "var(--foreground-muted)",
+                    }}
+                  >
+                    {connected ? "● " : "○ "}
+                    {label}
+                  </Link>
+                );
+              })}
+            </div>
+          </GlassCard>
+        </div>
       </div>
 
-      {hasUpcomingRace ? (
-        <RaceCountdownCard races={(races ?? []) as RaceRow[]} />
-      ) : generalPhase ? (
-        <GeneralReadinessCard phase={generalPhase} readiness={readiness} />
-      ) : (
-        <div className="mb-5 rounded-xl border border-dashed border-white/15 bg-[var(--surface)] p-4">
-          <p className="text-sm text-[var(--foreground-muted)]">
-            Nessuna gara in programma — aggiungine una, o collega Strava per vedere qui in che fase ti trovi.
-          </p>
-        </div>
-      )}
       <AddRaceSheet currentUserId={user.id} athletes={athletes} />
-
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatTile label={METRIC_LABELS.weight_kg} value={weight.latest} unit={METRIC_UNITS.weight_kg} delta={weight.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.weight_kg)} color="var(--series-blue)" />
-        <StatTile label={METRIC_LABELS.body_fat_pct} value={bodyFat.latest} unit={METRIC_UNITS.body_fat_pct} delta={bodyFat.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.body_fat_pct)} color="var(--series-yellow)" />
-        <StatTile label={METRIC_LABELS.resting_hr} value={restingHr.latest} unit={METRIC_UNITS.resting_hr} delta={restingHr.deltaVs7d} goodDirection="down" sparklineValues={sparkline(metrics.resting_hr)} color="var(--series-red)" />
-        <StatTile label={METRIC_LABELS.hrv_ms} value={hrv.latest} unit={METRIC_UNITS.hrv_ms} delta={hrv.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.hrv_ms)} color="var(--series-violet)" />
-        <StatTile label={METRIC_LABELS.sleep_hours} value={sleep.latest} unit={METRIC_UNITS.sleep_hours} delta={sleep.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.sleep_hours)} color="var(--series-aqua)" />
-        <StatTile label={METRIC_LABELS.steps} value={steps.latest} unit={METRIC_UNITS.steps} delta={steps.deltaVs7d} goodDirection="up" sparklineValues={sparkline(metrics.steps)} color="var(--series-orange)" />
-      </div>
-
-      <MetricsTrendCard series={trendSeries} defaultKey="recovery_score" />
-
-      <TrainingHeatmap
-        byDay={heatmap.byDay}
-        totalHours={heatmap.totalHours}
-        totalSessions={heatmap.totalSessions}
-        stravaConnected={connectedSet.has("strava")}
-      />
-
-      <div className="mb-6 rounded-xl border border-white/10 bg-[var(--surface)] p-4">
-        <p className="mb-3 text-sm font-medium text-[var(--foreground)]">Dispositivi collegati</p>
-        <div className="flex flex-wrap gap-2">
-          {Object.entries(PROVIDER_LABELS).map(([key, label]) => {
-            const connected = connectedSet.has(key);
-            return (
-              <Link
-                key={key}
-                href="/connections"
-                className="rounded-full border px-3 py-1.5 text-xs font-medium"
-                style={{
-                  borderColor: connected ? "var(--status-good)" : "rgba(255,255,255,0.1)",
-                  color: connected ? "var(--status-good)" : "var(--foreground-muted)",
-                }}
-              >
-                {connected ? "● " : "○ "}
-                {label}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
       <AddMetricSheet />
     </div>
   );

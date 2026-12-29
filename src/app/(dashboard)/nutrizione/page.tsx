@@ -17,8 +17,8 @@ export default async function NutrizionePage() {
   const todayTotals = sumMacros(todayLogs);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 sm:py-8">
-      <h1 className="text-xl font-semibold text-[var(--foreground)]">Nutrizione</h1>
+    <div className="mx-auto max-w-4xl px-6 py-8 lg:px-10 lg:py-10">
+      <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">Nutrizione</h1>
       <p className="mt-1 text-sm text-[var(--foreground-muted)]">Macro di oggi rispetto al tuo target, e il trend proteine.</p>
 
       <div className="mt-6">

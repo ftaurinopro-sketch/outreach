@@ -6,7 +6,7 @@ export default function AllRacesTimeline({ races }: { races: RaceRow[] }) {
 
   if (upcoming.length === 0) {
     return (
-      <div className="mb-6 rounded-xl border border-dashed border-white/15 bg-[var(--surface)] p-4">
+      <div className="mb-6 rounded-xl border border-dashed border-white/15 bg-white/[0.025] backdrop-blur-xl p-4">
         <p className="text-sm text-[var(--foreground-muted)]">Nessuna gara in programma — aggiungine una dalla home.</p>
       </div>
     );
@@ -17,7 +17,7 @@ export default function AllRacesTimeline({ races }: { races: RaceRow[] }) {
       {upcoming.map((race) => {
         const days = daysUntil(race.race_date);
         return (
-          <div key={race.id} className="rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+          <div key={race.id} className="rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-sm font-semibold text-[var(--foreground)]">{race.name}</p>
               <p className="text-xs text-[var(--foreground-muted)]">

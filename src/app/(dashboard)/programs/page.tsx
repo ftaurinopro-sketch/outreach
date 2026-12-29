@@ -20,12 +20,13 @@ export default async function ProgramsPage() {
     .order("updated_at", { ascending: false });
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 sm:py-8">
+    <div className="mx-auto max-w-4xl px-6 py-8 lg:px-10 lg:py-10">
       <div className="mb-5 flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-[var(--foreground)]">Programmi</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">Programmi</h1>
         <Link
           href="/programs/new"
-          className="flex items-center gap-1 rounded-lg bg-[var(--series-blue)] px-3 py-2 text-sm font-semibold text-white hover:opacity-90"
+          className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(51,140,237,0.6)] transition hover:opacity-90"
+          style={{ background: "linear-gradient(135deg, #5fa7f2, var(--series-blue))" }}
         >
           <Plus className="h-4 w-4" /> Nuovo
         </Link>
@@ -46,7 +47,7 @@ export default async function ProgramsPage() {
             <Link
               key={p.id}
               href={`/programs/${p.id}`}
-              className="flex items-center justify-between rounded-xl border border-white/10 bg-[var(--surface)] px-4 py-3"
+              className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl px-4 py-3"
             >
               <span className="text-sm font-medium text-[var(--foreground)]">{p.title}</span>
               <span className="text-xs font-medium" style={{ color: STATUS_COLORS[p.status] }}>

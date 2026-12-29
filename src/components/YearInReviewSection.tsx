@@ -34,7 +34,7 @@ export default function YearInReviewSection({ data }: { data: YearInReview }) {
 
   if (data.totalSessions === 0) {
     return (
-      <div className="mb-6 rounded-xl border border-dashed border-white/15 bg-[var(--surface)] p-4">
+      <div className="mb-6 rounded-xl border border-dashed border-white/15 bg-white/[0.025] backdrop-blur-xl p-4">
         <p className="text-sm text-[var(--foreground-muted)]">
           Nessuna sessione sincronizzata nel {data.year} — collega Strava o Garmin per vedere qui il tuo anno.
         </p>
@@ -43,7 +43,7 @@ export default function YearInReviewSection({ data }: { data: YearInReview }) {
   }
 
   return (
-    <div className="mb-6 rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+    <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-base font-semibold text-[var(--foreground)]">

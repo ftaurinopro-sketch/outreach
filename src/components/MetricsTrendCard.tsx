@@ -30,7 +30,7 @@ export default function MetricsTrendCard({ series, defaultKey }: { series: Serie
   const change = Number((latest.value - first.value).toFixed(1));
 
   return (
-    <div className="mb-6 rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+    <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
       <div className="flex flex-wrap gap-2 overflow-x-auto">
         {available.map((s) => (
           <button

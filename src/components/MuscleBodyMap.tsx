@@ -38,28 +38,44 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
     const neutral = [...NEUTRAL_SHARED, ...(view === "front" ? NEUTRAL_FRONT_ONLY : NEUTRAL_BACK_ONLY)];
     return (
       <svg viewBox={VB} className="w-full overflow-visible">
-        {neutral.map((s) => (
-          <path key={s.key} d={s.d} fill="var(--surface-raised)" stroke="var(--background)" strokeWidth={0.8} />
-        ))}
+        {/* One shared soft-focus pass over the whole figure melts the seams between
+            adjacent muscle polygons into a continuous silhouette instead of a set of
+            separately-outlined plates. */}
+        <g filter="url(#body-smooth)">
+          {neutral.map((s) => (
+            <path key={s.key} d={s.d} fill="var(--surface-raised)" stroke="none" />
+          ))}
 
-        {views.map(({ region, value }) => {
-          const tier = TIERS[tierOf(value)];
+          {views.map(({ region, value }) => {
+            const tier = TIERS[tierOf(value)];
+            return (
+              <g key={region.key} filter={tierOf(value) === 3 ? "url(#muscle-glow)" : undefined}>
+                {region.shapes.map((d, i) => (
+                  <path key={i} d={d} fill={tier.grad ?? tier.swatch} stroke="none" />
+                ))}
+              </g>
+            );
+          })}
+        </g>
+
+        {/* Crisp hover hit-areas and highlight ring, drawn outside the blur pass. */}
+        {views.map(({ region }) => {
           const isHovered = hovered === region.key;
           return (
             <g
-              key={region.key}
+              key={`${region.key}-hit`}
               onMouseEnter={() => setHovered(region.key)}
               onMouseLeave={() => setHovered(null)}
               style={{ cursor: "pointer" }}
-              filter={tierOf(value) === 3 ? "url(#muscle-glow)" : undefined}
             >
               {region.shapes.map((d, i) => (
                 <path
                   key={i}
                   d={d}
-                  fill={tier.grad ?? tier.swatch}
-                  stroke={isHovered ? "var(--foreground)" : "var(--background)"}
-                  strokeWidth={isHovered ? 1.1 : 0.8}
+                  fill="transparent"
+                  stroke={isHovered ? "var(--foreground)" : "none"}
+                  strokeWidth={1.1}
+                  strokeOpacity={0.9}
                 />
               ))}
             </g>
@@ -94,6 +110,9 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
+          </filter>
+          <filter id="body-smooth" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="0.9" />
           </filter>
         </defs>
       </svg>

@@ -35,5 +35,9 @@ create policy "strength_sets_all_own" on strength_sets for all
 create index if not exists strength_sets_user_date_idx on strength_sets (user_id, performed_at desc);
 
 -- hevy_exercise_templates is a shared cache (Hevy's own exercise library,
--- the same for every user), not per-user data, so it carries no RLS policy
--- and is only ever written by the sync route with the service client.
+-- the same for every user), not per-user data — readable and writable by
+-- any authenticated user rather than scoped per-owner like every other
+-- table here.
+alter table hevy_exercise_templates enable row level security;
+drop policy if exists "hevy_exercise_templates_all" on hevy_exercise_templates;
+create policy "hevy_exercise_templates_all" on hevy_exercise_templates for all using (true) with check (true);

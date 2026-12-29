@@ -1,4 +1,5 @@
 import Sidebar from "@/components/Sidebar";
+import BackgroundPhoto from "@/components/BackgroundPhoto";
 import { createSupabaseUserClient, getCurrentUser, hasSupabaseAuthConfig } from "@/lib/supabase/user";
 import { isSuperadminUser } from "@/lib/auth/superadmin";
 
@@ -27,26 +28,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--background)]">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url(https://images.unsplash.com/photo-1604223190546-a43e4c7f29d7?q=80&w=1600&auto=format&fit=crop)",
-            filter: "blur(22px) saturate(1.2)",
-            transform: "scale(1.1)",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(5,5,8,0.6) 0%, rgba(5,5,8,0.3) 15%, rgba(5,5,8,0.15) 45%, rgba(5,5,8,0.25) 70%, rgba(5,5,8,0.5) 100%)",
-          }}
-        />
-        <p className="absolute bottom-2 right-3 text-[10px] text-white/25">Photo: Sven Pieren on Unsplash</p>
-      </div>
+      <BackgroundPhoto
+        src="https://images.unsplash.com/photo-1604223190546-a43e4c7f29d7?q=80&w=1920&auto=format&fit=crop"
+        credit="Photo: Sven Pieren on Unsplash"
+      />
       <Sidebar isSuperadmin={isSuperadmin} />
-      <main className="relative min-h-screen overflow-y-auto pb-28 sm:pt-14">{children}</main>
+      <main className="relative min-h-screen overflow-y-auto pb-24 sm:pb-0 sm:pl-16">{children}</main>
     </div>
   );
 }

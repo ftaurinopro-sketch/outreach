@@ -1,22 +1,52 @@
 @import "tailwindcss";
 
 /*
- * Athlete OS — dark, data-dense theme (validated palette, see the dataviz
- * skill's references/palette.md). This app is dark-only by product choice
- * (Whoop-style "data pops on black"), not a light/dark toggle — every color
- * below is the dark-mode step already.
+ * Athlete OS — "Glass + Color" theme (see the Tarin dashboard spec): the
+ * athlete's own training photo behind a dark wash, frosted cards, and one
+ * fixed color per metric so the same quantity reads as the same color
+ * everywhere (a chart, a tag, a calendar block, a nav icon).
  */
 :root {
-  --background: #0b0b0b; /* page plane */
-  --surface: #191919; /* card / chart surface */
+  --background: #0b0b0b; /* page plane, under the photo */
+  --surface: #191919; /* chart plotting surface */
   --surface-raised: #212121;
-  --foreground: #efefef; /* primary ink */
-  --foreground-muted: #9c9c9c; /* secondary ink */
-  --hairline: #303030; /* gridline */
+  --foreground: #f2f0ec; /* primary ink, on glass */
+  --foreground-muted: #a3a19c; /* secondary ink */
+  --hairline: #303030;
   --border: rgba(255, 255, 255, 0.1);
   --baseline: #474747;
 
-  /* categorical, fixed order — never cycle these */
+  /* card anatomy (Glass style spec) */
+  --card-bg: rgba(20, 23, 26, 0.36);
+  --card-blur: 20px;
+  --card-border: rgba(255, 255, 255, 0.18);
+  --card-radius: 28px;
+  --card-padding: 18px;
+
+  /* one UI accent for chrome (buttons, active nav, focus) — metrics below
+     each keep their own color regardless of this */
+  --accent: #6b93ff;
+
+  /* per-metric, fixed — never reassigned, never cycled */
+  --metric-readiness: #7cd65a;
+  --metric-sleep: #9b8cff;
+  --metric-hrv: #3ee08f;
+  --metric-heart-rate: #ff5c7a;
+  --metric-pace: #2dd4bf;
+  --metric-bike: #ffb547;
+  --metric-swim: #4cc9f0;
+  --metric-strength: #b39dff;
+  --metric-protein: #ff9f43;
+  --metric-carbs: #ffd166;
+  --metric-fat: #ff6fa5;
+
+  /* body map heat, low sets -> high sets, with a soft glow at the top end */
+  --bodymap-low: #ffd166;
+  --bodymap-mid: #ff9f43;
+  --bodymap-high: #ff4d5e;
+
+  /* legacy categorical series — still used by a few charts being migrated,
+     prefer --metric-* above for anything new */
   --series-blue: #338ced;
   --series-orange: #e76624;
   --series-aqua: #00a888;
@@ -26,7 +56,7 @@
   --series-violet: #9887ef;
   --series-red: #eb6263;
 
-  /* status — reserved, never reused as series color */
+  /* status — reserved, never reused as a metric color */
   --status-good: #0aac23;
   --status-warning: #fbb315;
   --status-serious: #f18a59;
@@ -36,8 +66,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
 }
 
 html {
@@ -66,4 +95,64 @@ select {
 
 .safe-top {
   padding-top: env(safe-area-inset-top);
+}
+
+/* Screen-entrance stagger: cards fade up one after another. Apply
+   `.enter-stagger` to the grid wrapper; each direct child gets a delay. */
+@keyframes enter-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-stagger > * {
+  animation: enter-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.enter-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.enter-stagger > *:nth-child(2) { animation-delay: 50ms; }
+.enter-stagger > *:nth-child(3) { animation-delay: 100ms; }
+.enter-stagger > *:nth-child(4) { animation-delay: 150ms; }
+.enter-stagger > *:nth-child(5) { animation-delay: 200ms; }
+.enter-stagger > *:nth-child(6) { animation-delay: 250ms; }
+.enter-stagger > *:nth-child(7) { animation-delay: 300ms; }
+.enter-stagger > *:nth-child(8) { animation-delay: 350ms; }
+.enter-stagger > *:nth-child(n + 9) { animation-delay: 400ms; }
+
+@keyframes ring-sweep {
+  from { stroke-dashoffset: var(--ring-circumference); }
+}
+
+@keyframes line-draw {
+  from { stroke-dashoffset: var(--line-length); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes photo-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-stagger > *,
+  .bar-grow {
+    animation: none !important;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

@@ -38,27 +38,26 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
     const neutral = [...NEUTRAL_SHARED, ...(view === "front" ? NEUTRAL_FRONT_ONLY : NEUTRAL_BACK_ONLY)];
     return (
       <svg viewBox={VB} className="w-full overflow-visible">
-        {/* One shared soft-focus pass over the whole figure melts the seams between
-            adjacent muscle polygons into a continuous silhouette instead of a set of
-            separately-outlined plates. */}
-        <g filter="url(#body-smooth)">
-          {neutral.map((s) => (
-            <path key={s.key} d={s.d} fill="var(--surface-raised)" stroke="none" />
-          ))}
+        {/* Shapes are smoothed splines already (see poly() in muscles.ts), so no
+            stroke is needed to hide facets — a same-color hairline just bridges
+            any sub-pixel anti-aliasing gap between adjoining shapes. */}
+        {neutral.map((s) => (
+          <path key={s.key} d={s.d} fill="var(--surface-raised)" stroke="var(--surface-raised)" strokeWidth={0.4} />
+        ))}
 
-          {views.map(({ region, value }) => {
-            const tier = TIERS[tierOf(value)];
-            return (
-              <g key={region.key} filter={tierOf(value) === 3 ? "url(#muscle-glow)" : undefined}>
-                {region.shapes.map((d, i) => (
-                  <path key={i} d={d} fill={tier.grad ?? tier.swatch} stroke="none" />
-                ))}
-              </g>
-            );
-          })}
-        </g>
+        {views.map(({ region, value }) => {
+          const tier = TIERS[tierOf(value)];
+          const color = tier.grad ?? tier.swatch;
+          return (
+            <g key={region.key} filter={tierOf(value) === 3 ? "url(#muscle-glow)" : undefined}>
+              {region.shapes.map((d, i) => (
+                <path key={i} d={d} fill={color} stroke={color} strokeWidth={0.4} />
+              ))}
+            </g>
+          );
+        })}
 
-        {/* Crisp hover hit-areas and highlight ring, drawn outside the blur pass. */}
+        {/* Crisp hover highlight ring, drawn on top. */}
         {views.map(({ region }) => {
           const isHovered = hovered === region.key;
           return (
@@ -110,9 +109,6 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
-          </filter>
-          <filter id="body-smooth" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="0.9" />
           </filter>
         </defs>
       </svg>

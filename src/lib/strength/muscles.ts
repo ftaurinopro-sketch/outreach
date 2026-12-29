@@ -43,11 +43,32 @@ export const BODY_VIEWBOX_H = 220;
 
 // Turns a flat "x y x y ..." point string into a closed SVG path, so the
 // real anatomical outlines below (traced muscle-by-muscle, not abstracted
-// into ellipses) can be stored as plain coordinate lists.
+// into ellipses) can be stored as plain coordinate lists, then smoothed —
+// see poly() below.
+//
+// The raw data traces each muscle as a hand-digitized straight-edged
+// polygon, which reads as faceted "plate armor" once scaled up. Routing a
+// closed Catmull-Rom spline through the same points (converted to cubic
+// Bezier segments) keeps the exact anatomical silhouette — same contour,
+// same proportions — while rounding every vertex into an organic curve.
 function poly(points: string): string {
   const n = points.trim().split(/\s+/).map(Number);
-  let d = "";
-  for (let i = 0; i < n.length; i += 2) d += `${i === 0 ? "M" : "L"}${n[i]},${n[i + 1]} `;
+  const pts: [number, number][] = [];
+  for (let i = 0; i < n.length; i += 2) pts.push([n[i], n[i + 1]]);
+  const len = pts.length;
+  if (len < 3) return "";
+  let d = `M${pts[0][0]},${pts[0][1]} `;
+  for (let i = 0; i < len; i++) {
+    const p0 = pts[(i - 1 + len) % len];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % len];
+    const p3 = pts[(i + 2) % len];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += `C${c1x},${c1y} ${c2x},${c2y} ${p2[0]},${p2[1]} `;
+  }
   return `${d}Z`;
 }
 

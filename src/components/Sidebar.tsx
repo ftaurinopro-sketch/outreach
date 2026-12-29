@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Dumbbell, Link2, ScrollText, Users, type LucideIcon } from "lucide-react";
+import { Activity, CalendarDays, Dumbbell, Link2, ScrollText, Users, type LucideIcon } from "lucide-react";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
 function navItems(isSuperadmin: boolean): NavItem[] {
   const base: NavItem[] = [
     { href: "/", label: "Home", icon: Activity },
+    { href: "/storico", label: "Storico", icon: CalendarDays },
     { href: "/programs", label: "Programmi", icon: Dumbbell },
     { href: "/connections", label: "Connessioni", icon: Link2 },
   ];

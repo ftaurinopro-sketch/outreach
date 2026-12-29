@@ -1,7 +1,7 @@
 import { daysUntil, formatSecondsAsTime, type RaceRow } from "@/lib/races/types";
 import { PHASES, currentPhase, timelinePosition } from "@/lib/races/phases";
 
-function SeasonTimeline({ daysUntilRace }: { daysUntilRace: number }) {
+export function SeasonTimeline({ daysUntilRace }: { daysUntilRace: number }) {
   const phase = currentPhase(daysUntilRace);
   const markerLeft = timelinePosition(daysUntilRace) * 100;
 

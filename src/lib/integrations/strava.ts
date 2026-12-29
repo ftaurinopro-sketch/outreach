@@ -74,16 +74,17 @@ export async function fetchStravaActivitiesSince(accessToken: string, afterUnix:
 }
 
 export type StravaStream = { data: number[] };
+export type StravaLatLngStream = { data: [number, number][] };
 export type StravaStreams = Partial<
   Record<"time" | "distance" | "altitude" | "heartrate" | "velocity_smooth" | "cadence" | "watts", StravaStream>
->;
+> & { latlng?: StravaLatLngStream };
 
 // Per-activity time series, fetched live (not stored) when a session detail
 // page is opened — these are large and only needed for the one activity
 // someone is actually looking at, not worth syncing/storing for every
 // session up front.
 export async function fetchStravaActivityStreams(accessToken: string, activityId: string): Promise<StravaStreams | null> {
-  const keys = ["time", "distance", "altitude", "heartrate", "velocity_smooth", "cadence", "watts"];
+  const keys = ["time", "distance", "altitude", "heartrate", "velocity_smooth", "cadence", "watts", "latlng"];
   const res = await fetch(
     `https://www.strava.com/api/v3/activities/${activityId}/streams?keys=${keys.join(",")}&key_by_type=true`,
     { headers: { Authorization: `Bearer ${accessToken}` } }

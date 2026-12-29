@@ -1,6 +1,7 @@
 import { Bike, Dumbbell, Footprints, Waves, Activity as ActivityIcon } from "lucide-react";
 import GlassCard from "@/components/GlassCard";
 import CardSource from "@/components/CardSource";
+import RouteShape from "@/components/RouteShape";
 import { normalizeSport, SPORT_LABELS, SPORT_COLORS, type Sport } from "@/lib/training/sport";
 import type { TrainingSession } from "@/lib/training/sessionDetail";
 
@@ -25,7 +26,13 @@ function formatDuration(seconds: number): string {
   return h > 0 ? `${h}h ${m}min` : `${m}min`;
 }
 
-export default function LastWorkoutCard({ session }: { session: TrainingSession | null }) {
+export default function LastWorkoutCard({
+  session,
+  routeLatLng,
+}: {
+  session: TrainingSession | null;
+  routeLatLng?: [number, number][] | null;
+}) {
   if (!session) {
     return (
       <GlassCard className="flex h-full flex-col justify-center text-center">
@@ -42,21 +49,27 @@ export default function LastWorkoutCard({ session }: { session: TrainingSession 
 
   return (
     <GlassCard className="flex h-full flex-col">
-      <p className="text-sm font-medium text-[var(--foreground)]">Ultimo allenamento</p>
-      <div className="mt-2 flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `${color}1f` }}>
-          <Icon className="h-[18px] w-[18px]" style={{ color }} strokeWidth={2} />
-        </span>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-[var(--foreground)]">{session.name || SPORT_LABELS[sport]}</p>
-          <p className="text-xs text-[var(--foreground-muted)]">
-            {relativeDay(session.started_at)} · {formatDuration(session.duration_seconds)}
-            {distanceKm ? ` · ${distanceKm.toFixed(1)} km` : ""}
-            {paceMinPerKm ? ` · ${Math.floor(paceMinPerKm)}:${String(Math.round((paceMinPerKm % 1) * 60)).padStart(2, "0")}/km` : ""}
-          </p>
-        </div>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-sm font-medium text-[var(--foreground)]">Ultimo allenamento</p>
+        {distanceKm && <p className="text-lg font-light tracking-tight text-[var(--foreground)]">{distanceKm.toFixed(1)} km</p>}
       </div>
-      <CardSource>{session.source}</CardSource>
+      <div className="mt-1 flex items-center gap-2">
+        <Icon className="h-3.5 w-3.5 shrink-0" style={{ color }} strokeWidth={2} />
+        <p className="truncate text-xs text-[var(--foreground-muted)]">
+          {session.name || SPORT_LABELS[sport]} · {relativeDay(session.started_at)} · {formatDuration(session.duration_seconds)}
+          {paceMinPerKm ? ` · ${Math.floor(paceMinPerKm)}:${String(Math.round((paceMinPerKm % 1) * 60)).padStart(2, "0")}/km` : ""}
+        </p>
+      </div>
+      {routeLatLng && routeLatLng.length > 1 ? (
+        <div className="mt-2 flex flex-1 items-center justify-center">
+          <RouteShape latlng={routeLatLng} color={color} />
+        </div>
+      ) : (
+        <div className="flex flex-1 items-center justify-center">
+          <Icon className="h-10 w-10 opacity-15" style={{ color }} strokeWidth={1.5} />
+        </div>
+      )}
+      <CardSource>{session.source}{routeLatLng ? " · percorso GPS, primi/ultimi 500m nascosti" : ""}</CardSource>
     </GlassCard>
   );
 }

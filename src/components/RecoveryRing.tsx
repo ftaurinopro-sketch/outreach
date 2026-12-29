@@ -66,12 +66,14 @@ export default function RecoveryRing({
   score,
   drivers,
   source,
+  history,
 }: {
   score: number | null;
   sparklineValues?: number[];
   deltaVs7d?: number | null;
   drivers?: RecoveryDriver[];
   source?: "wearable" | "computed";
+  history?: number[];
 }) {
   const size = 136;
   const stroke = 11;
@@ -135,6 +137,20 @@ export default function RecoveryRing({
       </div>
       {source === "computed" && (
         <p className="mt-2 text-[10px] text-[var(--foreground-muted)]">Stimato da HRV, FC a riposo e sonno</p>
+      )}
+      {history && history.length >= 3 && (
+        <div className="mt-3 border-t border-white/5 pt-2.5">
+          <p className="mb-1.5 text-[10px] text-[var(--foreground-muted)]">Ultimi {history.length} giorni</p>
+          <div className="flex items-end gap-[3px]" style={{ height: 24 }}>
+            {history.map((v, i) => (
+              <div
+                key={i}
+                className="bar-grow flex-1 rounded-sm"
+                style={{ height: `${Math.max(8, v)}%`, backgroundColor: colorForScore(v) }}
+              />
+            ))}
+          </div>
+        </div>
       )}
     </GlassCard>
   );

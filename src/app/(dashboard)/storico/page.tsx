@@ -5,6 +5,7 @@ import { getYearInReview } from "@/lib/training/yearInReview";
 import { getRecentSessions } from "@/lib/training/sessionDetail";
 import { type RaceRow } from "@/lib/races/types";
 import AllRacesTimeline from "@/components/AllRacesTimeline";
+import SeasonTimelineBar from "@/components/SeasonTimelineBar";
 import MonthCalendarGrid from "@/components/MonthCalendarGrid";
 import YearInReviewSection from "@/components/YearInReviewSection";
 import RecentSessionsList from "@/components/RecentSessionsList";
@@ -29,6 +30,7 @@ export default async function StoricoPage() {
       <p className="mt-1 text-sm text-[var(--foreground-muted)]">Le tue gare, il mese in corso, l&apos;anno intero.</p>
 
       <SectionHeader icon={Flag} label="Piano gara" />
+      <SeasonTimelineBar races={(races ?? []) as RaceRow[]} />
       <AllRacesTimeline races={(races ?? []) as RaceRow[]} />
 
       <SectionHeader icon={CalendarDays} label="Questo mese" />

@@ -26,9 +26,19 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
 
   return (
-    <div className="flex min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <div className="relative flex min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+      <div
+        className="pointer-events-none fixed inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 15% -10%, rgba(51,140,237,0.22), transparent 60%), " +
+            "radial-gradient(ellipse 60% 45% at 95% 0%, rgba(152,135,239,0.16), transparent 60%), " +
+            "radial-gradient(ellipse 80% 55% at 50% 110%, rgba(0,168,136,0.14), transparent 60%), " +
+            "var(--background)",
+        }}
+      />
       <Sidebar isSuperadmin={isSuperadmin} />
-      <main className="flex-1 overflow-y-auto pb-20 md:pb-0">{children}</main>
+      <main className="relative flex-1 overflow-y-auto pb-20 md:pb-0">{children}</main>
     </div>
   );
 }

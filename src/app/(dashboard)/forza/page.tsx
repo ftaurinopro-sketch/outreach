@@ -1,19 +1,12 @@
-import { PersonStanding, TrendingUp, BarChart3 } from "lucide-react";
 import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import { getMuscleGroupVolumes, getTopLiftTrends, getWeeklyVolume } from "@/lib/strength/queries";
+import { muscleLabel } from "@/lib/strength/muscles";
 import MuscleBodyMap from "@/components/MuscleBodyMap";
 import LiftTrendsCard from "@/components/LiftTrendsCard";
 import WeeklyVolumeBars from "@/components/WeeklyVolumeBars";
+import SetsPerMuscleBars from "@/components/SetsPerMuscleBars";
 import SyncHevyButton from "@/components/SyncHevyButton";
-
-function SectionHeader({ icon: Icon, label }: { icon: typeof PersonStanding; label: string }) {
-  return (
-    <div className="mb-2 mt-7 flex items-center gap-2">
-      <Icon className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--foreground-muted)]">{label}</p>
-    </div>
-  );
-}
+import GlassCard from "@/components/GlassCard";
 
 export default async function ForzaPage() {
   const supabase = await createSupabaseUserClient();
@@ -29,8 +22,8 @@ export default async function ForzaPage() {
 
   if (!account || account.status !== "connected") {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-6 sm:py-8">
-        <h1 className="text-xl font-semibold text-[var(--foreground)]">Forza</h1>
+      <div className="mx-auto max-w-2xl px-6 py-10">
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">Forza</h1>
         <p className="mt-2 text-sm text-[var(--foreground-muted)]">
           Collega Hevy da Connessioni per vedere qui il carico per gruppo muscolare, il 1RM stimato e il volume settimanale.
         </p>
@@ -44,40 +37,75 @@ export default async function ForzaPage() {
     getWeeklyVolume(supabase, user.id),
   ]);
 
-  return (
-    <div className="mx-auto max-w-2xl px-4 py-6 sm:py-8">
-      <h1 className="text-xl font-semibold text-[var(--foreground)]">Forza</h1>
-      <p className="mt-1 text-sm text-[var(--foreground-muted)]">Carico per gruppo muscolare, 1RM stimato, volume settimanale.</p>
+  const totalHardSets = volumes.reduce((sum, v) => sum + v.hardSets, 0);
+  const top = volumes[0];
 
-      <div className="mt-4">
+  return (
+    <div className="mx-auto max-w-7xl px-6 py-8 lg:px-10 lg:py-10">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          {volumes.length > 0 && top ? (
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">
+              <span style={{ color: "var(--series-blue)" }}>{muscleLabel(top.muscleGroup)}</span> guida il carico.{" "}
+              <span className="text-[var(--foreground-muted)]">
+                {top.hardSets} serie dure negli ultimi 28 giorni.
+              </span>
+            </h1>
+          ) : (
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">Forza</h1>
+          )}
+          <p className="mt-1 text-sm text-[var(--foreground-muted)]">Carico per gruppo muscolare, 1RM stimato, volume settimanale — dati Hevy.</p>
+        </div>
         <SyncHevyButton />
       </div>
 
       {volumes.length === 0 ? (
-        <p className="text-sm text-[var(--foreground-muted)]">
+        <p className="mt-6 text-sm text-[var(--foreground-muted)]">
           Nessun allenamento sincronizzato ancora — premi &quot;Sincronizza da Hevy&quot; qui sopra.
         </p>
       ) : (
-        <>
-          <SectionHeader icon={PersonStanding} label="Mappa muscolare" />
-          <div
-            className="rounded-2xl border border-white/10 p-4 pt-5 shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_12px_32px_-12px_rgba(0,0,0,0.5)]"
-            style={{ background: "linear-gradient(175deg, var(--surface-raised), var(--surface))" }}
-          >
-            <MuscleBodyMap volumes={volumes} />
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <GlassCard className="h-full">
+              <div className="flex items-baseline justify-between">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Mappa muscolare — ultimi 28 giorni</p>
+                  <p className="mt-1 text-3xl font-bold text-[var(--foreground)]">
+                    {totalHardSets} <span className="text-base font-medium text-[var(--foreground-muted)]">serie dure</span>
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4">
+                <MuscleBodyMap volumes={volumes} />
+              </div>
+            </GlassCard>
           </div>
 
-          <SectionHeader icon={TrendingUp} label="1RM stimato" />
-          <LiftTrendsCard trends={trends} />
-
-          <SectionHeader icon={BarChart3} label="Volume settimanale (kg sollevati)" />
-          <div
-            className="rounded-2xl border border-white/10 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_12px_32px_-12px_rgba(0,0,0,0.5)]"
-            style={{ background: "linear-gradient(175deg, var(--surface-raised), var(--surface))" }}
-          >
-            <WeeklyVolumeBars weeks={weeklyVolume} />
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <LiftTrendsCard trends={trends} />
+            <GlassCard>
+              <p className="text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Volume settimanale</p>
+              <p className="mt-1 text-2xl font-bold text-[var(--foreground)]">
+                {weeklyVolume.length > 0 ? `${weeklyVolume[weeklyVolume.length - 1].volumeKg.toLocaleString("it-IT")} kg` : "—"}{" "}
+                <span className="text-sm font-medium text-[var(--foreground-muted)]">ultima settimana</span>
+              </p>
+              <div className="mt-4">
+                <WeeklyVolumeBars weeks={weeklyVolume} />
+              </div>
+            </GlassCard>
           </div>
-        </>
+
+          <div className="lg:col-span-12">
+            <GlassCard>
+              <p className="text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">
+                Serie per gruppo muscolare — {volumes.length} allenati, ultimi 28 giorni
+              </p>
+              <div className="mt-4">
+                <SetsPerMuscleBars volumes={volumes} />
+              </div>
+            </GlassCard>
+          </div>
+        </div>
       )}
     </div>
   );

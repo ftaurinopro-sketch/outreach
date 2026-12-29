@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import TrendChart from "@/components/TrendChart";
+import GlassCard from "@/components/GlassCard";
 import type { LiftTrend } from "@/lib/strength/queries";
 
 export default function LiftTrendsCard({ trends }: { trends: LiftTrend[] }) {
@@ -9,17 +10,18 @@ export default function LiftTrendsCard({ trends }: { trends: LiftTrend[] }) {
   const [selected, setSelected] = useState<string | undefined>(available[0]?.exerciseTitle);
 
   if (available.length === 0) {
-    return <p className="text-sm text-[var(--foreground-muted)]">Serve pi&ugrave; storico per vedere un trend — continua a loggare su Hevy.</p>;
+    return (
+      <GlassCard>
+        <p className="text-sm text-[var(--foreground-muted)]">Serve pi&ugrave; storico per vedere un trend — continua a loggare su Hevy.</p>
+      </GlassCard>
+    );
   }
 
   const active = available.find((t) => t.exerciseTitle === selected) ?? available[0];
   const latest = active.points[active.points.length - 1];
 
   return (
-    <div
-      className="rounded-2xl border border-white/10 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_12px_32px_-12px_rgba(0,0,0,0.5)]"
-      style={{ background: "linear-gradient(175deg, var(--surface-raised), var(--surface))" }}
-    >
+    <GlassCard>
       <div className="flex flex-wrap gap-2 overflow-x-auto">
         {available.map((t) => (
           <button
@@ -46,6 +48,6 @@ export default function LiftTrendsCard({ trends }: { trends: LiftTrend[] }) {
       <div className="mt-3">
         <TrendChart points={active.points} unit=" kg" color="var(--series-violet)" />
       </div>
-    </div>
+    </GlassCard>
   );
 }

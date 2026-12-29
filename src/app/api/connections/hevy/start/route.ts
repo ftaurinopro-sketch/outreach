@@ -24,6 +24,11 @@ export async function GET() {
   authorizeUrl.searchParams.set("client_id", clientId);
   authorizeUrl.searchParams.set("redirect_uri", redirectUri);
   authorizeUrl.searchParams.set("state", state);
+  // Without this, Hevy grants only its default scope (enough to create
+  // routines, confirmed working) but not reading logged workouts — a live
+  // call to GET /v1/workouts came back "Forbidden access to scope
+  // 'read-workout'" until this was added.
+  authorizeUrl.searchParams.set("scope", "read-workout");
 
   const response = NextResponse.redirect(authorizeUrl.toString());
   response.cookies.set("hevy_oauth_state", state, {

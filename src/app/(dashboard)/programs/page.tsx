@@ -26,7 +26,7 @@ export default async function ProgramsPage() {
         <Link
           href="/programs/new"
           className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(51,140,237,0.6)] transition hover:opacity-90"
-          style={{ background: "linear-gradient(135deg, #5fa7f2, var(--series-blue))" }}
+          style={{ background: "linear-gradient(135deg, #5fa7f2, var(--accent))" }}
         >
           <Plus className="h-4 w-4" /> Nuovo
         </Link>
@@ -34,8 +34,8 @@ export default async function ProgramsPage() {
 
       {!programs || programs.length === 0 ? (
         <div className="flex flex-col items-center px-4 py-16 text-center">
-          <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--series-blue)]/15">
-            <Dumbbell className="h-6 w-6" style={{ color: "var(--series-blue)" }} />
+          <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent)]/15">
+            <Dumbbell className="h-6 w-6" style={{ color: "var(--accent)" }} />
           </span>
           <p className="text-sm text-[var(--foreground-muted)]">
             Nessun programma ancora. Scrivine uno a mano o carica un PDF.

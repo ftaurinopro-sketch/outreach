@@ -95,7 +95,7 @@ export default function YearInReviewSection({ data }: { data: YearInReview }) {
                 className="w-full rounded-t-[3px]"
                 style={{
                   height: Math.max(2, (m.hours / maxMonthHours) * 48),
-                  backgroundColor: "var(--series-blue)",
+                  backgroundColor: "var(--accent)",
                   opacity: m.hours > 0 ? 0.85 : 0.15,
                 }}
               />

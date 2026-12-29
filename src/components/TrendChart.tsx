@@ -16,7 +16,7 @@ function formatShortDate(iso: string): string {
 export default function TrendChart({
   points,
   unit,
-  color = "var(--series-blue)",
+  color = "var(--accent)",
 }: {
   points: Point[];
   unit: string;

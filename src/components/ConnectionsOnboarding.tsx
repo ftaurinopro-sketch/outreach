@@ -33,7 +33,7 @@ function YesNoToggle({ value, onChange }: { value: boolean | null; onChange: (v:
         className="rounded-full px-3 py-1 text-xs font-semibold transition"
         style={
           value === true
-            ? { background: "var(--series-blue)", color: "white" }
+            ? { background: "var(--accent)", color: "white" }
             : { border: "1px solid rgba(255,255,255,0.15)", color: "var(--foreground-muted)" }
         }
       >
@@ -105,7 +105,7 @@ export default function ConnectionsOnboarding({
               className="rounded-full px-3 py-1 text-xs font-semibold transition"
               style={
                 platform === "ios"
-                  ? { background: "var(--series-blue)", color: "white" }
+                  ? { background: "var(--accent)", color: "white" }
                   : { border: "1px solid rgba(255,255,255,0.15)", color: "var(--foreground-muted)" }
               }
             >
@@ -117,7 +117,7 @@ export default function ConnectionsOnboarding({
               className="rounded-full px-3 py-1 text-xs font-semibold transition"
               style={
                 platform === "android"
-                  ? { background: "var(--series-blue)", color: "white" }
+                  ? { background: "var(--accent)", color: "white" }
                   : { border: "1px solid rgba(255,255,255,0.15)", color: "var(--foreground-muted)" }
               }
             >
@@ -208,7 +208,7 @@ export default function ConnectionsOnboarding({
       <div className="flex gap-3">
         <StepMarker done={phoneConnected} number={4} />
         <div className="min-w-0 flex-1 pt-0.5">
-          <Link href="/" className="text-sm font-semibold text-[var(--series-blue)] hover:underline">
+          <Link href="/" className="text-sm font-semibold text-[var(--accent)] hover:underline">
             Vai alla dashboard →
           </Link>
         </div>

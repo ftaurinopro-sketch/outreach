@@ -7,7 +7,7 @@ import TrendChart from "@/components/TrendChart";
 import type { MacroTotals, NutritionLog, NutritionTarget } from "@/lib/nutrition/types";
 
 const MACRO_COLORS = {
-  calories: "var(--series-blue)",
+  calories: "var(--accent)",
   protein_g: "var(--series-orange)",
   carbs_g: "var(--series-yellow)",
   fat_g: "var(--series-magenta)",
@@ -96,7 +96,7 @@ function TargetSheet({ initial, onClose }: { initial: NutritionTarget | null; on
                 inputMode="numeric"
                 value={f2.value}
                 onChange={(e) => f2.set(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--series-blue)] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
           ))}
@@ -105,7 +105,7 @@ function TargetSheet({ initial, onClose }: { initial: NutritionTarget | null; on
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[var(--series-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
           >
             {loading ? "Salvataggio…" : "Salva target"}
           </button>
@@ -171,19 +171,19 @@ function AddMealSheet({ onClose }: { onClose: () => void }) {
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             placeholder="Es. Pranzo, pollo e riso"
-            className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
+            className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
           <div className="grid grid-cols-2 gap-2">
-            <input type="text" inputMode="numeric" value={calories} onChange={(e) => setCalories(e.target.value)} placeholder="kcal" className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none" />
-            <input type="text" inputMode="numeric" value={protein} onChange={(e) => setProtein(e.target.value)} placeholder="Proteine g" className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none" />
-            <input type="text" inputMode="numeric" value={carbs} onChange={(e) => setCarbs(e.target.value)} placeholder="Carbo g" className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none" />
-            <input type="text" inputMode="numeric" value={fat} onChange={(e) => setFat(e.target.value)} placeholder="Grassi g" className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none" />
+            <input type="text" inputMode="numeric" value={calories} onChange={(e) => setCalories(e.target.value)} placeholder="kcal" className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none" />
+            <input type="text" inputMode="numeric" value={protein} onChange={(e) => setProtein(e.target.value)} placeholder="Proteine g" className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none" />
+            <input type="text" inputMode="numeric" value={carbs} onChange={(e) => setCarbs(e.target.value)} placeholder="Carbo g" className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none" />
+            <input type="text" inputMode="numeric" value={fat} onChange={(e) => setFat(e.target.value)} placeholder="Grassi g" className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none" />
           </div>
           {error && <p className="text-sm text-[var(--status-critical)]">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[var(--series-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
           >
             {loading ? "Salvataggio…" : "Salva pasto"}
           </button>
@@ -227,7 +227,7 @@ export default function NutritionCard({
           <button
             type="button"
             onClick={() => setSheet("target")}
-            className="mt-2 rounded-lg bg-[var(--series-blue)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+            className="mt-2 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
           >
             Imposta target macro
           </button>

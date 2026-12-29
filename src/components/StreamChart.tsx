@@ -21,7 +21,7 @@ function formatX(mode: "mmss" | "km", x: number): string {
 export default function StreamChart({
   points,
   unit,
-  color = "var(--series-blue)",
+  color = "var(--accent)",
   xFormat,
 }: {
   points: Point[];

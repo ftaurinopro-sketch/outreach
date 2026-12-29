@@ -49,7 +49,7 @@ export default function AddMetricSheet() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-24 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--series-blue)] text-white shadow-lg shadow-black/40 md:right-6"
+        className="fixed bottom-24 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-lg shadow-black/40 md:right-6"
         aria-label="Aggiungi misurazione"
       >
         <Plus className="h-6 w-6" strokeWidth={2.5} />
@@ -74,7 +74,7 @@ export default function AddMetricSheet() {
                     onClick={() => setMetricType(m)}
                     className="rounded-lg border px-2 py-2 text-xs font-medium"
                     style={{
-                      borderColor: metricType === m ? "var(--series-blue)" : "rgba(255,255,255,0.1)",
+                      borderColor: metricType === m ? "var(--accent)" : "rgba(255,255,255,0.1)",
                       color: metricType === m ? "var(--foreground)" : "var(--foreground-muted)",
                       backgroundColor: metricType === m ? "var(--surface-raised)" : "transparent",
                     }}
@@ -92,7 +92,7 @@ export default function AddMetricSheet() {
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                   placeholder={`Valore (${METRIC_UNITS[metricType] || "numero"})`}
-                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 pr-14 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 pr-14 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none"
                 />
                 {METRIC_UNITS[metricType] && (
                   <span className="absolute inset-y-0 right-3 flex items-center text-xs text-[var(--foreground-muted)]">
@@ -106,7 +106,7 @@ export default function AddMetricSheet() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-lg bg-[var(--series-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+                className="w-full rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
               >
                 {loading ? "Salvataggio…" : "Salva"}
               </button>

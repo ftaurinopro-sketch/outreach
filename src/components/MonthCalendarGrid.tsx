@@ -32,7 +32,7 @@ export default function MonthCalendarGrid({ calendar }: { calendar: CalendarMont
             <div
               key={key}
               className="flex aspect-square flex-col items-center justify-start gap-0.5 rounded-lg border p-1"
-              style={{ borderColor: isToday ? "var(--series-blue)" : "transparent" }}
+              style={{ borderColor: isToday ? "var(--accent)" : "transparent" }}
             >
               <span className="text-[10px] text-[var(--foreground-muted)]">{Number(key.slice(-2))}</span>
               <div className="flex flex-wrap items-center justify-center gap-0.5">

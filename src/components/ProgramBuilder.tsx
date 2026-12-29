@@ -110,20 +110,20 @@ export default function ProgramBuilder({
           value={draft.title}
           onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
           placeholder="Titolo del programma"
-          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm font-medium text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
+          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm font-medium text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none"
         />
         <textarea
           value={draft.description}
           onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
           placeholder="Descrizione (opzionale)"
           rows={2}
-          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
+          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none"
         />
         {athletes && athletes.length > 0 && (
           <select
             value={ownerId}
             onChange={(e) => setOwnerId(e.target.value)}
-            className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--series-blue)] focus:outline-none"
+            className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
           >
             <option value={currentUserId}>Per me stesso</option>
             {athletes.map((a) => (
@@ -218,7 +218,7 @@ export default function ProgramBuilder({
           <button
             type="button"
             onClick={() => addExercise(dayIndex)}
-            className="mt-2 flex items-center gap-1 text-xs font-medium text-[var(--series-blue)]"
+            className="mt-2 flex items-center gap-1 text-xs font-medium text-[var(--accent)]"
           >
             <Plus className="h-3.5 w-3.5" /> Aggiungi esercizio
           </button>
@@ -228,7 +228,7 @@ export default function ProgramBuilder({
       <button
         type="button"
         onClick={addDay}
-        className="w-full rounded-xl border border-dashed border-white/20 py-3 text-sm font-medium text-[var(--foreground-muted)] hover:border-[var(--series-blue)] hover:text-[var(--foreground)]"
+        className="w-full rounded-xl border border-dashed border-white/20 py-3 text-sm font-medium text-[var(--foreground-muted)] hover:border-[var(--accent)] hover:text-[var(--foreground)]"
       >
         + Aggiungi giorno
       </button>
@@ -240,7 +240,7 @@ export default function ProgramBuilder({
           type="button"
           onClick={handleSubmit}
           disabled={loading}
-          className="mx-auto block w-full max-w-2xl rounded-lg bg-[var(--series-blue)] px-4 py-3 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+          className="mx-auto block w-full max-w-2xl rounded-lg bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
         >
           {loading ? "Salvataggio…" : mode === "create" ? "Crea programma" : "Salva modifiche"}
         </button>

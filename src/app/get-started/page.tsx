@@ -90,7 +90,7 @@ function GetStartedContent() {
         <div className="mt-6 w-full space-y-1 text-left text-sm text-[var(--foreground)]">
           <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
-              <MoreVertical className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
+              <MoreVertical className="h-4 w-4" style={{ color: "var(--accent)" }} />
             </span>
             Su Chrome, tocca prima <strong>&quot;•••&quot;</strong> in basso a destra (su Safari salta questo passaggio).
           </div>
@@ -98,7 +98,7 @@ function GetStartedContent() {
 
           <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
-              <Share className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
+              <Share className="h-4 w-4" style={{ color: "var(--accent)" }} />
             </span>
             Tocca l&apos;icona <strong>Condividi</strong> nella barra in basso.
           </div>
@@ -106,14 +106,14 @@ function GetStartedContent() {
 
           <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
-              <SquarePlus className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
+              <SquarePlus className="h-4 w-4" style={{ color: "var(--accent)" }} />
             </span>
             Scorri e tocca <strong>&quot;Aggiungi a Home&quot;</strong>.
           </div>
           <ChevronDown className="ml-4 h-4 w-4 text-[var(--foreground-muted)]" />
 
           <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] text-xs font-bold text-[var(--series-blue)]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] text-xs font-bold text-[var(--accent)]">
               ✓
             </span>
             Tocca <strong>&quot;Aggiungi&quot;</strong> in alto a destra. Fatto.
@@ -127,7 +127,7 @@ function GetStartedContent() {
         <button
           type="button"
           onClick={handleInstallClick}
-          className="mt-6 flex items-center gap-2 rounded-lg bg-[var(--series-blue)] px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
+          className="mt-6 flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
         >
           <Download className="h-4 w-4" /> Installa l&apos;app
         </button>
@@ -135,13 +135,13 @@ function GetStartedContent() {
         <ol className="mt-6 w-full space-y-4 text-left text-sm text-[var(--foreground)]">
           <li className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
-              <MoreVertical className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
+              <MoreVertical className="h-4 w-4" style={{ color: "var(--accent)" }} />
             </span>
             Apri il menu <strong>⋮</strong> in alto a destra del browser.
           </li>
           <li className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
-              <SquarePlus className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
+              <SquarePlus className="h-4 w-4" style={{ color: "var(--accent)" }} />
             </span>
             Tocca <strong>&quot;Installa app&quot;</strong> o <strong>&quot;Aggiungi a schermata Home&quot;</strong>.
           </li>

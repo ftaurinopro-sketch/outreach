@@ -38,7 +38,7 @@ export default function OAuthConnectionCard({
       ) : configured ? (
         <a
           href={startUrl}
-          className="mt-3 inline-block rounded-lg bg-[var(--series-blue)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+          className="mt-3 inline-block rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
         >
           Connetti con {title}
         </a>

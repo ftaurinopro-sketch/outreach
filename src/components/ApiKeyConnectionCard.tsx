@@ -87,7 +87,7 @@ export default function ApiKeyConnectionCard({
               type="button"
               onClick={handleSync}
               disabled={loading}
-              className="rounded-lg bg-[var(--series-blue)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
             >
               {loading ? "Sincronizzo…" : "Sincronizza ora"}
             </button>
@@ -114,12 +114,12 @@ export default function ApiKeyConnectionCard({
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
             placeholder="Incolla qui la tua API key"
-            className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
+            className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading}
-            className="shrink-0 rounded-lg bg-[var(--series-blue)] px-3 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            className="shrink-0 rounded-lg bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
           >
             {loading ? "…" : "Collega"}
           </button>

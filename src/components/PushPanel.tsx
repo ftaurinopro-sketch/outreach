@@ -31,7 +31,7 @@ export default function PushPanel({ programId, connectedProviders }: { programId
             type="button"
             onClick={() => handlePush("hevy")}
             disabled={loading === "hevy"}
-            className="rounded-lg bg-[var(--series-blue)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
           >
             {loading === "hevy" ? "Invio…" : "Invia a Hevy"}
           </button>

@@ -40,9 +40,9 @@ export default function SeasonTimelineBar({ races }: { races: RaceRow[] }) {
               </span>
               <Flag
                 className="h-3 w-3"
-                style={{ color: past ? "var(--foreground-muted)" : "var(--series-blue)" }}
+                style={{ color: past ? "var(--foreground-muted)" : "var(--accent)" }}
                 strokeWidth={2.5}
-                fill={past ? "var(--foreground-muted)" : "var(--series-blue)"}
+                fill={past ? "var(--foreground-muted)" : "var(--accent)"}
               />
             </div>
           );
@@ -55,7 +55,7 @@ export default function SeasonTimelineBar({ races }: { races: RaceRow[] }) {
                 key={i}
                 style={{
                   flexGrow: Math.max(1, s.end.getTime() - s.start.getTime()),
-                  backgroundColor: "var(--series-blue)",
+                  backgroundColor: "var(--accent)",
                   opacity: PHASE_OPACITY[s.key],
                 }}
                 className="h-full"
@@ -89,7 +89,7 @@ export default function SeasonTimelineBar({ races }: { races: RaceRow[] }) {
           <span key={key} className="flex items-center gap-1.5 text-[11px] text-[var(--foreground-muted)]">
             <span
               className="inline-block h-2 w-2 rounded-full"
-              style={{ backgroundColor: "var(--series-blue)", opacity: PHASE_OPACITY[key] }}
+              style={{ backgroundColor: "var(--accent)", opacity: PHASE_OPACITY[key] }}
             />
             {PHASE_LABELS[key]}
           </span>

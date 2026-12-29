@@ -142,7 +142,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
           {paceOrSpeedPoints.length >= 2 && (
             <div>
               <p className="mb-2 text-xs font-medium text-[var(--foreground-muted)]">{isPaceSport ? "Passo (min/km)" : "Velocità (km/h)"}</p>
-              <StreamChart points={paceOrSpeedPoints} unit={isPaceSport ? "" : " km/h"} color="var(--series-blue)" xFormat="mmss" />
+              <StreamChart points={paceOrSpeedPoints} unit={isPaceSport ? "" : " km/h"} color="var(--accent)" xFormat="mmss" />
             </div>
           )}
           {elevationPoints.length >= 2 && (

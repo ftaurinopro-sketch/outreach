@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Sparkline from "@/components/Sparkline";
+import GlassCard from "@/components/GlassCard";
+import CardTag from "@/components/CardTag";
 import type { RecoveryDriver } from "@/lib/bodyMetrics/recovery";
 
 function colorForScore(score: number): string {
@@ -10,11 +11,25 @@ function colorForScore(score: number): string {
   return "var(--status-critical)";
 }
 
+function toneForScore(score: number): "good" | "warning" | "critical" {
+  if (score >= 67) return "good";
+  if (score >= 34) return "warning";
+  return "critical";
+}
+
 function labelForScore(score: number): string {
   if (score >= 67) return "Pronto a spingere";
   if (score >= 34) return "Recupero parziale";
   return "Serve riposo";
 }
+
+// A driver's own color, so the same quantity (HRV, heart rate, sleep)
+// reads as the same color everywhere else it shows up on the page.
+const DRIVER_COLOR: Record<string, string> = {
+  HRV: "var(--metric-hrv)",
+  "FC a riposo": "var(--metric-heart-rate)",
+  Sonno: "var(--metric-sleep)",
+};
 
 function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
@@ -49,8 +64,6 @@ function useCountUp(target: number, durationMs = 900): number {
 
 export default function RecoveryRing({
   score,
-  sparklineValues,
-  deltaVs7d,
   drivers,
   source,
 }: {
@@ -60,24 +73,22 @@ export default function RecoveryRing({
   drivers?: RecoveryDriver[];
   source?: "wearable" | "computed";
 }) {
-  const size = 148;
-  const stroke = 12;
+  const size = 136;
+  const stroke = 11;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const animated = useCountUp(score ?? 0);
 
   if (score === null) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-6">
+      <GlassCard className="flex h-full flex-col items-center justify-center text-center">
         <div
           className="flex items-center justify-center rounded-full border-4 border-dashed"
           style={{ width: size, height: size, borderColor: "var(--hairline)" }}
         >
-          <span className="px-4 text-center text-xs text-[var(--foreground-muted)]">
-            Collega un wearable o aggiungi una misurazione
-          </span>
+          <span className="px-4 text-xs text-[var(--foreground-muted)]">Collega un wearable o aggiungi una misurazione</span>
         </div>
-      </div>
+      </GlassCard>
     );
   }
 
@@ -85,51 +96,46 @@ export default function RecoveryRing({
   const dash = (animated / 100) * circumference;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-6">
-      <div className="relative" style={{ width: size, height: size }}>
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--hairline)" strokeWidth={stroke} />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke={color}
-            strokeWidth={stroke}
-            strokeLinecap="round"
-            strokeDasharray={`${dash} ${circumference - dash}`}
-          />
-        </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-5xl font-semibold text-[var(--foreground)]">{Math.round(animated)}</span>
-          <span className="text-[10px] uppercase tracking-wide text-[var(--foreground-muted)]">Recovery</span>
-        </div>
+    <GlassCard className="flex h-full flex-col">
+      <div className="flex items-start justify-between">
+        <p className="text-sm font-medium text-[var(--foreground)]">Readiness</p>
+        <CardTag tone={toneForScore(score)}>{labelForScore(score)}</CardTag>
       </div>
-      <p className="text-sm font-medium" style={{ color }}>
-        {labelForScore(score)}
-      </p>
-      {sparklineValues && sparklineValues.length >= 2 && (
-        <div className="flex items-center gap-2">
-          <Sparkline values={sparklineValues} color={color} />
-          {typeof deltaVs7d === "number" && deltaVs7d !== 0 && (
-            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">
-              {deltaVs7d > 0 ? "▲" : "▼"} {Math.abs(deltaVs7d)} · 7g
-            </span>
-          )}
+      <div className="mt-2 flex flex-1 items-center gap-4">
+        <div className="relative shrink-0" style={{ width: size, height: size }}>
+          <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
+            <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--hairline)" strokeWidth={stroke} />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              fill="none"
+              stroke={color}
+              strokeWidth={stroke}
+              strokeLinecap="round"
+              strokeDasharray={`${dash} ${circumference - dash}`}
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-4xl font-light tracking-tight text-[var(--foreground)]">{Math.round(animated)}</span>
+          </div>
         </div>
-      )}
-      {drivers && drivers.length > 0 && (
-        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2 text-center">
-          {drivers.map((d) => (
-            <span key={d.label} className="text-[11px] text-[var(--foreground-muted)]">
-              <span className="font-medium text-[var(--foreground)]">{d.label}</span> {d.detail}
-            </span>
-          ))}
-        </div>
-      )}
+
+        {drivers && drivers.length > 0 && (
+          <div className="flex flex-1 flex-col gap-2">
+            {drivers.map((d) => (
+              <div key={d.label} className="flex items-center gap-2 text-xs">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: DRIVER_COLOR[d.label] ?? "var(--foreground-muted)" }} />
+                <span className="font-medium text-[var(--foreground)]">{d.label}</span>
+                <span className="text-[var(--foreground-muted)]">{d.detail}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
       {source === "computed" && (
-        <p className="text-[10px] text-[var(--foreground-muted)]">Stimato da HRV, FC a riposo e sonno</p>
+        <p className="mt-2 text-[10px] text-[var(--foreground-muted)]">Stimato da HRV, FC a riposo e sonno</p>
       )}
-    </div>
+    </GlassCard>
   );
 }

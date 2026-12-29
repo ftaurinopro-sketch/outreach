@@ -16,7 +16,7 @@ export default function WeeklyVolumeBars({ weeks }: { weeks: WeekVolume[] }) {
           <div key={w.weekLabel} className="flex h-full flex-1 flex-col items-center justify-end" title={`${w.volumeKg} kg`}>
             <div
               className="w-full rounded-sm"
-              style={{ height: Math.max(2, (w.volumeKg / maxVolume) * (BAR_AREA_HEIGHT - 4)), backgroundColor: "var(--series-blue)" }}
+              style={{ height: Math.max(2, (w.volumeKg / maxVolume) * (BAR_AREA_HEIGHT - 4)), backgroundColor: "var(--accent)" }}
             />
           </div>
         ))}

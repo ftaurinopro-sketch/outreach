@@ -7,7 +7,15 @@ import { DISCIPLINES, RACE_TYPE_LABELS, parseTimeToSeconds } from "@/lib/races/t
 
 type Athlete = { id: string; email: string };
 
-export default function AddRaceSheet({ currentUserId, athletes }: { currentUserId: string; athletes: Athlete[] }) {
+export default function AddRaceSheet({
+  currentUserId,
+  athletes,
+  variant = "default",
+}: {
+  currentUserId: string;
+  athletes: Athlete[];
+  variant?: "default" | "required";
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -47,13 +55,32 @@ export default function AddRaceSheet({ currentUserId, athletes }: { currentUserI
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="mb-5 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 py-3 text-sm font-medium text-[var(--foreground-muted)] hover:bg-white/5"
-      >
-        <Plus className="h-4 w-4" /> Aggiungi gara
-      </button>
+      {variant === "required" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="mb-4 flex w-full items-center gap-3 rounded-[var(--card-radius)] border p-4 text-left transition-colors hover:bg-white/5"
+          style={{ borderColor: "var(--accent)", backgroundColor: "rgba(107,147,255,0.1)" }}
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "var(--accent)" }}>
+            <Plus className="h-5 w-5 text-white" />
+          </span>
+          <span>
+            <span className="block text-sm font-semibold text-[var(--foreground)]">Imposta la tua prossima gara</span>
+            <span className="block text-xs text-[var(--foreground-muted)]">
+              Serve per calcolare fase, countdown e timeline stagionale — obbligatorio per usare l&apos;app al meglio.
+            </span>
+          </span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="mb-5 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 py-3 text-sm font-medium text-[var(--foreground-muted)] hover:bg-white/5"
+        >
+          <Plus className="h-4 w-4" /> Aggiungi gara
+        </button>
+      )}
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 md:items-center">
@@ -72,14 +99,14 @@ export default function AddRaceSheet({ currentUserId, athletes }: { currentUserI
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Nome gara (es. Maratona di Berlino)"
-                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none"
               />
 
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={discipline}
                   onChange={(e) => setDiscipline(e.target.value as (typeof DISCIPLINES)[number])}
-                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--series-blue)] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
                 >
                   {DISCIPLINES.map((d) => (
                     <option key={d} value={d}>
@@ -92,7 +119,7 @@ export default function AddRaceSheet({ currentUserId, athletes }: { currentUserI
                   required
                   value={raceDate}
                   onChange={(e) => setRaceDate(e.target.value)}
-                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--series-blue)] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
 
@@ -101,14 +128,14 @@ export default function AddRaceSheet({ currentUserId, athletes }: { currentUserI
                 value={goalTime}
                 onChange={(e) => setGoalTime(e.target.value)}
                 placeholder="Obiettivo (es. 1:22:00) — opzionale"
-                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--series-blue)] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:border-[var(--accent)] focus:outline-none"
               />
 
               {athletes.length > 0 && (
                 <select
                   value={ownerId}
                   onChange={(e) => setOwnerId(e.target.value)}
-                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--series-blue)] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
                 >
                   <option value={currentUserId}>Per me stesso</option>
                   {athletes.map((a) => (
@@ -124,7 +151,7 @@ export default function AddRaceSheet({ currentUserId, athletes }: { currentUserI
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-lg bg-[var(--series-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+                className="w-full rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
               >
                 {loading ? "Salvataggio…" : "Salva"}
               </button>

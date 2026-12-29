@@ -10,7 +10,7 @@ const VB = `0 0 ${BODY_VIEWBOX_W} ${BODY_VIEWBOX_H}`;
 // own max — so "untrained" always means the same thing across sessions.
 const TIERS = [
   { max: 0, grad: null, label: "Non allenato", swatch: "var(--surface-raised)" },
-  { max: 7, grad: "url(#tier-1)", label: "Fino a 7", swatch: "var(--series-blue)" },
+  { max: 7, grad: "url(#tier-1)", label: "Fino a 7", swatch: "var(--accent)" },
   { max: 15, grad: "url(#tier-2)", label: "8–15", swatch: "var(--series-orange)" },
   { max: Infinity, grad: "url(#tier-3)", label: "16+", swatch: "var(--series-red)" },
 ] as const;
@@ -116,7 +116,7 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
       <div className="relative grid grid-cols-2 gap-6 px-2">
         <div
           className="pointer-events-none absolute inset-0 opacity-60"
-          style={{ background: "radial-gradient(ellipse 70% 60% at 50% 35%, color-mix(in srgb, var(--series-blue) 14%, transparent), transparent)" }}
+          style={{ background: "radial-gradient(ellipse 70% 60% at 50% 35%, color-mix(in srgb, var(--accent) 14%, transparent), transparent)" }}
         />
         <div className="relative">
           <p className="mb-2 text-center text-[11px] font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Davanti</p>
@@ -133,7 +133,7 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
           <span>
             <span className="font-semibold text-[var(--foreground)]">{muscleLabel(hoveredRegion.muscles[0])}</span>
             {" — "}
-            <span style={{ color: "var(--series-blue)" }} className="font-semibold">
+            <span style={{ color: "var(--accent)" }} className="font-semibold">
               {hoveredValue}
             </span>{" "}
             serie dure

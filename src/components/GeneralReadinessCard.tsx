@@ -42,7 +42,7 @@ export default function GeneralReadinessCard({
                   <span
                     key={key}
                     className="rounded-full px-2.5 py-1 text-[11px] font-medium"
-                    style={{ backgroundColor: "var(--series-blue)", opacity: opacity * 0.22, color: "var(--foreground)" }}
+                    style={{ backgroundColor: "var(--accent)", opacity: opacity * 0.22, color: "var(--foreground)" }}
                   >
                     <span style={{ opacity: 0.6 + opacity * 0.4 }}>
                       {r.label} · {STATUS_LABEL[r.status]}

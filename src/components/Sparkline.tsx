@@ -2,7 +2,7 @@
 // the full MetricsTrendCard right below covers that job for the same data.
 export default function Sparkline({
   values,
-  color = "var(--series-blue)",
+  color = "var(--accent)",
   width = 72,
   height = 28,
 }: {

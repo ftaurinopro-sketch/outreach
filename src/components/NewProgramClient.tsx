@@ -65,7 +65,7 @@ export default function NewProgramClient({ currentUserId, athletes }: { currentU
           <p className="mt-2 text-sm text-[var(--foreground-muted)]">
             Carica il PDF del programma — lo leggo e lo trasformo in struttura, poi lo rivedi prima di salvare.
           </p>
-          <label className="mt-3 inline-block cursor-pointer rounded-lg bg-[var(--series-blue)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+          <label className="mt-3 inline-block cursor-pointer rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
             {uploading ? "Analisi in corso…" : "Scegli file PDF"}
             <input
               type="file"

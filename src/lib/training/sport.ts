@@ -14,10 +14,10 @@ export const SPORT_LABELS: Record<Sport, string> = {
 };
 
 export const SPORT_COLORS: Record<Sport, string> = {
-  run: "var(--series-aqua)",
-  bike: "var(--series-orange)",
-  swim: "var(--series-blue)",
-  strength: "var(--series-violet)",
+  run: "var(--metric-pace)",
+  bike: "var(--metric-bike)",
+  swim: "var(--metric-swim)",
+  strength: "var(--metric-strength)",
   other: "var(--foreground-muted)",
 };
 

@@ -1,5 +1,9 @@
 import { daysUntil, formatSecondsAsTime, type RaceRow } from "@/lib/races/types";
 import { PHASES, currentPhase, timelinePosition } from "@/lib/races/phases";
+import GlassCard from "@/components/GlassCard";
+import CardTag from "@/components/CardTag";
+import CardSource from "@/components/CardSource";
+import CountUp from "@/components/CountUp";
 
 export function SeasonTimeline({ daysUntilRace }: { daysUntilRace: number }) {
   const phase = currentPhase(daysUntilRace);
@@ -12,7 +16,7 @@ export function SeasonTimeline({ daysUntilRace }: { daysUntilRace: number }) {
           {PHASES.map((p) => (
             <div
               key={p.key}
-              style={{ flexGrow: p.days, backgroundColor: "var(--series-blue)", opacity: p.opacity }}
+              style={{ flexGrow: p.days, backgroundColor: "var(--accent)", opacity: p.opacity }}
               className="h-full first:rounded-l-full last:rounded-r-full"
             />
           ))}
@@ -44,26 +48,22 @@ export default function RaceCountdownCard({ races }: { races: RaceRow[] }) {
   const days = daysUntil(next.race_date);
 
   return (
-    <div className="mb-5 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
-      <p className="text-base font-semibold text-[var(--foreground)]">
-        {days === 0 ? "È oggi" : `${days} giorni`} a {next.name}.
-        {next.goal_time_seconds && <span className="text-[var(--series-blue)]"> L&apos;obiettivo è {formatSecondsAsTime(next.goal_time_seconds)}.</span>}
+    <GlassCard className="mb-4">
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-sm font-medium text-[var(--foreground)]">Prossima gara</p>
+        <CardTag>{next.name}</CardTag>
+      </div>
+      <p className="mt-1 text-3xl font-light tracking-tight text-[var(--foreground)]">
+        {days === 0 ? "Oggi" : <CountUp value={days} />}
+        {days > 0 && <span className="text-base text-[var(--foreground-muted)]"> giorni</span>}
       </p>
+      {next.goal_time_seconds && (
+        <p className="mt-0.5 text-xs" style={{ color: "var(--accent)" }}>
+          Obiettivo {formatSecondsAsTime(next.goal_time_seconds)}
+        </p>
+      )}
 
       <SeasonTimeline daysUntilRace={days} />
-
-      {(next.goal_time_seconds || next.best_time_seconds) && (
-        <div className="mt-3 flex gap-4 text-xs">
-          <div>
-            <p className="text-[var(--foreground-muted)]">Obiettivo</p>
-            <p className="font-medium text-[var(--foreground)]">{formatSecondsAsTime(next.goal_time_seconds)}</p>
-          </div>
-          <div>
-            <p className="text-[var(--foreground-muted)]">Miglior tempo</p>
-            <p className="font-medium text-[var(--foreground)]">{formatSecondsAsTime(next.best_time_seconds)}</p>
-          </div>
-        </div>
-      )}
 
       {rest.length > 0 && (
         <div className="mt-4 space-y-2 border-t border-white/5 pt-3">
@@ -78,6 +78,7 @@ export default function RaceCountdownCard({ races }: { races: RaceRow[] }) {
           ))}
         </div>
       )}
-    </div>
+      <CardSource>{next.best_time_seconds ? `miglior tempo ${formatSecondsAsTime(next.best_time_seconds)}` : "inserita a mano"}</CardSource>
+    </GlassCard>
   );
 }

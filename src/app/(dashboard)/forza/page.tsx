@@ -46,7 +46,7 @@ export default async function ForzaPage() {
         <div>
           {volumes.length > 0 && top ? (
             <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">
-              <span style={{ color: "var(--series-blue)" }}>{muscleLabel(top.muscleGroup)}</span> guida il carico.{" "}
+              <span style={{ color: "var(--accent)" }}>{muscleLabel(top.muscleGroup)}</span> guida il carico.{" "}
               <span className="text-[var(--foreground-muted)]">
                 {top.hardSets} serie dure negli ultimi 28 giorni.
               </span>

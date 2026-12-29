@@ -111,7 +111,7 @@ export default function TrainingHeatmap({
                 title={`${new Date(day.date).toLocaleDateString("it-IT", { day: "numeric", month: "short" })} — ${day.minutes} min`}
                 className="h-[10px] w-[10px] shrink-0 rounded-[2px]"
                 style={{
-                  backgroundColor: day.minutes > 0 ? "var(--series-blue)" : "var(--surface-raised)",
+                  backgroundColor: day.minutes > 0 ? "var(--accent)" : "var(--surface-raised)",
                   opacity: day.minutes > 0 ? bucketOpacity(day.minutes) : 1,
                 }}
               />

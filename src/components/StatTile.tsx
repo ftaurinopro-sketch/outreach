@@ -12,7 +12,7 @@ export default function StatTile({
   delta,
   goodDirection = "up",
   sparklineValues,
-  color = "var(--series-blue)",
+  color = "var(--accent)",
 }: {
   label: string;
   value: number | null;

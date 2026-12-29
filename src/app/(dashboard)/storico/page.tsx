@@ -25,9 +25,11 @@ export default async function StoricoPage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-8 lg:px-10 lg:py-10">
+    <div className="mx-auto max-w-5xl px-5 py-5 lg:px-8 lg:py-6">
       <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">Piano & storico</h1>
-      <p className="mt-1 text-sm text-[var(--foreground-muted)]">Le tue gare, il mese in corso, l&apos;anno intero.</p>
+      <p className="mt-1 text-sm text-[var(--foreground-muted)]">
+        {calendar.byDay.size} giorni con dati / {yearReview.totalSessions} sessioni nel {now.getFullYear()} / {recentSessions.length} recenti
+      </p>
 
       <SectionHeader icon={Flag} label="Piano gara" />
       <SeasonTimelineBar races={(races ?? []) as RaceRow[]} />

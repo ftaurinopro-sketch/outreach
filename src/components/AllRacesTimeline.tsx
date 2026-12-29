@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { daysUntil, formatSecondsAsTime, raceTypeLabel, type RaceRow } from "@/lib/races/types";
 import { SeasonTimeline } from "@/components/RaceCountdownCard";
+import GlassCard from "@/components/GlassCard";
 
 export default function AllRacesTimeline({ races }: { races: RaceRow[] }) {
   const router = useRouter();
@@ -21,18 +22,18 @@ export default function AllRacesTimeline({ races }: { races: RaceRow[] }) {
 
   if (upcoming.length === 0) {
     return (
-      <div className="mb-6 rounded-xl border border-dashed border-white/15 bg-black/40 backdrop-blur-2xl backdrop-saturate-150 p-4">
+      <GlassCard className="mb-4 border-dashed" interactive={false}>
         <p className="text-sm text-[var(--foreground-muted)]">Nessuna gara in programma — aggiungine una dalla home.</p>
-      </div>
+      </GlassCard>
     );
   }
 
   return (
-    <div className="mb-6 space-y-4">
+    <div className="enter-stagger mb-4 space-y-3">
       {upcoming.map((race) => {
         const days = daysUntil(race.race_date);
         return (
-          <div key={race.id} className="rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
+          <GlassCard key={race.id}>
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-sm font-semibold text-[var(--foreground)]">{race.name}</p>
               <div className="flex items-center gap-2">
@@ -55,7 +56,7 @@ export default function AllRacesTimeline({ races }: { races: RaceRow[] }) {
               {race.goal_time_seconds ? ` · obiettivo ${formatSecondsAsTime(race.goal_time_seconds)}` : ""}
             </p>
             <SeasonTimeline daysUntilRace={days} />
-          </div>
+          </GlassCard>
         );
       })}
     </div>

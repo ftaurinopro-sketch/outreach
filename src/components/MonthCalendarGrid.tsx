@@ -1,5 +1,6 @@
 import type { CalendarMonth } from "@/lib/training/calendar";
 import { SPORT_COLORS } from "@/lib/training/sport";
+import GlassCard from "@/components/GlassCard";
 
 const WEEKDAY_LABELS = ["L", "M", "M", "G", "V", "S", "D"];
 
@@ -16,7 +17,7 @@ export default function MonthCalendarGrid({ calendar }: { calendar: CalendarMont
   }
 
   return (
-    <div className="mb-6 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
+    <GlassCard className="mb-4">
       <p className="mb-3 text-sm font-medium capitalize text-[var(--foreground)]">{label}</p>
       <div className="grid grid-cols-7 gap-1.5 text-center text-[10px] text-[var(--foreground-muted)]">
         {WEEKDAY_LABELS.map((w, i) => (
@@ -34,13 +35,15 @@ export default function MonthCalendarGrid({ calendar }: { calendar: CalendarMont
               className="flex aspect-square flex-col items-center justify-start gap-0.5 rounded-lg border p-1"
               style={{ borderColor: isToday ? "var(--accent)" : "transparent" }}
             >
-              <span className="text-[10px] text-[var(--foreground-muted)]">{Number(key.slice(-2))}</span>
-              <div className="flex flex-wrap items-center justify-center gap-0.5">
-                {sessions.slice(0, 4).map((s, idx) => (
+              <span className="text-[10px]" style={{ color: isToday ? "var(--foreground)" : "var(--foreground-muted)" }}>
+                {Number(key.slice(-2))}
+              </span>
+              <div className="flex w-full flex-1 flex-col items-stretch justify-end gap-0.5">
+                {sessions.slice(0, 3).map((s, idx) => (
                   <span
                     key={idx}
                     title={`${s.name} · ${s.minutes} min`}
-                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    className="h-1.5 w-full shrink-0 rounded-sm"
                     style={{ backgroundColor: SPORT_COLORS[s.sport] }}
                   />
                 ))}
@@ -49,6 +52,6 @@ export default function MonthCalendarGrid({ calendar }: { calendar: CalendarMont
           );
         })}
       </div>
-    </div>
+    </GlassCard>
   );
 }

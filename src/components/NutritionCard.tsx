@@ -4,13 +4,15 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Settings2, X } from "lucide-react";
 import TrendChart from "@/components/TrendChart";
+import GlassCard from "@/components/GlassCard";
+import CardSource from "@/components/CardSource";
 import type { MacroTotals, NutritionLog, NutritionTarget } from "@/lib/nutrition/types";
 
 const MACRO_COLORS = {
   calories: "var(--accent)",
-  protein_g: "var(--series-orange)",
-  carbs_g: "var(--series-yellow)",
-  fat_g: "var(--series-magenta)",
+  protein_g: "var(--metric-protein)",
+  carbs_g: "var(--metric-carbs)",
+  fat_g: "var(--metric-fat)",
 } as const;
 
 const MACRO_LABELS = { calories: "Calorie", protein_g: "Proteine", carbs_g: "Carboidrati", fat_g: "Grassi" } as const;
@@ -213,7 +215,7 @@ export default function NutritionCard({
   }
 
   return (
-    <div className="mb-6 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
+    <GlassCard className="mb-4">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-semibold text-[var(--foreground)]">Nutrizione — oggi</p>
         <button type="button" onClick={() => setSheet("target")} className="text-[var(--foreground-muted)]" aria-label="Imposta target">
@@ -244,7 +246,7 @@ export default function NutritionCard({
       {proteinTrend.length >= 2 && (
         <div className="mt-4 border-t border-white/5 pt-3">
           <p className="mb-2 text-xs font-medium text-[var(--foreground-muted)]">Proteine — ultimi giorni</p>
-          <TrendChart points={proteinTrend} unit="g" color="var(--series-orange)" />
+          <TrendChart points={proteinTrend} unit="g" color="var(--metric-protein)" />
         </div>
       )}
 
@@ -274,6 +276,8 @@ export default function NutritionCard({
 
       {sheet === "target" && <TargetSheet initial={target} onClose={() => setSheet("none")} />}
       {sheet === "meal" && <AddMealSheet onClose={() => setSheet("none")} />}
-    </div>
+
+      {target && <CardSource>target macro personale</CardSource>}
+    </GlassCard>
   );
 }

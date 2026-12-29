@@ -1,5 +1,7 @@
 import type { Discipline } from "@/lib/races/types";
 import type { ReadinessStatus } from "@/lib/training/readiness";
+import GlassCard from "@/components/GlassCard";
+import CardSource from "@/components/CardSource";
 
 const STATUS_LABEL: Record<ReadinessStatus, string> = {
   pronto: "Pronto",
@@ -23,7 +25,7 @@ export default function GeneralReadinessCard({
   const byKey = new Map(readiness.map((r) => [r.key, r]));
 
   return (
-    <div className="mb-5 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
+    <GlassCard className="mb-4">
       <p className="text-base font-semibold text-[var(--foreground)]">
         Nessuna gara in programma. Fase: {phase.label}.
       </p>
@@ -55,9 +57,7 @@ export default function GeneralReadinessCard({
         ))}
       </div>
 
-      <p className="mt-3 text-[11px] text-[var(--foreground-muted)]">
-        Stima approssimativa basata sul volume di allenamento sincronizzato, non su un test di performance.
-      </p>
-    </div>
+      <CardSource>Stima approssimativa dal volume di allenamento sincronizzato, non da un test di performance</CardSource>
+    </GlassCard>
   );
 }

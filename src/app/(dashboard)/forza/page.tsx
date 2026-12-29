@@ -54,7 +54,11 @@ export default async function ForzaPage() {
           ) : (
             <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">Forza</h1>
           )}
-          <p className="mt-1 text-sm text-[var(--foreground-muted)]">Carico per gruppo muscolare, 1RM stimato, volume settimanale — dati Hevy.</p>
+          <p className="mt-1 text-sm text-[var(--foreground-muted)]">
+            {volumes.length > 0
+              ? `${volumes.length} gruppi allenati / ${totalHardSets} serie dure / dati Hevy`
+              : "Carico per gruppo muscolare, 1RM stimato, volume settimanale — dati Hevy."}
+          </p>
         </div>
         <SyncHevyButton />
       </div>
@@ -64,7 +68,7 @@ export default async function ForzaPage() {
           Nessun allenamento sincronizzato ancora — premi &quot;Sincronizza da Hevy&quot; qui sopra.
         </p>
       ) : (
-        <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="enter-stagger mt-4 grid grid-cols-1 gap-3 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <GlassCard className="h-full">
               <div className="flex items-baseline justify-between">

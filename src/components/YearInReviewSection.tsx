@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { YearInReview, YearDay } from "@/lib/training/yearInReview";
 import { SPORT_COLORS, SPORT_LABELS, SPORT_ORDER } from "@/lib/training/sport";
+import GlassCard from "@/components/GlassCard";
 
 function bucketOpacity(minutes: number): number {
   if (minutes <= 0) return 0;
@@ -34,16 +35,16 @@ export default function YearInReviewSection({ data }: { data: YearInReview }) {
 
   if (data.totalSessions === 0) {
     return (
-      <div className="mb-6 rounded-xl border border-dashed border-white/15 bg-black/40 backdrop-blur-2xl backdrop-saturate-150 p-4">
+      <GlassCard className="mb-4 border-dashed" interactive={false}>
         <p className="text-sm text-[var(--foreground-muted)]">
           Nessuna sessione sincronizzata nel {data.year} — collega Strava o Garmin per vedere qui il tuo anno.
         </p>
-      </div>
+      </GlassCard>
     );
   }
 
   return (
-    <div className="mb-6 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
+    <GlassCard className="mb-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-base font-semibold text-[var(--foreground)]">
@@ -126,6 +127,6 @@ export default function YearInReviewSection({ data }: { data: YearInReview }) {
           })}
         </div>
       </div>
-    </div>
+    </GlassCard>
   );
 }

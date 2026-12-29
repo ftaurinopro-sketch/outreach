@@ -17,11 +17,15 @@ export default async function NutrizionePage() {
   const todayTotals = sumMacros(todayLogs);
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-8 lg:px-10 lg:py-10">
+    <div className="mx-auto max-w-5xl px-5 py-5 lg:px-8 lg:py-6">
       <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">Nutrizione</h1>
-      <p className="mt-1 text-sm text-[var(--foreground-muted)]">Macro di oggi rispetto al tuo target, e il trend proteine.</p>
+      <p className="mt-1 text-sm text-[var(--foreground-muted)]">
+        {target
+          ? `${Math.round(todayTotals.calories)}/${target.calories} kcal / ${Math.round(todayTotals.protein_g)}g proteine`
+          : "Macro di oggi rispetto al tuo target, e il trend proteine."}
+      </p>
 
-      <div className="mt-6">
+      <div className="enter-stagger mt-5">
         <NutritionCard target={target} todayTotals={todayTotals} todayLogs={todayLogs} proteinTrend={proteinTrend(recentLogs)} />
       </div>
     </div>

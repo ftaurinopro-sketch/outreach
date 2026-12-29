@@ -31,7 +31,7 @@ export default async function ConnectionsPage({
   const userAgent = (await headers()).get("user-agent") ?? "";
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-8 lg:px-10 lg:py-10">
+    <div className="mx-auto max-w-5xl px-5 py-5 lg:px-8 lg:py-6">
       <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] lg:text-3xl">Connessioni</h1>
       <p className="mt-1 text-sm text-[var(--foreground-muted)]">
         Collega i tuoi dispositivi e app: i dati arrivano in automatico sulla home.

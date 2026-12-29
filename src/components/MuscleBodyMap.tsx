@@ -10,9 +10,9 @@ const VB = `0 0 ${BODY_VIEWBOX_W} ${BODY_VIEWBOX_H}`;
 // own max — so "untrained" always means the same thing across sessions.
 const TIERS = [
   { max: 0, grad: null, label: "Non allenato", swatch: "var(--surface-raised)" },
-  { max: 7, grad: "url(#tier-1)", label: "Fino a 7", swatch: "var(--accent)" },
-  { max: 15, grad: "url(#tier-2)", label: "8–15", swatch: "var(--series-orange)" },
-  { max: Infinity, grad: "url(#tier-3)", label: "16+", swatch: "var(--series-red)" },
+  { max: 7, grad: "url(#tier-1)", label: "Fino a 7", swatch: "var(--bodymap-low)" },
+  { max: 15, grad: "url(#tier-2)", label: "8–15", swatch: "var(--bodymap-mid)" },
+  { max: Infinity, grad: "url(#tier-3)", label: "16+", swatch: "var(--bodymap-high)" },
 ] as const;
 
 function tierOf(value: number): 0 | 1 | 2 | 3 {
@@ -92,16 +92,16 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
       <svg width={0} height={0} style={{ position: "absolute" }}>
         <defs>
           <linearGradient id="tier-1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#5fa7f2" />
-            <stop offset="100%" stopColor="#2f6fc2" />
+            <stop offset="0%" stopColor="#ffdd8a" />
+            <stop offset="100%" stopColor="#ffd166" />
           </linearGradient>
           <linearGradient id="tier-2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#f2a35f" />
-            <stop offset="100%" stopColor="#c2622f" />
+            <stop offset="0%" stopColor="#ffb265" />
+            <stop offset="100%" stopColor="#ff9f43" />
           </linearGradient>
           <linearGradient id="tier-3" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ff8f8f" />
-            <stop offset="100%" stopColor="#eb6263" />
+            <stop offset="0%" stopColor="#ff7d8a" />
+            <stop offset="100%" stopColor="#ff4d5e" />
           </linearGradient>
           <filter id="muscle-glow" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="1.6" result="blur" />

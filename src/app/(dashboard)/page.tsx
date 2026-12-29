@@ -118,7 +118,7 @@ export default async function HomePage() {
       {!hasAnyData && (
         <Link
           href="/connections"
-          className="mb-6 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4 text-sm"
+          className="mb-6 flex items-center gap-3 rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4 text-sm"
         >
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--series-blue)]/15">
             <Link2 className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
@@ -148,7 +148,7 @@ export default async function HomePage() {
           ) : generalPhase ? (
             <GeneralReadinessCard phase={generalPhase} readiness={readiness} />
           ) : (
-            <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.025] backdrop-blur-xl p-4">
+            <div className="rounded-xl border border-dashed border-white/15 bg-black/25 backdrop-blur-2xl backdrop-saturate-150 p-4">
               <p className="text-sm text-[var(--foreground-muted)]">
                 Nessuna gara in programma — aggiungine una, o collega Strava per vedere qui in che fase ti trovi.
               </p>

@@ -44,7 +44,7 @@ export default function RaceCountdownCard({ races }: { races: RaceRow[] }) {
   const days = daysUntil(next.race_date);
 
   return (
-    <div className="mb-5 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
+    <div className="mb-5 rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4">
       <p className="text-base font-semibold text-[var(--foreground)]">
         {days === 0 ? "È oggi" : `${days} giorni`} a {next.name}.
         {next.goal_time_seconds && <span className="text-[var(--series-blue)]"> L&apos;obiettivo è {formatSecondsAsTime(next.goal_time_seconds)}.</span>}

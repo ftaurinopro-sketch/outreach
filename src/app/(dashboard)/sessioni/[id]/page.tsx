@@ -89,36 +89,36 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
       </p>
 
       <div className="mt-4 grid grid-cols-3 gap-2">
-        <div className="rounded-lg border border-white/10 bg-white/[0.035] backdrop-blur-xl p-3">
+        <div className="rounded-lg border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-3">
           <p className="text-xs text-[var(--foreground-muted)]">Durata</p>
           <p className="text-base font-semibold text-[var(--foreground)]">{formatDuration(session.duration_seconds)}</p>
         </div>
         {distanceKm && (
-          <div className="rounded-lg border border-white/10 bg-white/[0.035] backdrop-blur-xl p-3">
+          <div className="rounded-lg border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-3">
             <p className="text-xs text-[var(--foreground-muted)]">Distanza</p>
             <p className="text-base font-semibold text-[var(--foreground)]">{distanceKm.toFixed(1)} km</p>
           </div>
         )}
         {avgSpeedKmh && (
-          <div className="rounded-lg border border-white/10 bg-white/[0.035] backdrop-blur-xl p-3">
+          <div className="rounded-lg border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-3">
             <p className="text-xs text-[var(--foreground-muted)]">Velocità media</p>
             <p className="text-base font-semibold text-[var(--foreground)]">{avgSpeedKmh.toFixed(1)} km/h</p>
           </div>
         )}
         {avgHr && (
-          <div className="rounded-lg border border-white/10 bg-white/[0.035] backdrop-blur-xl p-3">
+          <div className="rounded-lg border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-3">
             <p className="text-xs text-[var(--foreground-muted)]">FC media</p>
             <p className="text-base font-semibold text-[var(--foreground)]">{avgHr} bpm</p>
           </div>
         )}
         {maxHr && (
-          <div className="rounded-lg border border-white/10 bg-white/[0.035] backdrop-blur-xl p-3">
+          <div className="rounded-lg border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-3">
             <p className="text-xs text-[var(--foreground-muted)]">FC massima</p>
             <p className="text-base font-semibold text-[var(--foreground)]">{maxHr} bpm</p>
           </div>
         )}
         {elevationGain !== null && (
-          <div className="rounded-lg border border-white/10 bg-white/[0.035] backdrop-blur-xl p-3">
+          <div className="rounded-lg border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-3">
             <p className="text-xs text-[var(--foreground-muted)]">Dislivello +</p>
             <p className="text-base font-semibold text-[var(--foreground)]">{elevationGain} m</p>
           </div>
@@ -157,7 +157,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
       {laps.length > 1 && (
         <div className="mt-6">
           <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Split</p>
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl">
+          <div className="overflow-hidden rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-white/5 text-[var(--foreground-muted)]">

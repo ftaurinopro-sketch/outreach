@@ -16,7 +16,7 @@ export default function MonthCalendarGrid({ calendar }: { calendar: CalendarMont
   }
 
   return (
-    <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
+    <div className="mb-6 rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4">
       <p className="mb-3 text-sm font-medium capitalize text-[var(--foreground)]">{label}</p>
       <div className="grid grid-cols-7 gap-1.5 text-center text-[10px] text-[var(--foreground-muted)]">
         {WEEKDAY_LABELS.map((w, i) => (

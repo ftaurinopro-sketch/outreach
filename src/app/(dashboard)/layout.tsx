@@ -27,16 +27,25 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="relative flex min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <div
-        className="pointer-events-none fixed inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 50% at 15% -10%, rgba(51,140,237,0.22), transparent 60%), " +
-            "radial-gradient(ellipse 60% 45% at 95% 0%, rgba(152,135,239,0.16), transparent 60%), " +
-            "radial-gradient(ellipse 80% 55% at 50% 110%, rgba(0,168,136,0.14), transparent 60%), " +
-            "var(--background)",
-        }}
-      />
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--background)]">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-55"
+          style={{
+            backgroundImage: "url(https://images.unsplash.com/photo-1604223190546-a43e4c7f29d7?q=80&w=1600&auto=format&fit=crop)",
+            filter: "blur(18px) saturate(1.15)",
+            transform: "scale(1.1)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(5,5,8,0.55) 0%, rgba(5,5,8,0.75) 40%, rgba(5,5,8,0.92) 100%), " +
+              "radial-gradient(ellipse 80% 60% at 50% 0%, transparent 0%, rgba(5,5,8,0.5) 70%)",
+          }}
+        />
+        <p className="absolute bottom-2 right-3 text-[10px] text-white/25">Photo: Sven Pieren on Unsplash</p>
+      </div>
       <Sidebar isSuperadmin={isSuperadmin} />
       <main className="relative flex-1 overflow-y-auto pb-20 md:pb-0">{children}</main>
     </div>

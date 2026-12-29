@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BODY_REGIONS, BODY_VIEWBOX_W, BODY_VIEWBOX_H, NEUTRAL_SHARED, NEUTRAL_FRONT_ONLY, NEUTRAL_BACK_ONLY, muscleLabel } from "@/lib/strength/muscles";
+import { BODY_REGIONS, BODY_VIEWBOX_W, BODY_VIEWBOX_H, muscleLabel } from "@/lib/strength/muscles";
 import type { MuscleGroupVolume } from "@/lib/strength/queries";
 
 const VB = `0 0 ${BODY_VIEWBOX_W} ${BODY_VIEWBOX_H}`;
@@ -35,13 +35,8 @@ export default function MuscleBodyMap({ volumes }: { volumes: MuscleGroupVolume[
 
   function renderView(view: "front" | "back") {
     const views = regionValues.filter((r) => r.region.view === view);
-    const neutral = [...NEUTRAL_SHARED, ...(view === "front" ? NEUTRAL_FRONT_ONLY : NEUTRAL_BACK_ONLY)];
     return (
       <svg viewBox={VB} className="w-full overflow-visible">
-        {neutral.map((s) => (
-          <path key={s.key} d={s.d} fill="var(--surface-raised)" stroke="var(--background)" strokeWidth={1.5} />
-        ))}
-
         {views.map(({ region, value }) => {
           const tier = TIERS[tierOf(value)];
           const isHovered = hovered === region.key;

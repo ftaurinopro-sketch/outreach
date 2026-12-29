@@ -34,7 +34,7 @@ export default function Sidebar({ isSuperadmin }: { isSuperadmin: boolean }) {
   return (
     <>
       {/* Mobile: fixed bottom tab bar — the primary nav on a phone screen. */}
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-white/10 bg-[var(--surface)]/95 backdrop-blur md:hidden">
+      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-white/10 bg-black/60 backdrop-blur-2xl backdrop-saturate-150 md:hidden">
         {items.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (
@@ -55,7 +55,7 @@ export default function Sidebar({ isSuperadmin }: { isSuperadmin: boolean }) {
       </nav>
 
       {/* Desktop: left sidebar. */}
-      <aside className="safe-top hidden w-60 shrink-0 flex-col border-r border-white/10 bg-[var(--surface)] px-4 py-6 md:flex">
+      <aside className="safe-top hidden w-60 shrink-0 flex-col border-r border-white/10 bg-black/40 backdrop-blur-2xl backdrop-saturate-150 px-4 py-6 md:flex">
         <div className="mb-8 flex items-center gap-2 px-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--series-blue)] text-sm font-bold text-white">
             A

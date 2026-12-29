@@ -62,7 +62,7 @@ export default function TrainingHeatmap({
 
   if (totalSessions === 0) {
     return (
-      <div className="mb-5 rounded-xl border border-dashed border-white/15 bg-white/[0.025] backdrop-blur-xl p-4">
+      <div className="mb-5 rounded-xl border border-dashed border-white/15 bg-black/25 backdrop-blur-2xl backdrop-saturate-150 p-4">
         <p className="text-sm text-[var(--foreground-muted)]">
           {stravaConnected
             ? "Nessuna sessione sincronizzata ancora."
@@ -84,7 +84,7 @@ export default function TrainingHeatmap({
   }
 
   return (
-    <div className="mb-5 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
+    <div className="mb-5 rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="text-base font-semibold text-[var(--foreground)]">
           {totalHours} ore in {totalSessions} sessioni, ultimi 6 mesi.

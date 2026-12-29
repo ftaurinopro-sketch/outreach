@@ -19,7 +19,7 @@ export default function RecentSessionsList({ sessions }: { sessions: TrainingSes
   }
 
   return (
-    <div className="divide-y divide-white/5 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl">
+    <div className="divide-y divide-white/5 rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150">
       {sessions.map((s) => {
         const sport = normalizeSport(s.activity_type);
         const distance = formatDistance(s.distance_meters);

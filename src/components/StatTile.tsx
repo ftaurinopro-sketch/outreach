@@ -27,7 +27,7 @@ export default function StatTile({
   const isGood = hasDelta ? (goodDirection === "up" ? isUp : !isUp) : null;
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-4">
+    <div className="rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4">
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-medium text-[var(--foreground-muted)]">{label}</p>
         {sparklineValues && sparklineValues.length >= 2 && <Sparkline values={sparklineValues} color={color} />}

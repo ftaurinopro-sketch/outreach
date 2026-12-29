@@ -15,6 +15,34 @@ type StoredHevyToken = { access_token: string; refresh_token: string; expires_at
 
 type ExerciseTemplate = { id: string; title: string };
 
+export type HevyExerciseTemplate = {
+  id: string;
+  title: string;
+  primary_muscle_group: string | null;
+  secondary_muscle_groups: string[];
+  equipment: string | null;
+};
+
+export type HevySet = {
+  index: number;
+  type: string;
+  weight_kg: number | null;
+  reps: number | null;
+};
+
+export type HevyExercise = {
+  exercise_template_id: string;
+  title: string;
+  sets: HevySet[];
+};
+
+export type HevyWorkout = {
+  id: string;
+  title: string;
+  start_time: string;
+  exercises: HevyExercise[];
+};
+
 function normalize(s: string): string {
   return s
     .toLowerCase()
@@ -177,4 +205,88 @@ export async function pushProgramToHevy(accessToken: string, program: ProgramPus
     summary: `${created} routine create su Hevy.${skipped.size > 0 ? ` ${skipped.size} esercizi non trovati nella libreria Hevy (serve lo stesso nome): ${Array.from(skipped).join(", ")}.` : ""}`,
     skipped: Array.from(skipped),
   };
+}
+
+// Full exercise library with muscle groups — Hevy supplies
+// primary_muscle_group/secondary_muscle_groups per exercise directly
+// (confirmed live), so no separate muscle-mapping table is needed here.
+export async function fetchAllExerciseTemplatesWithMuscleGroups(accessToken: string): Promise<HevyExerciseTemplate[]> {
+  const templates: HevyExerciseTemplate[] = [];
+  let page = 1;
+  const pageSize = 100;
+  for (let i = 0; i < 10; i++) {
+    const res = await hevyFetch(`/v1/exercise_templates?page=${page}&pageSize=${pageSize}`, accessToken);
+    if (!res.ok) break;
+    const body = await res.json().catch(() => null);
+    const batch: unknown[] = body?.exercise_templates ?? [];
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    for (const t of batch) {
+      if (t && typeof t === "object" && "id" in t) {
+        const r = t as Record<string, unknown>;
+        templates.push({
+          id: String(r.id),
+          title: String(r.title ?? ""),
+          primary_muscle_group: typeof r.primary_muscle_group === "string" ? r.primary_muscle_group : null,
+          secondary_muscle_groups: Array.isArray(r.secondary_muscle_groups) ? (r.secondary_muscle_groups as string[]) : [],
+          equipment: typeof r.equipment === "string" ? r.equipment : null,
+        });
+      }
+    }
+    if (batch.length < pageSize) break;
+    page += 1;
+  }
+  return templates;
+}
+
+// Logged workouts, newest first (confirmed live) — paginates forward only
+// until it reaches one older than `sinceISO`, so a regular re-sync stays
+// cheap. Capped at 20 pages (2000 workouts) as a safety bound.
+export async function fetchRecentWorkouts(accessToken: string, sinceISO: string): Promise<HevyWorkout[]> {
+  const workouts: HevyWorkout[] = [];
+  const sinceMs = new Date(sinceISO).getTime();
+  let page = 1;
+  const pageSize = 10;
+  for (let i = 0; i < 20; i++) {
+    const res = await hevyFetch(`/v1/workouts?page=${page}&pageSize=${pageSize}`, accessToken);
+    if (!res.ok) break;
+    const body = await res.json().catch(() => null);
+    const batch: unknown[] = body?.workouts ?? [];
+    if (!Array.isArray(batch) || batch.length === 0) break;
+
+    let reachedCutoff = false;
+    for (const w of batch) {
+      if (!w || typeof w !== "object") continue;
+      const r = w as Record<string, unknown>;
+      const startTime = String(r.start_time ?? "");
+      if (new Date(startTime).getTime() < sinceMs) {
+        reachedCutoff = true;
+        break;
+      }
+      const exercises: HevyExercise[] = Array.isArray(r.exercises)
+        ? (r.exercises as unknown[]).map((e) => {
+            const er = e as Record<string, unknown>;
+            const sets: HevySet[] = Array.isArray(er.sets)
+              ? (er.sets as unknown[]).map((s, idx) => {
+                  const sr = s as Record<string, unknown>;
+                  return {
+                    index: typeof sr.index === "number" ? sr.index : idx,
+                    type: typeof sr.type === "string" ? sr.type : "normal",
+                    weight_kg: typeof sr.weight_kg === "number" ? sr.weight_kg : null,
+                    reps: typeof sr.reps === "number" ? sr.reps : null,
+                  };
+                })
+              : [];
+            return {
+              exercise_template_id: String(er.exercise_template_id ?? ""),
+              title: String(er.title ?? ""),
+              sets,
+            };
+          })
+        : [];
+      workouts.push({ id: String(r.id ?? ""), title: String(r.title ?? ""), start_time: startTime, exercises });
+    }
+    if (reachedCutoff || batch.length < pageSize) break;
+    page += 1;
+  }
+  return workouts;
 }

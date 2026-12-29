@@ -72,3 +72,42 @@ export async function fetchStravaActivitiesSince(accessToken: string, afterUnix:
   }
   return all;
 }
+
+export type StravaStream = { data: number[] };
+export type StravaStreams = Partial<
+  Record<"time" | "distance" | "altitude" | "heartrate" | "velocity_smooth" | "cadence" | "watts", StravaStream>
+>;
+
+// Per-activity time series, fetched live (not stored) when a session detail
+// page is opened — these are large and only needed for the one activity
+// someone is actually looking at, not worth syncing/storing for every
+// session up front.
+export async function fetchStravaActivityStreams(accessToken: string, activityId: string): Promise<StravaStreams | null> {
+  const keys = ["time", "distance", "altitude", "heartrate", "velocity_smooth", "cadence", "watts"];
+  const res = await fetch(
+    `https://www.strava.com/api/v3/activities/${activityId}/streams?keys=${keys.join(",")}&key_by_type=true`,
+    { headers: { Authorization: `Bearer ${accessToken}` } }
+  );
+  if (!res.ok) return null;
+  return (await res.json()) as StravaStreams;
+}
+
+export type StravaLap = {
+  lap_index: number;
+  name: string;
+  distance: number;
+  moving_time: number;
+  elapsed_time: number;
+  average_speed: number;
+  average_heartrate?: number;
+  max_heartrate?: number;
+  total_elevation_gain?: number;
+};
+
+export async function fetchStravaActivityLaps(accessToken: string, activityId: string): Promise<StravaLap[]> {
+  const res = await fetch(`https://www.strava.com/api/v3/activities/${activityId}/laps`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (!res.ok) return [];
+  return (await res.json()) as StravaLap[];
+}

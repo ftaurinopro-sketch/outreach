@@ -17,14 +17,22 @@ export default function SeasonTimelineBar({ races }: { races: RaceRow[] }) {
       <div className="relative mt-7 pt-4">
         {markers.map(({ race, position }) => {
           const past = daysUntil(race.race_date) < 0;
+          // Near either edge, center-aligning the label on its marker would
+          // push most of the text outside the card — align it to start/end
+          // from the marker instead once there isn't room to center it.
+          const align = position < 0.12 ? "left" : position > 0.88 ? "right" : "center";
           return (
             <div
               key={race.id}
-              className="absolute top-0 flex -translate-x-1/2 flex-col items-center"
-              style={{ left: `${position * 100}%` }}
+              className="absolute top-0 flex flex-col"
+              style={{
+                left: `${position * 100}%`,
+                transform: align === "left" ? "translateX(0)" : align === "right" ? "translateX(-100%)" : "translateX(-50%)",
+                alignItems: align === "left" ? "flex-start" : align === "right" ? "flex-end" : "center",
+              }}
             >
               <span
-                className="mb-0.5 max-w-[20vw] truncate text-[10px] font-medium sm:max-w-[140px]"
+                className="mb-0.5 max-w-[30vw] truncate text-[10px] font-medium sm:max-w-[140px]"
                 style={{ color: past ? "var(--foreground-muted)" : "var(--foreground)" }}
                 title={race.name}
               >

@@ -23,6 +23,8 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+const SEEN_KEY = "athleteos:get-started-seen";
+
 function GetStartedContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -36,6 +38,12 @@ function GetStartedContent() {
       router.replace("/");
       return;
     }
+
+    if (localStorage.getItem(SEEN_KEY)) {
+      router.replace("/login");
+      return;
+    }
+    localStorage.setItem(SEEN_KEY, "1");
 
     function onPrompt(e: Event) {
       e.preventDefault();

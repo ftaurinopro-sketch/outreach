@@ -27,7 +27,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="relative flex min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--background)]">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--background)]">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{

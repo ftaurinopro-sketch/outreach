@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Apple, BicepsFlexed, CalendarDays, Dumbbell, Link2, ScrollText, Users, type LucideIcon } from "lucide-react";
+import { Activity, Apple, BicepsFlexed, CalendarDays, Dumbbell, Link2, LogOut, ScrollText, Users, type LucideIcon } from "lucide-react";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -33,63 +33,51 @@ export default function Sidebar({ isSuperadmin }: { isSuperadmin: boolean }) {
 
   return (
     <>
-      {/* Mobile: fixed bottom tab bar — the primary nav on a phone screen. */}
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-white/10 bg-black/60 backdrop-blur-2xl backdrop-saturate-150 md:hidden">
-        {items.map(({ href, label, icon: Icon }) => {
-          const active = isActive(pathname, href);
-          return (
-            <Link
-              key={href}
-              href={href}
-              className="flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] font-medium"
-            >
-              <Icon
-                className="h-5 w-5"
-                strokeWidth={2}
-                color={active ? "var(--series-blue)" : "var(--foreground-muted)"}
-              />
-              <span style={{ color: active ? "var(--foreground)" : "var(--foreground-muted)" }}>{label}</span>
-            </Link>
-          );
-        })}
-      </nav>
+      {/* Brand mark — top-left, no navigation of its own. */}
+      <div className="safe-top fixed left-4 top-4 z-40 hidden items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 py-1.5 backdrop-blur-2xl backdrop-saturate-150 sm:flex">
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--series-blue)] text-xs font-bold text-white">
+          A
+        </span>
+        <span className="text-sm font-semibold tracking-tight text-[var(--foreground)]">Athlete OS</span>
+      </div>
 
-      {/* Desktop: left sidebar. */}
-      <aside className="safe-top hidden w-60 shrink-0 flex-col border-r border-white/10 bg-black/40 backdrop-blur-2xl backdrop-saturate-150 px-4 py-6 md:flex">
-        <div className="mb-8 flex items-center gap-2 px-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--series-blue)] text-sm font-bold text-white">
-            A
-          </span>
-          <span className="text-base font-semibold tracking-tight text-[var(--foreground)]">Athlete OS</span>
-        </div>
-        <div className="flex flex-1 flex-col gap-1">
+      {/* Floating bottom dock — the only navigation, on every screen size. */}
+      <nav className="safe-bottom fixed inset-x-0 bottom-4 z-40 flex justify-center px-3">
+        <div className="flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-white/10 bg-black/60 px-1.5 py-1.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)] backdrop-blur-2xl backdrop-saturate-150">
           {items.map(({ href, label, icon: Icon }) => {
             const active = isActive(pathname, href);
             return (
               <Link
                 key={href}
                 href={href}
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
-                style={{
-                  backgroundColor: active ? "var(--surface-raised)" : "transparent",
-                  color: active ? "var(--foreground)" : "var(--foreground-muted)",
-                }}
+                className="flex shrink-0 flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[10px] font-medium transition-colors"
+                style={{ backgroundColor: active ? "var(--surface-raised)" : "transparent" }}
               >
-                <Icon className="h-4 w-4" strokeWidth={2} />
-                {label}
+                <Icon
+                  className="h-4 w-4"
+                  strokeWidth={2}
+                  color={active ? "var(--series-blue)" : "var(--foreground-muted)"}
+                />
+                <span
+                  className="whitespace-nowrap"
+                  style={{ color: active ? "var(--foreground)" : "var(--foreground-muted)" }}
+                >
+                  {label}
+                </span>
               </Link>
             );
           })}
+          <form action="/auth/signout" method="POST" className="shrink-0">
+            <button
+              type="submit"
+              className="flex flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[10px] font-medium text-[var(--foreground-muted)] hover:bg-white/5"
+            >
+              <LogOut className="h-4 w-4" strokeWidth={2} />
+              Esci
+            </button>
+          </form>
         </div>
-        <form action="/auth/signout" method="POST">
-          <button
-            type="submit"
-            className="w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-[var(--foreground-muted)] hover:bg-white/5"
-          >
-            Esci
-          </button>
-        </form>
-      </aside>
+      </nav>
     </>
   );
 }

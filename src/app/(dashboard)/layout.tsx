@@ -26,7 +26,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
 
   return (
-    <div className="relative flex min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <div className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--background)]">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -46,7 +46,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <p className="absolute bottom-2 right-3 text-[10px] text-white/25">Photo: Sven Pieren on Unsplash</p>
       </div>
       <Sidebar isSuperadmin={isSuperadmin} />
-      <main className="relative flex-1 overflow-y-auto pb-20 md:pb-0">{children}</main>
+      <main className="relative min-h-screen overflow-y-auto pb-28">{children}</main>
     </div>
   );
 }

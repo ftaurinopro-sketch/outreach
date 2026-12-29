@@ -40,7 +40,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(5,5,8,0.35) 0%, rgba(5,5,8,0.2) 30%, rgba(5,5,8,0.3) 60%, rgba(5,5,8,0.55) 100%)",
+              "linear-gradient(180deg, rgba(5,5,8,0.6) 0%, rgba(5,5,8,0.3) 15%, rgba(5,5,8,0.15) 45%, rgba(5,5,8,0.25) 70%, rgba(5,5,8,0.5) 100%)",
           }}
         />
         <p className="absolute bottom-2 right-3 text-[10px] text-white/25">Photo: Sven Pieren on Unsplash</p>

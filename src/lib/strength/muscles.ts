@@ -36,22 +36,47 @@ export type BodyRegion = {
   shapes: { x: number; y: number; w: number; h: number; rx: number }[];
 };
 
-// A simplified schematic, not anatomy — just enough shape to read as
-// "front" and "back" with named regions, each shaded by volume.
-export const BODY_REGIONS: BodyRegion[] = [
-  { key: "shoulders", view: "front", muscles: ["shoulders"], shapes: [{ x: 18, y: 28, w: 26, h: 20, rx: 10 }, { x: 96, y: 28, w: 26, h: 20, rx: 10 }] },
-  { key: "chest", view: "front", muscles: ["chest"], shapes: [{ x: 42, y: 34, w: 56, h: 34, rx: 10 }] },
-  { key: "biceps", view: "front", muscles: ["biceps"], shapes: [{ x: 14, y: 50, w: 18, h: 40, rx: 8 }, { x: 108, y: 50, w: 18, h: 40, rx: 8 }] },
-  { key: "forearms", view: "front", muscles: ["forearms"], shapes: [{ x: 12, y: 92, w: 16, h: 36, rx: 7 }, { x: 112, y: 92, w: 16, h: 36, rx: 7 }] },
-  { key: "abdominals", view: "front", muscles: ["abdominals"], shapes: [{ x: 48, y: 70, w: 44, h: 36, rx: 8 }] },
-  { key: "quadriceps", view: "front", muscles: ["quadriceps"], shapes: [{ x: 38, y: 110, w: 24, h: 56, rx: 9 }, { x: 78, y: 110, w: 24, h: 56, rx: 9 }] },
-  { key: "front-lower-leg", view: "front", muscles: ["adductors", "abductors"], shapes: [{ x: 40, y: 168, w: 20, h: 48, rx: 8 }, { x: 80, y: 168, w: 20, h: 48, rx: 8 }] },
+// Shared viewBox for both views — see MuscleBodyMap.tsx.
+export const BODY_VIEWBOX_W = 160;
+export const BODY_VIEWBOX_H = 340;
 
-  { key: "traps", view: "back", muscles: ["traps", "neck"], shapes: [{ x: 48, y: 22, w: 44, h: 18, rx: 7 }] },
-  { key: "lats", view: "back", muscles: ["lats", "upper_back"], shapes: [{ x: 38, y: 42, w: 64, h: 36, rx: 10 }] },
-  { key: "triceps", view: "back", muscles: ["triceps"], shapes: [{ x: 14, y: 50, w: 18, h: 40, rx: 8 }, { x: 108, y: 50, w: 18, h: 40, rx: 8 }] },
-  { key: "lower_back", view: "back", muscles: ["lower_back"], shapes: [{ x: 48, y: 80, w: 44, h: 24, rx: 8 }] },
-  { key: "glutes", view: "back", muscles: ["glutes"], shapes: [{ x: 42, y: 106, w: 56, h: 26, rx: 10 }] },
-  { key: "hamstrings", view: "back", muscles: ["hamstrings"], shapes: [{ x: 38, y: 134, w: 24, h: 48, rx: 9 }, { x: 78, y: 134, w: 24, h: 48, rx: 9 }] },
-  { key: "calves", view: "back", muscles: ["calves"], shapes: [{ x: 40, y: 184, w: 20, h: 40, rx: 8 }, { x: 80, y: 184, w: 20, h: 40, rx: 8 }] },
+// A simplified schematic, not anatomy — a mosaic of body segments sized
+// and positioned to tile into a believable standing figure, each shaded
+// by volume. Front and back share the same limb slots (e.g. biceps and
+// triceps both sit where the upper arm is) so the two views line up.
+export const BODY_REGIONS: BodyRegion[] = [
+  { key: "shoulders", view: "front", muscles: ["shoulders"], shapes: [{ x: 20, y: 46, w: 28, h: 24, rx: 12 }, { x: 112, y: 46, w: 28, h: 24, rx: 12 }] },
+  { key: "chest", view: "front", muscles: ["chest"], shapes: [{ x: 44, y: 50, w: 72, h: 32, rx: 13 }] },
+  { key: "biceps", view: "front", muscles: ["biceps"], shapes: [{ x: 13, y: 68, w: 21, h: 46, rx: 10 }, { x: 126, y: 68, w: 21, h: 46, rx: 10 }] },
+  { key: "forearms", view: "front", muscles: ["forearms"], shapes: [{ x: 11, y: 117, w: 19, h: 46, rx: 9 }, { x: 130, y: 117, w: 19, h: 46, rx: 9 }] },
+  { key: "abdominals", view: "front", muscles: ["abdominals"], shapes: [
+    { x: 55, y: 86, w: 22, h: 18, rx: 6 }, { x: 83, y: 86, w: 22, h: 18, rx: 6 },
+    { x: 55, y: 107, w: 22, h: 18, rx: 6 }, { x: 83, y: 107, w: 22, h: 18, rx: 6 },
+    { x: 55, y: 128, w: 22, h: 18, rx: 6 }, { x: 83, y: 128, w: 22, h: 18, rx: 6 },
+  ] },
+  { key: "quadriceps", view: "front", muscles: ["quadriceps"], shapes: [{ x: 45, y: 172, w: 27, h: 72, rx: 13 }, { x: 88, y: 172, w: 27, h: 72, rx: 13 }] },
+  { key: "front-lower-leg", view: "front", muscles: ["adductors", "abductors"], shapes: [{ x: 47, y: 248, w: 23, h: 58, rx: 11 }, { x: 90, y: 248, w: 23, h: 58, rx: 11 }] },
+
+  { key: "traps", view: "back", muscles: ["traps", "neck"], shapes: [{ x: 58, y: 44, w: 44, h: 20, rx: 9 }] },
+  { key: "lats", view: "back", muscles: ["lats", "upper_back"], shapes: [{ x: 40, y: 64, w: 80, h: 46, rx: 16 }] },
+  { key: "triceps", view: "back", muscles: ["triceps"], shapes: [{ x: 13, y: 68, w: 21, h: 46, rx: 10 }, { x: 126, y: 68, w: 21, h: 46, rx: 10 }] },
+  { key: "lower_back", view: "back", muscles: ["lower_back"], shapes: [{ x: 54, y: 110, w: 52, h: 26, rx: 11 }] },
+  { key: "glutes", view: "back", muscles: ["glutes"], shapes: [{ x: 46, y: 150, w: 68, h: 24, rx: 12 }] },
+  { key: "hamstrings", view: "back", muscles: ["hamstrings"], shapes: [{ x: 45, y: 174, w: 27, h: 72, rx: 13 }, { x: 88, y: 174, w: 27, h: 72, rx: 13 }] },
+  { key: "calves", view: "back", muscles: ["calves"], shapes: [{ x: 47, y: 250, w: 23, h: 56, rx: 11 }, { x: 90, y: 250, w: 23, h: 56, rx: 11 }] },
 ];
+
+// Fixed-tone fillers (not tied to any tracked muscle) so the figure reads
+// as a whole body rather than disconnected colored blobs: head, neck,
+// hands and feet on both views, plus whatever each view doesn't track
+// itself (front has no glutes slot to fill with, back has no shoulders).
+export const NEUTRAL_SHARED = [
+  { key: "head", x: 65, y: 3, w: 30, h: 34, rx: 15 },
+  { key: "neck", x: 70, y: 34, w: 20, h: 14, rx: 6 },
+  { key: "hand-l", x: 13, y: 167, w: 15, h: 22, rx: 7.5 },
+  { key: "hand-r", x: 132, y: 167, w: 15, h: 22, rx: 7.5 },
+  { key: "foot-l", x: 42, y: 312, w: 28, h: 16, rx: 8 },
+  { key: "foot-r", x: 90, y: 312, w: 28, h: 16, rx: 8 },
+];
+export const NEUTRAL_FRONT_ONLY = [{ key: "waist", x: 50, y: 150, w: 60, h: 20, rx: 10 }];
+export const NEUTRAL_BACK_ONLY = [{ key: "shoulders-back", x: 20, y: 46, w: 28, h: 24, rx: 12 }, { key: "shoulders-back-r", x: 112, y: 46, w: 28, h: 24, rx: 12 }];

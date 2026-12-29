@@ -1,9 +1,19 @@
+import { PersonStanding, TrendingUp, BarChart3 } from "lucide-react";
 import { createSupabaseUserClient } from "@/lib/supabase/user";
 import { getMuscleGroupVolumes, getTopLiftTrends, getWeeklyVolume } from "@/lib/strength/queries";
 import MuscleBodyMap from "@/components/MuscleBodyMap";
 import LiftTrendsCard from "@/components/LiftTrendsCard";
 import WeeklyVolumeBars from "@/components/WeeklyVolumeBars";
 import SyncHevyButton from "@/components/SyncHevyButton";
+
+function SectionHeader({ icon: Icon, label }: { icon: typeof PersonStanding; label: string }) {
+  return (
+    <div className="mb-2 mt-7 flex items-center gap-2">
+      <Icon className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
+      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--foreground-muted)]">{label}</p>
+    </div>
+  );
+}
 
 export default async function ForzaPage() {
   const supabase = await createSupabaseUserClient();
@@ -51,15 +61,22 @@ export default async function ForzaPage() {
         </p>
       ) : (
         <>
-          <div className="rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+          <SectionHeader icon={PersonStanding} label="Mappa muscolare" />
+          <div
+            className="rounded-2xl border border-white/10 p-4 pt-5 shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_12px_32px_-12px_rgba(0,0,0,0.5)]"
+            style={{ background: "linear-gradient(175deg, var(--surface-raised), var(--surface))" }}
+          >
             <MuscleBodyMap volumes={volumes} />
           </div>
 
-          <p className="mb-2 mt-6 text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">1RM stimato</p>
+          <SectionHeader icon={TrendingUp} label="1RM stimato" />
           <LiftTrendsCard trends={trends} />
 
-          <p className="mb-2 mt-6 text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Volume settimanale (kg sollevati)</p>
-          <div className="rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+          <SectionHeader icon={BarChart3} label="Volume settimanale (kg sollevati)" />
+          <div
+            className="rounded-2xl border border-white/10 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_12px_32px_-12px_rgba(0,0,0,0.5)]"
+            style={{ background: "linear-gradient(175deg, var(--surface-raised), var(--surface))" }}
+          >
             <WeeklyVolumeBars weeks={weeklyVolume} />
           </div>
         </>

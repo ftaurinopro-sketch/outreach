@@ -16,7 +16,10 @@ export default function LiftTrendsCard({ trends }: { trends: LiftTrend[] }) {
   const latest = active.points[active.points.length - 1];
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[var(--surface)] p-4">
+    <div
+      className="rounded-2xl border border-white/10 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_12px_32px_-12px_rgba(0,0,0,0.5)]"
+      style={{ background: "linear-gradient(175deg, var(--surface-raised), var(--surface))" }}
+    >
       <div className="flex flex-wrap gap-2 overflow-x-auto">
         {available.map((t) => (
           <button

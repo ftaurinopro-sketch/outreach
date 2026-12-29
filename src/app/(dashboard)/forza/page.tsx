@@ -41,7 +41,7 @@ export default async function ForzaPage() {
   const top = volumes[0];
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-8 lg:px-10 lg:py-10">
+    <div className="mx-auto max-w-7xl px-5 py-5 lg:px-8 lg:py-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           {volumes.length > 0 && top ? (
@@ -64,32 +64,32 @@ export default async function ForzaPage() {
           Nessun allenamento sincronizzato ancora — premi &quot;Sincronizza da Hevy&quot; qui sopra.
         </p>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <GlassCard className="h-full">
               <div className="flex items-baseline justify-between">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Mappa muscolare — ultimi 28 giorni</p>
-                  <p className="mt-1 text-3xl font-bold text-[var(--foreground)]">
-                    {totalHardSets} <span className="text-base font-medium text-[var(--foreground-muted)]">serie dure</span>
+                  <p className="mt-0.5 text-2xl font-bold text-[var(--foreground)]">
+                    {totalHardSets} <span className="text-sm font-medium text-[var(--foreground-muted)]">serie dure</span>
                   </p>
                 </div>
               </div>
-              <div className="mt-4">
+              <div className="mt-3">
                 <MuscleBodyMap volumes={volumes} />
               </div>
             </GlassCard>
           </div>
 
-          <div className="flex flex-col gap-6 lg:col-span-5">
+          <div className="flex flex-col gap-3 lg:col-span-5">
             <LiftTrendsCard trends={trends} />
             <GlassCard>
               <p className="text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">Volume settimanale</p>
-              <p className="mt-1 text-2xl font-bold text-[var(--foreground)]">
+              <p className="mt-0.5 text-xl font-bold text-[var(--foreground)]">
                 {weeklyVolume.length > 0 ? `${weeklyVolume[weeklyVolume.length - 1].volumeKg.toLocaleString("it-IT")} kg` : "—"}{" "}
                 <span className="text-sm font-medium text-[var(--foreground-muted)]">ultima settimana</span>
               </p>
-              <div className="mt-4">
+              <div className="mt-3">
                 <WeeklyVolumeBars weeks={weeklyVolume} />
               </div>
             </GlassCard>
@@ -100,7 +100,7 @@ export default async function ForzaPage() {
               <p className="text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">
                 Serie per gruppo muscolare — {volumes.length} allenati, ultimi 28 giorni
               </p>
-              <div className="mt-4">
+              <div className="mt-3">
                 <SetsPerMuscleBars volumes={volumes} />
               </div>
             </GlassCard>

@@ -105,8 +105,8 @@ export default async function HomePage() {
   ).map((s) => ({ ...s, points: (s.points ?? []).map((p) => ({ date: p.recorded_at, value: p.value })) }));
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-8 lg:px-10 lg:py-10">
-      <header className="mb-8">
+    <div className="mx-auto max-w-7xl px-5 py-5 lg:px-8 lg:py-6">
+      <header className="mb-5">
         <p className="text-xs uppercase tracking-wide text-[var(--foreground-muted)]">
           {new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}
         </p>
@@ -118,7 +118,7 @@ export default async function HomePage() {
       {!hasAnyData && (
         <Link
           href="/connections"
-          className="mb-6 flex items-center gap-3 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4 text-sm"
+          className="mb-4 flex items-center gap-3 rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4 text-sm"
         >
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--series-blue)]/15">
             <Link2 className="h-4 w-4" style={{ color: "var(--series-blue)" }} />
@@ -131,7 +131,7 @@ export default async function HomePage() {
         </Link>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <RecoveryRing
             score={recoveryResult?.score ?? null}
@@ -142,7 +142,7 @@ export default async function HomePage() {
           />
         </div>
 
-        <div className="flex flex-col gap-6 lg:col-span-7">
+        <div className="flex flex-col gap-3 lg:col-span-7">
           {hasUpcomingRace ? (
             <RaceCountdownCard races={(races ?? []) as RaceRow[]} />
           ) : generalPhase ? (

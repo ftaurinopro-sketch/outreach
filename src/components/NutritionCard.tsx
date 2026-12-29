@@ -76,7 +76,7 @@ function TargetSheet({ initial, onClose }: { initial: NutritionTarget | null; on
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 md:items-center">
-      <div className="w-full max-w-sm rounded-t-2xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-5 pb-8 md:rounded-2xl md:pb-5">
+      <div className="w-full max-w-sm rounded-t-2xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-5 pb-8 md:rounded-2xl md:pb-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold text-[var(--foreground)]">I tuoi target macro</h2>
           <button type="button" onClick={onClose} aria-label="Chiudi">
@@ -157,7 +157,7 @@ function AddMealSheet({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 md:items-center">
-      <div className="w-full max-w-sm rounded-t-2xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-5 pb-8 md:rounded-2xl md:pb-5">
+      <div className="w-full max-w-sm rounded-t-2xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-5 pb-8 md:rounded-2xl md:pb-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold text-[var(--foreground)]">Aggiungi pasto</h2>
           <button type="button" onClick={onClose} aria-label="Chiudi">
@@ -213,7 +213,7 @@ export default function NutritionCard({
   }
 
   return (
-    <div className="mb-6 rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4">
+    <div className="mb-6 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-semibold text-[var(--foreground)]">Nutrizione — oggi</p>
         <button type="button" onClick={() => setSheet("target")} className="text-[var(--foreground-muted)]" aria-label="Imposta target">

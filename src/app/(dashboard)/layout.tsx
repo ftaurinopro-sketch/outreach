@@ -29,10 +29,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <div className="relative flex min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--background)]">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-55"
+          className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage: "url(https://images.unsplash.com/photo-1604223190546-a43e4c7f29d7?q=80&w=1600&auto=format&fit=crop)",
-            filter: "blur(18px) saturate(1.15)",
+            filter: "blur(22px) saturate(1.2)",
             transform: "scale(1.1)",
           }}
         />
@@ -40,8 +40,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(5,5,8,0.55) 0%, rgba(5,5,8,0.75) 40%, rgba(5,5,8,0.92) 100%), " +
-              "radial-gradient(ellipse 80% 60% at 50% 0%, transparent 0%, rgba(5,5,8,0.5) 70%)",
+              "linear-gradient(180deg, rgba(5,5,8,0.2) 0%, rgba(5,5,8,0.4) 55%, rgba(5,5,8,0.75) 100%)",
           }}
         />
         <p className="absolute bottom-2 right-3 text-[10px] text-white/25">Photo: Sven Pieren on Unsplash</p>

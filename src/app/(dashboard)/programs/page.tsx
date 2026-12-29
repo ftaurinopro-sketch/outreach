@@ -47,7 +47,7 @@ export default async function ProgramsPage() {
             <Link
               key={p.id}
               href={`/programs/${p.id}`}
-              className="flex items-center justify-between rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 px-4 py-3"
+              className="flex items-center justify-between rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 px-4 py-3"
             >
               <span className="text-sm font-medium text-[var(--foreground)]">{p.title}</span>
               <span className="text-xs font-medium" style={{ color: STATUS_COLORS[p.status] }}>

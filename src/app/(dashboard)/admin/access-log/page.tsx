@@ -50,7 +50,7 @@ export default async function AccessLogPage() {
 
       <div className="mt-6 space-y-2">
         {overview.map((u) => (
-          <div key={u.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 px-4 py-3">
+          <div key={u.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 px-4 py-3">
             <span className="truncate text-sm font-medium text-[var(--foreground)]">{u.email}</span>
             <span className="shrink-0 text-xs text-[var(--foreground-muted)]">
               ultimo accesso {formatDateTime(u.lastSignInAt)}
@@ -61,7 +61,7 @@ export default async function AccessLogPage() {
       </div>
 
       <h2 className="mb-2 mt-8 text-sm font-semibold text-[var(--foreground)]">Storico login (ultimi {MAX_ROWS})</h2>
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150">
+      <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150">
         <table className="w-full text-left text-xs">
           <thead>
             <tr className="border-b border-white/10 text-[var(--foreground-muted)]">

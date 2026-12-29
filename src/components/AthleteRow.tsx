@@ -39,7 +39,7 @@ export default function AthleteRow({
   }
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 px-4 py-3">
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 px-4 py-3">
       <div className="min-w-0">
         <p className="truncate text-sm font-medium text-[var(--foreground)]">{email}</p>
         <p className="text-xs text-[var(--foreground-muted)]">{role === "superadmin" ? "Super admin" : "Atleta"}</p>

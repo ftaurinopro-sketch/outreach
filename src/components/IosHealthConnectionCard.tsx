@@ -7,7 +7,7 @@ export default function IosHealthConnectionCard({ connected, siteUrl }: { connec
   const ingestUrl = `${siteUrl}/api/connections/ios-health/ingest`;
 
   return (
-    <div className="rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4">
+    <div className="rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-[var(--foreground)]">iPhone / Apple Watch (Salute)</p>

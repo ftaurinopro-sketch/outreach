@@ -136,7 +136,7 @@ export default function ProgramBuilder({
       </div>
 
       {draft.days.map((day, dayIndex) => (
-        <div key={dayIndex} className="rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4">
+        <div key={dayIndex} className="rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4">
           <div className="mb-3 flex items-center gap-2">
             <input
               type="number"

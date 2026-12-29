@@ -146,13 +146,13 @@ export default function ConnectionsOnboarding({
           {hasWearables && (
             <div className="mt-3 space-y-3">
               {platform === "ios" && (
-                <p className="rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4 text-xs text-[var(--foreground-muted)]">
+                <p className="rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4 text-xs text-[var(--foreground-muted)]">
                   <span className="font-semibold text-[var(--foreground)]">Apple Watch</span> — sincronizza già da solo
                   tramite l&apos;app Salute collegata al passo 1, nessun collegamento separato.
                 </p>
               )}
               {platform === "android" && (
-                <p className="rounded-xl border border-white/10 bg-black/35 backdrop-blur-2xl backdrop-saturate-150 p-4 text-xs text-[var(--foreground-muted)]">
+                <p className="rounded-xl border border-white/10 bg-black/50 backdrop-blur-2xl backdrop-saturate-150 p-4 text-xs text-[var(--foreground-muted)]">
                   <span className="font-semibold text-[var(--foreground)]">Orologio Wear OS / Galaxy Watch</span> —
                   sincronizza già da solo tramite Health Connect collegato al passo 1, nessun collegamento separato.
                 </p>

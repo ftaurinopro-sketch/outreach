@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import ConnectionsOnboarding from "@/components/ConnectionsOnboarding";
+import ConnectedDevicesSummary, { DEVICE_ICONS } from "@/components/ConnectedDevicesSummary";
 
 // Best-effort device guess from the User-Agent, just to preselect the right
 // tab in step 1 — the user can switch it manually, so a wrong guess (e.g.
@@ -52,6 +53,18 @@ export default async function ConnectionsPage({
           Autorizzazione Strava annullata o non riuscita.
         </p>
       )}
+
+      <div className="mt-5">
+        <ConnectedDevicesSummary
+          devices={[
+            { key: "hevy", label: "Hevy", icon: DEVICE_ICONS.Dumbbell, connected: byProvider.get("hevy")?.status === "connected", lastSyncedAt: byProvider.get("hevy")?.last_synced_at ?? null },
+            { key: "strava", label: "Strava", icon: DEVICE_ICONS.Activity, connected: byProvider.get("strava")?.status === "connected", lastSyncedAt: byProvider.get("strava")?.last_synced_at ?? null },
+            { key: "garmin", label: "Garmin", icon: DEVICE_ICONS.Watch, connected: byProvider.get("garmin")?.status === "connected", lastSyncedAt: byProvider.get("garmin")?.last_synced_at ?? null },
+            { key: "ios_health", label: "iPhone (Salute)", icon: DEVICE_ICONS.Smartphone, connected: byProvider.get("ios_health")?.status === "connected", lastSyncedAt: byProvider.get("ios_health")?.last_synced_at ?? null },
+            { key: "android_health", label: "Android Health", icon: DEVICE_ICONS.Smartphone, connected: byProvider.get("android_health")?.status === "connected", lastSyncedAt: byProvider.get("android_health")?.last_synced_at ?? null },
+          ]}
+        />
+      </div>
 
       <ConnectionsOnboarding
         initialPlatform={detectPlatform(userAgent)}

@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import { hasSupabaseConfig } from "@/lib/supabase/server";
 import { isSuperadminUser } from "@/lib/auth/superadmin";
 import { listAthletes } from "@/lib/auth/listAthletes";
@@ -13,9 +13,7 @@ type Params = { params: Promise<{ id: string }> };
 export default async function ProgramDetailPage({ params }: Params) {
   const { id } = await params;
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/login");
 
   const { data: program } = await supabase

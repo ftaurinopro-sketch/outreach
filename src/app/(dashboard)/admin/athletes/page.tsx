@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import { createSupabaseServerClient, hasSupabaseConfig } from "@/lib/supabase/server";
 import { isSuperadminUser } from "@/lib/auth/superadmin";
 import InviteAthleteForm from "@/components/InviteAthleteForm";
@@ -7,9 +7,7 @@ import AthleteRow from "@/components/AthleteRow";
 
 export default async function AthletesAdminPage() {
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/login");
 
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();

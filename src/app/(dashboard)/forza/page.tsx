@@ -1,5 +1,5 @@
 import { PersonStanding, TrendingUp, BarChart3 } from "lucide-react";
-import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import { getMuscleGroupVolumes, getTopLiftTrends, getWeeklyVolume } from "@/lib/strength/queries";
 import MuscleBodyMap from "@/components/MuscleBodyMap";
 import LiftTrendsCard from "@/components/LiftTrendsCard";
@@ -17,9 +17,7 @@ function SectionHeader({ icon: Icon, label }: { icon: typeof PersonStanding; lab
 
 export default async function ForzaPage() {
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return null;
 
   const { data: account } = await supabase

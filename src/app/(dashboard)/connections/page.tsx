@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import ConnectionsOnboarding from "@/components/ConnectionsOnboarding";
 
 // Best-effort device guess from the User-Agent, just to preselect the right
@@ -16,9 +16,7 @@ export default async function ConnectionsPage({
 }) {
   const { connected: justConnected, error: oauthError } = await searchParams;
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return null;
 
   const { data: accounts } = await supabase

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Dumbbell, Plus } from "lucide-react";
-import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 
 const STATUS_LABELS: Record<string, string> = { draft: "Bozza", active: "Attivo", archived: "Archiviato" };
 const STATUS_COLORS: Record<string, string> = {
@@ -11,9 +11,7 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default async function ProgramsPage() {
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return null;
 
   const { data: programs } = await supabase

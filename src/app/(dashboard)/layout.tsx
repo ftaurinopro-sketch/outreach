@@ -1,5 +1,5 @@
 import Sidebar from "@/components/Sidebar";
-import { createSupabaseUserClient, hasSupabaseAuthConfig } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser, hasSupabaseAuthConfig } from "@/lib/supabase/user";
 import { isSuperadminUser } from "@/lib/auth/superadmin";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -19,9 +19,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   let isSuperadmin = false;
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (user) {
     const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
     isSuperadmin = isSuperadminUser(user.email, profile?.role);

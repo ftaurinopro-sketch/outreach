@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
@@ -14,7 +15,12 @@ export function hasSupabaseAuthConfig(): boolean {
 // This is what every regular (browser-originated) data access should use;
 // the service-role client stays reserved for the /api/extension/* routes,
 // which authenticate via their own bearer token, not a Supabase session.
-export async function createSupabaseUserClient() {
+//
+// Wrapped in React's cache() so the dashboard layout and the page it
+// renders — which each ask for this — share one client (and, more to the
+// point, one `auth.getUser()` network round-trip to Supabase's auth
+// server per request) instead of paying for it twice on every navigation.
+export const createSupabaseUserClient = cache(async function createSupabaseUserClient() {
   const cookieStore = await cookies();
 
   return createServerClient(
@@ -38,15 +44,15 @@ export async function createSupabaseUserClient() {
       },
     }
   );
-}
+});
 
-export async function getCurrentUser() {
+export const getCurrentUser = cache(async function getCurrentUser() {
   const supabase = await createSupabaseUserClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   return user;
-}
+});
 
 // Convenience for the handful of places (scrape_jobs) that need a plain user
 // id string rather than the full Supabase user object — falls back to a

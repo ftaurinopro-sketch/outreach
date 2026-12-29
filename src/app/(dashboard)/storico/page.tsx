@@ -1,4 +1,4 @@
-import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import { getMonthCalendar } from "@/lib/training/calendar";
 import { getYearInReview } from "@/lib/training/yearInReview";
 import { getRecentSessions } from "@/lib/training/sessionDetail";
@@ -10,9 +10,7 @@ import RecentSessionsList from "@/components/RecentSessionsList";
 
 export default async function StoricoPage() {
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return null;
 
   const now = new Date();

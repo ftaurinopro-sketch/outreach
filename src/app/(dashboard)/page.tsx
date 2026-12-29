@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Link2 } from "lucide-react";
-import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import { hasSupabaseConfig } from "@/lib/supabase/server";
 import { getRecentMetrics, latestAndDelta } from "@/lib/bodyMetrics/queries";
 import { buildInsightHeadline } from "@/lib/bodyMetrics/insight";
@@ -31,9 +31,7 @@ const PROVIDER_LABELS: Record<string, string> = {
 
 export default async function HomePage() {
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   if (!user) return null;
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createSupabaseUserClient } from "@/lib/supabase/user";
+import { createSupabaseUserClient, getCurrentUser } from "@/lib/supabase/user";
 import { getSessionById } from "@/lib/training/sessionDetail";
 import { normalizeSport, SPORT_LABELS } from "@/lib/training/sport";
 import { getValidStravaAccessToken, fetchStravaActivityStreams, fetchStravaActivityLaps, type StravaStreams } from "@/lib/integrations/strava";
@@ -32,9 +32,7 @@ function formatDuration(seconds: number): string {
 export default async function SessionDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await createSupabaseUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return null;
 
   const session = await getSessionById(supabase, user.id, id);

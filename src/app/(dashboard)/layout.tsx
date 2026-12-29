@@ -46,7 +46,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <p className="absolute bottom-2 right-3 text-[10px] text-white/25">Photo: Sven Pieren on Unsplash</p>
       </div>
       <Sidebar isSuperadmin={isSuperadmin} />
-      <main className="relative min-h-screen overflow-y-auto pb-28">{children}</main>
+      <main className="relative min-h-screen overflow-y-auto pb-28 sm:pt-14">{children}</main>
     </div>
   );
 }

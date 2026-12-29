@@ -49,7 +49,7 @@ export default function AddMetricSheet() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-20 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--series-blue)] text-white shadow-lg shadow-black/40 md:bottom-6 md:right-6"
+        className="fixed bottom-24 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--series-blue)] text-white shadow-lg shadow-black/40 md:right-6"
         aria-label="Aggiungi misurazione"
       >
         <Plus className="h-6 w-6" strokeWidth={2.5} />

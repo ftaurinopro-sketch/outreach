@@ -235,7 +235,7 @@ export default function ProgramBuilder({
 
       {error && <p className="text-sm text-[var(--status-critical)]">{error}</p>}
 
-      <div className="fixed inset-x-0 bottom-16 z-20 border-t border-white/10 bg-[var(--background)]/95 px-4 py-3 backdrop-blur md:bottom-0 md:left-60">
+      <div className="fixed inset-x-0 bottom-20 z-20 border-t border-white/10 bg-[var(--background)]/95 px-4 py-3 backdrop-blur">
         <button
           type="button"
           onClick={handleSubmit}

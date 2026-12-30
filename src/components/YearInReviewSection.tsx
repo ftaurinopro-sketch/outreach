@@ -65,7 +65,10 @@ export default function YearInReviewSection({ data }: { data: YearInReview }) {
         )}
       </div>
 
-      {/* Full-year heatmap, hue by dominant sport that day, opacity by volume */}
+      {/* Full-year heatmap, single hue (volume only) — a glowing cyan field
+          reads as one connected "galaxy", which a different hue per day
+          would break up into noise. Per-sport color lives in "Ore per
+          sport" below instead. */}
       <div className="mt-4 flex gap-[3px] overflow-x-auto pb-1" onMouseLeave={() => setHovered(null)}>
         {weeks.map((week, i) => (
           <div key={i} className="flex flex-col gap-[3px]">
@@ -75,8 +78,9 @@ export default function YearInReviewSection({ data }: { data: YearInReview }) {
                 onMouseEnter={() => setHovered(day)}
                 className="h-[9px] w-[9px] shrink-0 cursor-default rounded-[2px]"
                 style={{
-                  backgroundColor: day.minutes > 0 && day.sport ? SPORT_COLORS[day.sport] : "var(--surface-raised)",
+                  backgroundColor: day.minutes > 0 ? "var(--metric-pace)" : "var(--surface-raised)",
                   opacity: day.minutes > 0 ? bucketOpacity(day.minutes) : 1,
+                  boxShadow: day.minutes > 0 ? `0 0 ${4 + bucketOpacity(day.minutes) * 6}px var(--metric-pace)` : "none",
                 }}
               />
             ))}

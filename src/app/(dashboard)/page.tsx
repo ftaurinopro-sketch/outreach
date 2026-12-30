@@ -72,7 +72,7 @@ export default async function HomePage() {
   const hasUpcomingRace = (races ?? []).some((r) => daysUntil(r.race_date) >= 0);
   const weeklyTrend = hasUpcomingRace ? null : await getWeeklyVolumeTrend(supabase, user.id);
   const generalPhase = weeklyTrend ? buildGeneralPhase(weeklyTrend) : null;
-  const readiness = weeklyTrend ? buildReadinessList(weeklyTrend.avgWeeklyHoursLast4) : [];
+  const readiness = weeklyTrend ? buildReadinessList(weeklyTrend.categoryHoursLast4) : [];
 
   const weight = latestAndDelta(metrics.weight_kg);
   const recoveryHistory = (metrics.recovery_score ?? []).slice(-14).map((p) => p.value);

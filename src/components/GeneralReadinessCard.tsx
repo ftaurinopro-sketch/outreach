@@ -23,6 +23,9 @@ export default function GeneralReadinessCard({
   readiness: { key: Discipline; label: string; status: ReadinessStatus }[];
 }) {
   const byKey = new Map(readiness.map((r) => [r.key, r]));
+  const visibleGroups = GROUPS.map((group) => ({ ...group, items: group.keys.map((k) => byKey.get(k)).filter((r) => r != null) })).filter(
+    (group) => group.items.length > 0
+  );
 
   return (
     <GlassCard className="mb-4">
@@ -31,31 +34,31 @@ export default function GeneralReadinessCard({
       </p>
       <p className="mt-1 text-xs text-[var(--foreground-muted)]">{phase.description}</p>
 
-      <div className="mt-4 space-y-3">
-        {GROUPS.map((group) => (
-          <div key={group.title}>
-            <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wide text-[var(--foreground-muted)]">{group.title}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {group.keys.map((key) => {
-                const r = byKey.get(key);
-                if (!r) return null;
-                const opacity = r.status === "pronto" ? 1 : r.status === "quasi" ? 0.6 : 0.3;
-                return (
-                  <span
-                    key={key}
-                    className="rounded-full px-2.5 py-1 text-[11px] font-medium"
-                    style={{ backgroundColor: "var(--accent)", opacity: opacity * 0.22, color: "var(--foreground)" }}
-                  >
-                    <span style={{ opacity: 0.6 + opacity * 0.4 }}>
-                      {r.label} · {STATUS_LABEL[r.status]}
+      {visibleGroups.length > 0 && (
+        <div className="mt-4 space-y-3">
+          {visibleGroups.map((group) => (
+            <div key={group.title}>
+              <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wide text-[var(--foreground-muted)]">{group.title}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {group.items.map((r) => {
+                  const opacity = r.status === "pronto" ? 1 : r.status === "quasi" ? 0.6 : 0.3;
+                  return (
+                    <span
+                      key={r.key}
+                      className="rounded-full px-2.5 py-1 text-[11px] font-medium"
+                      style={{ backgroundColor: "var(--accent)", opacity: opacity * 0.22, color: "var(--foreground)" }}
+                    >
+                      <span style={{ opacity: 0.6 + opacity * 0.4 }}>
+                        {r.label} · {STATUS_LABEL[r.status]}
+                      </span>
                     </span>
-                  </span>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       <CardSource>Stima approssimativa dal volume di allenamento sincronizzato, non da un test di performance</CardSource>
     </GlassCard>

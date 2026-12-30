@@ -1,6 +1,6 @@
 import type { Discipline } from "@/lib/races/types";
 import { RACE_TYPE_LABELS } from "@/lib/races/types";
-import type { WeeklyVolumeTrend } from "./queries";
+import type { TrainingCategory, WeeklyVolumeTrend } from "./queries";
 
 // Rough rule-of-thumb readiness, not a performance test: a weekly-hours
 // threshold per race type, read against the athlete's own recent average.
@@ -19,13 +19,37 @@ const READINESS_THRESHOLDS: Partial<Record<Discipline, number>> = {
   triathlon_full: 10,
 };
 
+// Which training counts toward each race type — a runner's taper and a
+// Hyrox athlete's gym volume aren't interchangeable, so the threshold above
+// is read against only the categories that actually feed that race.
+const DISCIPLINE_CATEGORIES: Partial<Record<Discipline, TrainingCategory[]>> = {
+  "5k": ["running"],
+  "10k": ["running"],
+  half_marathon: ["running"],
+  marathon: ["running"],
+  ultra: ["running"],
+  hyrox: ["running", "strength"],
+  triathlon_sprint: ["running", "cycling", "swimming"],
+  triathlon_olympic: ["running", "cycling", "swimming"],
+  triathlon_70_3: ["running", "cycling", "swimming"],
+  triathlon_full: ["running", "cycling", "swimming"],
+};
+
 export type ReadinessStatus = "pronto" | "quasi" | "base";
 
-export function buildReadinessList(avgWeeklyHours: number): { key: Discipline; label: string; status: ReadinessStatus }[] {
-  return (Object.entries(READINESS_THRESHOLDS) as [Discipline, number][]).map(([key, threshold]) => {
-    const status: ReadinessStatus = avgWeeklyHours >= threshold ? "pronto" : avgWeeklyHours >= threshold * 0.7 ? "quasi" : "base";
-    return { key, label: RACE_TYPE_LABELS[key], status };
-  });
+// Only returns a race type when there's at least some relevant training
+// behind it — e.g. with strength-only data, running races and triathlon are
+// left out entirely rather than showing a readiness guess with no basis.
+export function buildReadinessList(categoryHours: Record<TrainingCategory, number>): { key: Discipline; label: string; status: ReadinessStatus }[] {
+  return (Object.entries(READINESS_THRESHOLDS) as [Discipline, number][])
+    .map(([key, threshold]) => {
+      const categories = DISCIPLINE_CATEGORIES[key] ?? [];
+      const relevantHours = categories.reduce((sum, c) => sum + categoryHours[c], 0);
+      if (relevantHours === 0) return null;
+      const status: ReadinessStatus = relevantHours >= threshold ? "pronto" : relevantHours >= threshold * 0.7 ? "quasi" : "base";
+      return { key, label: RACE_TYPE_LABELS[key], status };
+    })
+    .filter((r): r is { key: Discipline; label: string; status: ReadinessStatus } => r !== null);
 }
 
 export function buildGeneralPhase(trend: WeeklyVolumeTrend): { label: string; description: string } | null {

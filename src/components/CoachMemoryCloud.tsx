@@ -31,6 +31,15 @@ export default function CoachMemoryCloud({ notes }: { notes: CoachNote[] }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    // Canvas's fillStyle can't resolve var(--token) itself — read the actual
+    // color each token holds once, since canvas isn't part of the DOM cascade.
+    const rootStyle = getComputedStyle(document.documentElement);
+    const resolvedColor = (cssVar: string) => {
+      const match = /var\((--[^),]+)\)/.exec(cssVar);
+      return match ? rootStyle.getPropertyValue(match[1]).trim() || cssVar : cssVar;
+    };
+    const colorFor = (kind: CoachNote["kind"]) => resolvedColor(KIND_COLORS[kind]);
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const width = canvas.clientWidth;
@@ -85,18 +94,14 @@ export default function CoachMemoryCloud({ notes }: { notes: CoachNote[] }) {
 
       for (const p of projected) {
         const isHovered = nearest && nearest.note.id === p.note.id;
-        const color = KIND_COLORS[p.note.kind];
-        const dotRadius = Math.max(1.5, 3.2 * p.scale) * (isHovered ? 1.8 : 1);
+        const color = colorFor(p.note.kind);
+        const dotRadius = Math.max(4, 8 * p.scale) * (isHovered ? 1.7 : 1);
         ctx!.beginPath();
         ctx!.arc(p.sx, p.sy, dotRadius, 0, Math.PI * 2);
         ctx!.fillStyle = color;
-        ctx!.globalAlpha = Math.max(0.35, Math.min(1, p.scale * 0.9));
-        if (isHovered) {
-          ctx!.shadowColor = color;
-          ctx!.shadowBlur = 16;
-        } else {
-          ctx!.shadowBlur = 0;
-        }
+        ctx!.globalAlpha = Math.max(0.55, Math.min(1, p.scale));
+        ctx!.shadowColor = color;
+        ctx!.shadowBlur = isHovered ? 22 : 10;
         ctx!.fill();
         ctx!.globalAlpha = 1;
         ctx!.shadowBlur = 0;

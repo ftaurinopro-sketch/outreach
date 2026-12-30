@@ -40,6 +40,7 @@ export type HevyWorkout = {
   id: string;
   title: string;
   start_time: string;
+  end_time: string | null;
   exercises: HevyExercise[];
 };
 
@@ -283,7 +284,8 @@ export async function fetchRecentWorkouts(accessToken: string, sinceISO: string)
             };
           })
         : [];
-      workouts.push({ id: String(r.id ?? ""), title: String(r.title ?? ""), start_time: startTime, exercises });
+      const endTime = typeof r.end_time === "string" ? r.end_time : null;
+      workouts.push({ id: String(r.id ?? ""), title: String(r.title ?? ""), start_time: startTime, end_time: endTime, exercises });
     }
     if (reachedCutoff || batch.length < pageSize) break;
     page += 1;

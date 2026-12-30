@@ -45,6 +45,12 @@
   --bodymap-mid: #ff9f43;
   --bodymap-high: #ff4d5e;
 
+  /* coach's memory — one color per note kind, fixed */
+  --kind-goal: #ffc857;
+  --kind-plan: #4c9aff;
+  --kind-note: #9b8cff;
+  --kind-injury: #ff4d5e;
+
   /* legacy categorical series — still used by a few charts being migrated,
      prefer --metric-* above for anything new */
   --series-blue: #338ced;

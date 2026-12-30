@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Apple, BicepsFlexed, CalendarDays, Dumbbell, Link2, LogOut, ScrollText, Users, type LucideIcon } from "lucide-react";
+import { Activity, Apple, BicepsFlexed, CalendarDays, Dumbbell, Link2, LogOut, ScrollText, Sparkles, Users, type LucideIcon } from "lucide-react";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -13,6 +13,7 @@ function navItems(isSuperadmin: boolean): NavItem[] {
     { href: "/forza", label: "Forza", icon: BicepsFlexed },
     { href: "/nutrizione", label: "Nutrizione", icon: Apple },
     { href: "/programs", label: "Programmi", icon: Dumbbell },
+    { href: "/memoria", label: "Memoria", icon: Sparkles },
     { href: "/connections", label: "Connessioni", icon: Link2 },
   ];
   if (isSuperadmin) {
